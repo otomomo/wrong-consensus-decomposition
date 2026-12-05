@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "tiebreak_compare.py (post-hoc, no MC)",
+  "purpose": "Tie-break sensitivity: phi under random vs argmin plurality tie-break, same canonical pipeline, differ only in --tie-break. Closes issue #18. Small |delta_phi| (<< C2 bootstrap SE) => headline is not an argmin-tie-break artifact.",
+  "inputs": {
+    "random": "results/tb_random.json",
+    "argmin": "results/kappa_rival_preference.json"
+  },
+  "n_cells": 8,
+  "max_abs_delta_phi": 0.009759990811651909,
+  "any_phi_gt1_flip": false,
+  "cells": [
+    {
+      "cell": "gpt-4.1-mini|aime|chain_of_thought",
+      "phi_argmin": 0.7459274946857688,
+      "phi_random": 0.7392101960288877,
+      "delta_phi_random_minus_argmin": -0.006717298656881088,
+      "abs_delta": 0.006717298656881088,
+      "kappa_rival_case_argmin": 4.265195676475211,
+      "kappa_rival_case_random": 4.226786322492367
+    },
+    {
+      "cell": "gpt-4.1-mini|aime|zero_shot",
+      "phi_argmin": 0.5945987354607047,
+      "phi_random": 0.5863328311327297,
+      "delta_phi_random_minus_argmin": -0.008265904327975027,
+      "abs_delta": 0.008265904327975027,
+      "kappa_rival_case_argmin": 4.022864111055418,
+      "kappa_rival_case_random": 3.9743938992297543
+    },
+    {
+      "cell": "gpt-4.1-mini|gpqa_diamond|chain_of_thought",
+      "phi_argmin": 0.8888727611341704,
+      "phi_random": 0.8891282471290344,
+      "delta_phi_random_minus_argmin": 0.00025548599486402424,
+      "abs_delta": 0.00025548599486402424,
+      "kappa_rival_case_argmin": 4.117189897510442,
+      "kappa_rival_case_random": 4.112055554211859
+    },
+    {
+      "cell": "gpt-4.1-mini|gpqa_diamond|zero_shot",
+      "phi_argmin": 0.7851810885649054,
+      "phi_random": 0.7830578467443116,
+      "delta_phi_random_minus_argmin": -0.0021232418205938686,
+      "abs_delta": 0.0021232418205938686,
+      "kappa_rival_case_argmin": 3.5642930379333504,
+      "kappa_rival_case_random": 3.551498250043198
+    },
+    {
+      "cell": "gpt-4.1-nano|aime|zero_shot",
+      "phi_argmin": 0.8539976098706752,
+      "phi_random": 0.8442376190590233,
+      "delta_phi_random_minus_argmin": -0.009759990811651909,
+      "abs_delta": 0.009759990811651909,
+      "kappa_rival_case_argmin": 6.0973721054004555,
+      "kappa_rival_case_random": 6.054322206490664
+    },
+    {
+      "cell": "gpt-4.1-nano|gpqa_diamond|zero_shot",
+      "phi_argmin": 0.8740087478075864,
+      "phi_random": 0.8694024162086142,
+      "delta_phi_random_minus_argmin": -0.004606331598972169,
+      "abs_delta": 0.004606331598972169,
+      "kappa_rival_case_argmin": 3.119755494835979,
+      "kappa_rival_case_random": 3.098589811025486
+    },
+    {
+      "cell": "gpt-4.1|aime|zero_shot",
+      "phi_argmin": 0.7529762315275388,
+      "phi_random": 0.7518581260639055,
+      "delta_phi_random_minus_argmin": -0.0011181054636333343,
+      "abs_delta": 0.0011181054636333343,
+      "kappa_rival_case_argmin": 4.663230859081957,
+      "kappa_rival_case_random": 4.6563063590998715
+    },
+    {
+      "cell": "gpt-4.1|gpqa_diamond|zero_shot",
+      "phi_argmin": 0.9089953610519347,
+      "phi_random": 0.9082482169491223,
+      "delta_phi_random_minus_argmin": -0.0007471441028124026,
+      "abs_delta": 0.0007471441028124026,
+      "kappa_rival_case_argmin": 4.47198283814127,
+      "kappa_rival_case_random": 4.468307114646346
+    }
+  ]
+}

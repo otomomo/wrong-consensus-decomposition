@@ -1,0 +1,142 @@
+{
+  "provenance": {
+    "rule": "verify/PLACEBO_prereg_v2.md (FROZEN 2026-11-09)",
+    "primary": "d_own_perunit (runner-cluster CI)",
+    "floor": "E1 no-bias control, benchmark-specific",
+    "input_dir": "verify",
+    "note": "PURE rule-rendering; branch selected by \u00a74 overlap/exclusion, not narrative"
+  },
+  "verdict": [
+    {
+      "label": "AIME / 4.1",
+      "benchmark": "aime",
+      "model": "gpt-4.1",
+      "c6_file": "placebo_full_c6_gpt-4.1_aime.json",
+      "e1_file": "placebo_full_e1_e1_41_aime.json",
+      "c6_loaded": true,
+      "e1_loaded": true,
+      "c6_d_own_perunit": -0.034863652033379156,
+      "c6_ci": [
+        -0.049113225975428824,
+        -0.017557808600757965
+      ],
+      "floor_e1_d_own_perunit": -0.002807711821717179,
+      "floor_e1_ci": [
+        -0.010684571690056878,
+        0.009748288103678702
+      ],
+      "branch": "T",
+      "rider": {
+        "d_pooledcase": {
+          "value": -0.03299247426148555,
+          "same_sign_as_primary": true
+        },
+        "d_matchedK": {
+          "value": -0.026193920885909328,
+          "same_sign_as_primary": true
+        }
+      },
+      "doc_branch": "I  [\u00a75.2/\u00a75.3 BLOCKING: floor invalid \u2014 park, re-take/re-freeze floor BEFORE any C6 AIME verdict]"
+    },
+    {
+      "label": "AIME / mini",
+      "benchmark": "aime",
+      "model": "gpt-4.1-mini",
+      "c6_file": "placebo_full_c6_gpt-4.1-mini_aime.json",
+      "e1_file": "placebo_full_e1_e1_mini_aime.json",
+      "c6_loaded": true,
+      "e1_loaded": true,
+      "c6_d_own_perunit": -0.000526229497318465,
+      "c6_ci": [
+        -0.015475829385078603,
+        0.01683726573498219
+      ],
+      "floor_e1_d_own_perunit": 0.03235512554967288,
+      "floor_e1_ci": [
+        0.0240790483065244,
+        0.04083553109525338
+      ],
+      "branch": "T",
+      "rider": {
+        "d_pooledcase": {
+          "value": 0.08916261448113083,
+          "same_sign_as_primary": false
+        },
+        "d_matchedK": {
+          "value": -0.015389542009115909,
+          "same_sign_as_primary": true
+        }
+      },
+      "doc_branch": "I  [\u00a75.2/\u00a75.3 BLOCKING: floor invalid \u2014 park, re-take/re-freeze floor BEFORE any C6 AIME verdict]"
+    },
+    {
+      "label": "GPQA / 4.1",
+      "benchmark": "gpqa",
+      "model": "gpt-4.1",
+      "c6_file": "placebo_full_c6_gpt-4.1_gpqa_diamond.json",
+      "e1_file": "placebo_full_e1_e1_41_gpqa.json",
+      "c6_loaded": true,
+      "e1_loaded": true,
+      "c6_d_own_perunit": -0.002095861419724513,
+      "c6_ci": [
+        -0.00471804515062776,
+        0.0005438845093548567
+      ],
+      "floor_e1_d_own_perunit": -0.001130877446798185,
+      "floor_e1_ci": [
+        -0.0031706362469720328,
+        0.0010956130858416097
+      ],
+      "branch": "M",
+      "rider": {
+        "d_pooledcase": {
+          "value": -0.0026036032568529377,
+          "same_sign_as_primary": true
+        },
+        "d_matchedK": {
+          "value": -4.77976646521272e-05,
+          "same_sign_as_primary": true
+        }
+      },
+      "doc_branch": "GPQA-M"
+    },
+    {
+      "label": "GPQA / mini",
+      "benchmark": "gpqa",
+      "model": "gpt-4.1-mini",
+      "c6_file": "placebo_full_c6_gpt-4.1-mini_gpqa_diamond.json",
+      "e1_file": "placebo_full_e1_e1_mini_gpqa.json",
+      "c6_loaded": true,
+      "e1_loaded": true,
+      "c6_d_own_perunit": -0.0036662221430671833,
+      "c6_ci": [
+        -0.006018017234188109,
+        -0.0012384303307725814
+      ],
+      "floor_e1_d_own_perunit": -0.004542208242279453,
+      "floor_e1_ci": [
+        -0.0069425927319977454,
+        -0.0015781363382137072
+      ],
+      "branch": "M",
+      "rider": {
+        "d_pooledcase": {
+          "value": 0.004897516588629025,
+          "same_sign_as_primary": false
+        },
+        "d_matchedK": {
+          "value": -0.003222981723736029,
+          "same_sign_as_primary": true
+        }
+      },
+      "doc_branch": "GPQA-M"
+    }
+  ],
+  "reopen_flags": {
+    "aime_branch_T": true,
+    "rider_sign_flip": true,
+    "e1_aime_floor_outside_smoke": true,
+    "any_reopen": true
+  },
+  "all_landed": true
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.1",
+  "generated_by": "kappa_rival_preference.py",
+  "args": {
+    "input_cases": "/tmp/aceiling/tier3_inputs/gpt-4.1_gpqa_cases.parquet",
+    "input_dist": "/tmp/aceiling/tier3_inputs/gpt-4.1_gpqa_dist.parquet",
+    "output": "/tmp/results/checkpoints/tier3_hier_gpt-4.1_gpqa.json",
+    "seed": 0,
+    "bootstrap": 10000,
+    "n_sim": 100000,
+    "min_wrong": 1,
+    "shrink": 1.0,
+    "tie_break": "argmin",
+    "tie_seed": 0,
+    "c_gpqa": 4,
+    "aime_c_mode": "mean_distinct",
+    "aime_c_fixed": null,
+    "restrict_case_ids": null
+  },
+  "note": "kappa_empirical = E[alpha|wrong]/((1-p)/(C-1)) over ALL wrong runs. kappa_empirical_subset = same over the held-out TEST runs only (the same population that produces kappa_rival_case). share_explained_mech = rival_case / empirical_subset, so the ratio compares the same test-run population on both sides. kappa_iid_perq = primary null (uniform distractor). kappa_rival_case = leak-free per-case answer-preference null: each test run simulated i.i.d. with wrong voters following the per-case option preference estimated from the OTHER runs of that case, and with leave-one-out case accuracy (no self-prediction). kappa_rival_pool = same but preference pooled over all cases in the cell (negative control). mechanical_addon_case = rival_case - perq. shared_residual_case = empirical - rival_case. CIs: run-level percentile bootstrap (B=10^4) plus case-clustered bootstrap; mc_se_* = Monte Carlo SE of the simulated means (from the per-draw std, aggregated over test runs). If rival_case ~= empirical, the 'shared bias' label over-claims.",
+  "cells": [
+    {
+      "model": "gpt-4.1",
+      "benchmark": "gpqa",
+      "prompt": "zero_shot",
+      "n_runs": 792,
+      "n_cases": 198,
+      "n_wrong": 422,
+      "K": 32,
+      "K_nonuniform": false,
+      "n_K_anomalous": 0,
+      "K_anomalous_ids": [],
+      "p": 0.4461805555555556,
+      "consensus_acc": 0.4671717171717172,
+      "C_options": 4.0,
+      "kappa_empirical": 4.853333135241944,
+      "kappa_empirical_subset": 4.853333135241944,
+      "kappa_iid_perq": 2.228929709275659,
+      "kappa_rival_case": 4.89407880992969,
+      "kappa_rival_pool": 0.3525081943587191,
+      "mechanical_addon_case": 2.665149100654031,
+      "shared_residual_case": -0.040745674687745925,
+      "share_explained_mech": 1.008395400347006,
+      "share_explained_mech_ci": [
+        0.9862257622356371,
+        1.0315896154663082
+      ],
+      "kappa_empirical_ci": [
+        4.77069931212765,
+        4.932757877846944
+      ],
+      "kappa_rival_case_ci": [
+        4.819301252881589,
+        4.966400472423537
+      ],
+      "kappa_rival_pool_ci": [
+        0.35022170332317176,
+        0.3549038011002324
+      ],
+      "kappa_empirical_ci_clustered": [
+        4.698389429805828,
+        4.997514738250399
+      ],
+      "kappa_empirical_subset_ci_clustered": [
+        4.6968765752084005,
+        4.996895247171304
+      ],
+      "kappa_rival_case_ci_clustered": [
+        4.7477626737552185,
+        5.027512032001389
+      ],
+      "share_explained_mech_ci_clustered": [
+        1.0009858828075213,
+        1.0181614894393698
+      ],
+      "mc_se_rival_case": 3.629326404904978e-05,
+      "mc_se_rival_pool": 0.00025239103213603047,
+      "n_test_runs": 422,
+      "n_test_with_draw": 422,
+      "n_test_cases": 109,
+      "n_test_all_q_definable": 422,
+      "n_mc_miss": 0,
+      "coverage_note": "n_test_runs = common valid set S (intersection of q-definable and MC-estimable). n_test_all_q_definable = runs with definable q (superset). n_mc_miss = q-definable but MC produced no wrong draw (theoretical zero or MC miss)."
+    }
+  ]
+}

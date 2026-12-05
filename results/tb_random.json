@@ -1,0 +1,478 @@
+{
+  "schema_version": "1.1",
+  "generated_by": "kappa_rival_preference.py",
+  "args": {
+    "input_cases": "data/raw/case_results_deid.parquet",
+    "input_dist": "data/raw/answer_distributions_deid.parquet",
+    "output": "tb_random.json",
+    "seed": 0,
+    "bootstrap": 10000,
+    "n_sim": 100000,
+    "min_wrong": 1,
+    "shrink": 1.0,
+    "tie_break": "random",
+    "tie_seed": 0,
+    "c_gpqa": 4,
+    "aime_c_mode": "mean_distinct",
+    "aime_c_fixed": null
+  },
+  "note": "kappa_empirical = E[alpha|wrong]/((1-p)/(C-1)) over ALL wrong runs. kappa_empirical_subset = same over the held-out TEST runs only (the same population that produces kappa_rival_case). share_explained_mech = rival_case / empirical_subset, so the ratio compares the same test-run population on both sides. kappa_iid_perq = primary null (uniform distractor). kappa_rival_case = leak-free per-case answer-preference null: each test run simulated i.i.d. with wrong voters following the per-case option preference estimated from the OTHER runs of that case, and with leave-one-out case accuracy (no self-prediction). kappa_rival_pool = same but preference pooled over all cases in the cell (negative control). mechanical_addon_case = rival_case - perq. shared_residual_case = empirical - rival_case. CIs: run-level percentile bootstrap (B=10^4) plus case-clustered bootstrap; mc_se_* = Monte Carlo SE of the simulated means (from the per-draw std, aggregated over test runs). If rival_case ~= empirical, the 'shared bias' label over-claims.",
+  "cells": [
+    {
+      "model": "gpt-4.1",
+      "benchmark": "aime",
+      "prompt": "zero_shot",
+      "n_runs": 450,
+      "n_cases": 180,
+      "n_wrong": 325,
+      "K": 50,
+      "p": 0.12302222222222223,
+      "consensus_acc": 0.16666666666666666,
+      "C_options": 13.977777777777778,
+      "kappa_empirical": 6.91103245021753,
+      "kappa_empirical_subset": 6.193065151102857,
+      "kappa_iid_perq": 2.1294955581695096,
+      "kappa_rival_case": 4.6563063590998715,
+      "kappa_rival_pool": 0.9884259837293973,
+      "mechanical_addon_case": 2.526810800930362,
+      "shared_residual_case": 2.254726091117659,
+      "share_explained_mech": 0.7518581260639055,
+      "share_explained_mech_ci": [
+        0.6844258936233723,
+        0.8263011538653997
+      ],
+      "kappa_empirical_ci": [
+        6.493925369177752,
+        7.349107580033996
+      ],
+      "kappa_rival_case_ci": [
+        4.333989052801269,
+        4.985746551831204
+      ],
+      "kappa_rival_pool_ci": [
+        0.9682924446205112,
+        1.0100197976157164
+      ],
+      "kappa_empirical_ci_clustered": [
+        6.373412862087916,
+        7.466287859407259
+      ],
+      "kappa_empirical_subset_ci_clustered": [
+        5.649873652371993,
+        6.745576510961166
+      ],
+      "kappa_rival_case_ci_clustered": [
+        4.155501572782414,
+        5.228457187733101
+      ],
+      "share_explained_mech_ci_clustered": [
+        0.7050815243085381,
+        0.7995251960174219
+      ],
+      "mc_se_rival_case": 0.0009107853508215678,
+      "mc_se_rival_pool": 0.002357768202397914,
+      "n_test_runs": 333,
+      "n_test_with_draw": 324,
+      "n_test_cases": 123
+    },
+    {
+      "model": "gpt-4.1",
+      "benchmark": "gpqa_diamond",
+      "prompt": "zero_shot",
+      "n_runs": 450,
+      "n_cases": 182,
+      "n_wrong": 325,
+      "K": 50,
+      "p": 0.47373333333333334,
+      "consensus_acc": 0.48,
+      "C_options": 4.0,
+      "kappa_empirical": 5.085225390267193,
+      "kappa_empirical_subset": 4.9196981962218915,
+      "kappa_iid_perq": 2.134619251976447,
+      "kappa_rival_case": 4.468307114646346,
+      "kappa_rival_pool": 2.2869348265722644,
+      "mechanical_addon_case": 2.333687862669899,
+      "shared_residual_case": 0.6169182756208471,
+      "share_explained_mech": 0.9082482169491223,
+      "share_explained_mech_ci": [
+        0.8672584401526687,
+        0.9505112516489069
+      ],
+      "kappa_empirical_ci": [
+        4.984194422248641,
+        5.182406306639901
+      ],
+      "kappa_rival_case_ci": [
+        4.301324343849431,
+        4.635504462733125
+      ],
+      "kappa_rival_pool_ci": [
+        2.254512344262279,
+        2.3176084286601606
+      ],
+      "kappa_empirical_ci_clustered": [
+        4.945379682011358,
+        5.216878374486794
+      ],
+      "kappa_empirical_subset_ci_clustered": [
+        4.738442380922168,
+        5.089330143597682
+      ],
+      "kappa_rival_case_ci_clustered": [
+        4.206709659714508,
+        4.725625102511512
+      ],
+      "share_explained_mech_ci_clustered": [
+        0.8669585714668142,
+        0.9356777532097211
+      ],
+      "mc_se_rival_case": 0.00011575723147423448,
+      "mc_se_rival_pool": 0.00031996296597939513,
+      "n_test_runs": 205,
+      "n_test_with_draw": 188,
+      "n_test_cases": 87
+    },
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "aime",
+      "prompt": "chain_of_thought",
+      "n_runs": 425,
+      "n_cases": 172,
+      "n_wrong": 250,
+      "K": 50,
+      "p": 0.3754352941176471,
+      "consensus_acc": 0.4423529411764706,
+      "C_options": 9.00235294117647,
+      "kappa_empirical": 7.704013261000602,
+      "kappa_empirical_subset": 5.717976220023875,
+      "kappa_iid_perq": 2.5197423211080436,
+      "kappa_rival_case": 4.226786322492367,
+      "kappa_rival_pool": 1.3711682928045739,
+      "mechanical_addon_case": 1.707044001384323,
+      "shared_residual_case": 3.4772269385082355,
+      "share_explained_mech": 0.7392101960288877,
+      "share_explained_mech_ci": [
+        0.6625782520793008,
+        0.8274756268433633
+      ],
+      "kappa_empirical_ci": [
+        7.217131103074141,
+        8.18989602923448
+      ],
+      "kappa_rival_case_ci": [
+        3.9132214215435375,
+        4.560611394885085
+      ],
+      "kappa_rival_pool_ci": [
+        1.3430948877379612,
+        1.4012192204544431
+      ],
+      "kappa_empirical_ci_clustered": [
+        7.166561293607901,
+        8.257527804776975
+      ],
+      "kappa_empirical_subset_ci_clustered": [
+        5.241896478804208,
+        6.212429464502716
+      ],
+      "kappa_rival_case_ci_clustered": [
+        3.7815781025800526,
+        4.759310321965735
+      ],
+      "share_explained_mech_ci_clustered": [
+        0.7139997695171012,
+        0.8254677274889157
+      ],
+      "mc_se_rival_case": 0.002441965544551482,
+      "mc_se_rival_pool": 0.0013283556899099784,
+      "n_test_runs": 204,
+      "n_test_with_draw": 163,
+      "n_test_cases": 98
+    },
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "aime",
+      "prompt": "zero_shot",
+      "n_runs": 1325,
+      "n_cases": 196,
+      "n_wrong": 925,
+      "K": 50,
+      "p": 0.2598943396226415,
+      "consensus_acc": 0.30641509433962266,
+      "C_options": 13.881509433962265,
+      "kappa_empirical": 8.337822580289542,
+      "kappa_empirical_subset": 6.778392217184338,
+      "kappa_iid_perq": 2.489214930446967,
+      "kappa_rival_case": 3.9743938992297543,
+      "kappa_rival_pool": 1.5109886241447532,
+      "mechanical_addon_case": 1.4851789687827872,
+      "shared_residual_case": 4.363428681059787,
+      "share_explained_mech": 0.5863328311327297,
+      "share_explained_mech_ci": [
+        0.5551608761061898,
+        0.6194356731631024
+      ],
+      "kappa_empirical_ci": [
+        7.969392504839642,
+        8.712264423013321
+      ],
+      "kappa_rival_case_ci": [
+        3.856719543733113,
+        4.091063288576226
+      ],
+      "kappa_rival_pool_ci": [
+        1.487201482526538,
+        1.5358030922452484
+      ],
+      "kappa_empirical_ci_clustered": [
+        7.803184235325229,
+        8.88781373396874
+      ],
+      "kappa_empirical_subset_ci_clustered": [
+        6.371931751004995,
+        7.19843311570605
+      ],
+      "kappa_rival_case_ci_clustered": [
+        3.707755973916043,
+        4.251964580979591
+      ],
+      "share_explained_mech_ci_clustered": [
+        0.5554748335730478,
+        0.6049589438295648
+      ],
+      "mc_se_rival_case": 0.0016992794775707767,
+      "mc_se_rival_pool": 0.0017940112769452648,
+      "n_test_runs": 912,
+      "n_test_with_draw": 818,
+      "n_test_cases": 190
+    },
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "gpqa_diamond",
+      "prompt": "chain_of_thought",
+      "n_runs": 425,
+      "n_cases": 180,
+      "n_wrong": 250,
+      "K": 50,
+      "p": 0.5496470588235294,
+      "consensus_acc": 0.5811764705882353,
+      "C_options": 4.0,
+      "kappa_empirical": 5.167147335423197,
+      "kappa_empirical_subset": 4.624817136886102,
+      "kappa_iid_perq": 2.524766647418885,
+      "kappa_rival_case": 4.112055554211859,
+      "kappa_rival_pool": 2.7269385469022547,
+      "mechanical_addon_case": 1.5872889067929745,
+      "shared_residual_case": 1.0550917812113374,
+      "share_explained_mech": 0.8891282471290344,
+      "share_explained_mech_ci": [
+        0.8284212804299812,
+        0.9563959745097923
+      ],
+      "kappa_empirical_ci": [
+        4.992351097178683,
+        5.339825235109716
+      ],
+      "kappa_rival_case_ci": [
+        3.903613211979484,
+        4.327902755880657
+      ],
+      "kappa_rival_pool_ci": [
+        2.668464924548952,
+        2.786007933133744
+      ],
+      "kappa_empirical_ci_clustered": [
+        4.9785421271405905,
+        5.356134244958518
+      ],
+      "kappa_empirical_subset_ci_clustered": [
+        4.313676734657841,
+        4.925645560840269
+      ],
+      "kappa_rival_case_ci_clustered": [
+        3.784551738192983,
+        4.456763201621473
+      ],
+      "share_explained_mech_ci_clustered": [
+        0.8439721382697357,
+        0.9396102735844123
+      ],
+      "mc_se_rival_case": 0.0004586378655042755,
+      "mc_se_rival_pool": 0.0016316856054197745,
+      "n_test_runs": 150,
+      "n_test_with_draw": 138,
+      "n_test_cases": 70
+    },
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "gpqa_diamond",
+      "prompt": "zero_shot",
+      "n_runs": 1325,
+      "n_cases": 198,
+      "n_wrong": 925,
+      "K": 50,
+      "p": 0.49192452830188677,
+      "consensus_acc": 0.5162264150943396,
+      "C_options": 4.0,
+      "kappa_empirical": 4.855205472852531,
+      "kappa_empirical_subset": 4.535422593374323,
+      "kappa_iid_perq": 2.182047200507892,
+      "kappa_rival_case": 3.551498250043198,
+      "kappa_rival_pool": 2.2751652688130055,
+      "mechanical_addon_case": 1.3694510495353063,
+      "shared_residual_case": 1.303707222809333,
+      "share_explained_mech": 0.7830578467443116,
+      "share_explained_mech_ci": [
+        0.7600468589533882,
+        0.8072005956225885
+      ],
+      "kappa_empirical_ci": [
+        4.779370814664931,
+        4.9290070217276085
+      ],
+      "kappa_rival_case_ci": [
+        3.4725557129474107,
+        3.6330922966406285
+      ],
+      "kappa_rival_pool_ci": [
+        2.258456033325328,
+        2.2918032057716626
+      ],
+      "kappa_empirical_ci_clustered": [
+        4.7291098557360245,
+        4.980840406224784
+      ],
+      "kappa_empirical_subset_ci_clustered": [
+        4.381977078165725,
+        4.684105421598322
+      ],
+      "kappa_rival_case_ci_clustered": [
+        3.3506702278575857,
+        3.7524425559346413
+      ],
+      "share_explained_mech_ci_clustered": [
+        0.74818264490702,
+        0.8103804806378352
+      ],
+      "mc_se_rival_case": 0.00027782631976067395,
+      "mc_se_rival_pool": 0.0008712621872474824,
+      "n_test_runs": 641,
+      "n_test_with_draw": 601,
+      "n_test_cases": 154
+    },
+    {
+      "model": "gpt-4.1-nano",
+      "benchmark": "aime",
+      "prompt": "zero_shot",
+      "n_runs": 450,
+      "n_cases": 178,
+      "n_wrong": 350,
+      "K": 50,
+      "p": 0.16315555555555555,
+      "consensus_acc": 0.2288888888888889,
+      "C_options": 20.09111111111111,
+      "kappa_empirical": 8.259686957049537,
+      "kappa_empirical_subset": 7.1713485277269875,
+      "kappa_iid_perq": 2.691183151955922,
+      "kappa_rival_case": 6.054322206490664,
+      "kappa_rival_pool": 1.7993230096694013,
+      "mechanical_addon_case": 3.3631390545347415,
+      "shared_residual_case": 2.205364750558873,
+      "share_explained_mech": 0.8442376190590233,
+      "share_explained_mech_ci": [
+        0.7487603509491325,
+        0.9545384170283768
+      ],
+      "kappa_empirical_ci": [
+        7.581808608301785,
+        8.968884589121643
+      ],
+      "kappa_rival_case_ci": [
+        5.605245270795791,
+        6.51789540486384
+      ],
+      "kappa_rival_pool_ci": [
+        1.7713976966194198,
+        1.8292740582963032
+      ],
+      "kappa_empirical_ci_clustered": [
+        7.5399284313850226,
+        8.975313249171583
+      ],
+      "kappa_empirical_subset_ci_clustered": [
+        6.505645107161935,
+        7.85904531572233
+      ],
+      "kappa_rival_case_ci_clustered": [
+        5.4925651385097565,
+        6.64912255773006
+      ],
+      "share_explained_mech_ci_clustered": [
+        0.7947091528691227,
+        0.8909475213180654
+      ],
+      "mc_se_rival_case": 0.0018556092070763082,
+      "mc_se_rival_pool": 0.002198141786008181,
+      "n_test_runs": 308,
+      "n_test_with_draw": 286,
+      "n_test_cases": 128
+    },
+    {
+      "model": "gpt-4.1-nano",
+      "benchmark": "gpqa_diamond",
+      "prompt": "zero_shot",
+      "n_runs": 450,
+      "n_cases": 178,
+      "n_wrong": 350,
+      "K": 50,
+      "p": 0.38497777777777775,
+      "consensus_acc": 0.4022222222222222,
+      "C_options": 4.0,
+      "kappa_empirical": 3.709691739103503,
+      "kappa_empirical_subset": 3.564045548134266,
+      "kappa_iid_perq": 1.825046212556733,
+      "kappa_rival_case": 3.098589811025486,
+      "kappa_rival_pool": 1.8511859008306075,
+      "mechanical_addon_case": 1.2735435984687529,
+      "shared_residual_case": 0.6111019280780172,
+      "share_explained_mech": 0.8694024162086142,
+      "share_explained_mech_ci": [
+        0.8276257885659414,
+        0.9134913013148872
+      ],
+      "kappa_empirical_ci": [
+        3.6093399644870234,
+        3.8058555117378643
+      ],
+      "kappa_rival_case_ci": [
+        2.987188691099255,
+        3.209715315209809
+      ],
+      "kappa_rival_pool_ci": [
+        1.8287950938670112,
+        1.8739222323459668
+      ],
+      "kappa_empirical_ci_clustered": [
+        3.5924395653592205,
+        3.8244689268432186
+      ],
+      "kappa_empirical_subset_ci_clustered": [
+        3.4253847194797573,
+        3.702269386606618
+      ],
+      "kappa_rival_case_ci_clustered": [
+        2.937227277615831,
+        3.2591638684822097
+      ],
+      "share_explained_mech_ci_clustered": [
+        0.8381970032585044,
+        0.9010588610461743
+      ],
+      "mc_se_rival_case": 0.0003692552207636729,
+      "mc_se_rival_pool": 0.0005215632739375183,
+      "n_test_runs": 244,
+      "n_test_with_draw": 220,
+      "n_test_cases": 112
+    }
+  ]
+}

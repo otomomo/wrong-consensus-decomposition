@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.1",
+  "generated_by": "kappa_rival_preference.py",
+  "args": {
+    "input_cases": "e1_mini_aime_cases.parquet",
+    "input_dist": "e1_mini_aime_dist.parquet",
+    "output": "e1_kappa_rival_mini_aime.json",
+    "seed": 0,
+    "bootstrap": 10000,
+    "n_sim": 100000,
+    "min_wrong": 1,
+    "shrink": 1.0,
+    "tie_break": "argmin",
+    "tie_seed": 0,
+    "c_gpqa": 4,
+    "aime_c_mode": "mean_distinct",
+    "aime_c_fixed": null
+  },
+  "note": "kappa_empirical = E[alpha|wrong]/((1-p)/(C-1)) over ALL wrong runs. kappa_empirical_subset = same over the held-out TEST runs only (the same population that produces kappa_rival_case). share_explained_mech = rival_case / empirical_subset, so the ratio compares the same test-run population on both sides. kappa_iid_perq = primary null (uniform distractor). kappa_rival_case = leak-free per-case answer-preference null: each test run simulated i.i.d. with wrong voters following the per-case option preference estimated from the OTHER runs of that case, and with leave-one-out case accuracy (no self-prediction). kappa_rival_pool = same but preference pooled over all cases in the cell (negative control). mechanical_addon_case = rival_case - perq. shared_residual_case = empirical - rival_case. CIs: run-level percentile bootstrap (B=10^4) plus case-clustered bootstrap; mc_se_* = Monte Carlo SE of the simulated means (from the per-draw std, aggregated over test runs). If rival_case ~= empirical, the 'shared bias' label over-claims.",
+  "cells": [
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "aime",
+      "prompt": "zero_shot",
+      "n_runs": 800,
+      "n_cases": 200,
+      "n_wrong": 773,
+      "K": 32,
+      "K_nonuniform": false,
+      "n_K_anomalous": 0,
+      "K_anomalous_ids": [],
+      "p": 0.03703125,
+      "consensus_acc": 0.03375,
+      "C_options": 11.00125,
+      "kappa_empirical": 4.865008735308299,
+      "kappa_empirical_subset": 4.865008735308299,
+      "kappa_iid_perq": 2.006806629161481,
+      "kappa_rival_case": 4.948905118417777,
+      "kappa_rival_pool": 0.6995899901730219,
+      "mechanical_addon_case": 2.942098489256296,
+      "shared_residual_case": -0.08389638310947767,
+      "share_explained_mech": 1.017244857650633,
+      "share_explained_mech_ci": [
+        0.9548995828086294,
+        1.0839155848465922
+      ],
+      "kappa_empirical_ci": [
+        4.6428881479089315,
+        5.083780876633266
+      ],
+      "kappa_rival_case_ci": [
+        4.73913125134189,
+        5.1638183018737145
+      ],
+      "kappa_rival_pool_ci": [
+        0.6976021908366579,
+        0.7018582119869763
+      ],
+      "kappa_empirical_ci_clustered": [
+        4.424945790863364,
+        5.306688066964308
+      ],
+      "kappa_empirical_subset_ci_clustered": [
+        4.425805974665402,
+        5.295405917641613
+      ],
+      "kappa_rival_case_ci_clustered": [
+        4.530857136655446,
+        5.386401746937589
+      ],
+      "share_explained_mech_ci_clustered": [
+        1.0130685512407738,
+        1.0221446287226372
+      ],
+      "mc_se_rival_case": 7.418972963779161e-05,
+      "mc_se_rival_pool": 0.00014724056881331747,
+      "n_test_runs": 773,
+      "n_test_with_draw": 773,
+      "n_test_cases": 194
+    }
+  ]
+}

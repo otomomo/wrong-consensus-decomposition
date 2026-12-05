@@ -1,0 +1,13 @@
+Cell: gpt-4.1-mini|aime|zero_shot
+  C=13.88  K=50  n_runs=1325  n_cases=196
+  B=500  n_sim=5000  seed=0
+  Point: φ=0.5915  n_test=915  n_frozen=915  (24.5s)
+  frozen B=20/500
+  frozen B=40/500
+  frozen B=60/500
+  frozen B=80/500
+  frozen B=100/500
+  frozen B=120/500
+  frozen B=140/500
+  frozen B=160/500
+  frozen B=180/500

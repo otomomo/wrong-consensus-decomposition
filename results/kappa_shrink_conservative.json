@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "kappa_shrink_conservative.py",
+  "args": {
+    "input": "results/kappa_rival_shrink_lam1.0.json",
+    "output": "results/kappa_shrink_conservative.json"
+  },
+  "note": "phi_conservative = phi * (n_draw / n_test): non-draw test runs counted as zero in the rival numerator; derived from the committed lambda=1 shrinkage evidence (n_sim=2e4).",
+  "cells": [
+    {
+      "model": "gpt-4.1",
+      "benchmark": "aime",
+      "prompt": "zero_shot",
+      "phi_lambda1": 0.7519521543057812,
+      "n_test_runs": 320,
+      "n_test_with_draw": 320,
+      "draw_fraction": 1.0,
+      "phi_conservative": 0.7519521543057812,
+      "phi_drop": 0.0
+    },
+    {
+      "model": "gpt-4.1",
+      "benchmark": "gpqa_diamond",
+      "prompt": "zero_shot",
+      "phi_lambda1": 0.9036762572924718,
+      "n_test_runs": 188,
+      "n_test_with_draw": 188,
+      "draw_fraction": 1.0,
+      "phi_conservative": 0.9036762572924718,
+      "phi_drop": 0.0
+    },
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "aime",
+      "prompt": "chain_of_thought",
+      "phi_lambda1": 0.7774696258476328,
+      "n_test_runs": 161,
+      "n_test_with_draw": 161,
+      "draw_fraction": 1.0,
+      "phi_conservative": 0.7774696258476328,
+      "phi_drop": 0.0
+    },
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "aime",
+      "prompt": "zero_shot",
+      "phi_lambda1": 0.5901038320347826,
+      "n_test_runs": 798,
+      "n_test_with_draw": 798,
+      "draw_fraction": 1.0,
+      "phi_conservative": 0.5901038320347826,
+      "phi_drop": 0.0
+    },
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "gpqa_diamond",
+      "prompt": "chain_of_thought",
+      "phi_lambda1": 0.8924511710783225,
+      "n_test_runs": 138,
+      "n_test_with_draw": 138,
+      "draw_fraction": 1.0,
+      "phi_conservative": 0.8924511710783225,
+      "phi_drop": 0.0
+    },
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "gpqa_diamond",
+      "prompt": "zero_shot",
+      "phi_lambda1": 0.7848700466149093,
+      "n_test_runs": 595,
+      "n_test_with_draw": 595,
+      "draw_fraction": 1.0,
+      "phi_conservative": 0.7848700466149093,
+      "phi_drop": 0.0
+    },
+    {
+      "model": "gpt-4.1-nano",
+      "benchmark": "aime",
+      "prompt": "zero_shot",
+      "phi_lambda1": 0.8736198540144863,
+      "n_test_runs": 284,
+      "n_test_with_draw": 284,
+      "draw_fraction": 1.0,
+      "phi_conservative": 0.8736198540144863,
+      "phi_drop": 0.0
+    },
+    {
+      "model": "gpt-4.1-nano",
+      "benchmark": "gpqa_diamond",
+      "prompt": "zero_shot",
+      "phi_lambda1": 0.8727131806009476,
+      "n_test_runs": 216,
+      "n_test_with_draw": 216,
+      "draw_fraction": 1.0,
+      "phi_conservative": 0.8727131806009476,
+      "phi_drop": 0.0
+    }
+  ]
+}

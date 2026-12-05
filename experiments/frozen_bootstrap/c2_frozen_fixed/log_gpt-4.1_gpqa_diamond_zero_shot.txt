@@ -1,0 +1,33 @@
+Cell: gpt-4.1|gpqa_diamond|zero_shot
+  C=4.00  K=50  n_runs=450  n_cases=182
+  B=500  n_sim=5000  seed=0
+  Point: φ=0.9089  n_test=205  n_frozen=205  (3.3s)
+  frozen B=20/500
+  frozen B=40/500
+  frozen B=60/500
+  frozen B=80/500
+  frozen B=100/500
+  frozen B=120/500
+  frozen B=140/500
+  frozen B=160/500
+  frozen B=180/500
+  frozen B=200/500
+  frozen B=220/500
+  frozen B=240/500
+  frozen B=260/500
+  frozen B=280/500
+  frozen B=300/500
+  frozen B=320/500
+  frozen B=340/500
+  frozen B=360/500
+  frozen B=380/500
+  frozen B=400/500
+  frozen B=420/500
+  frozen B=440/500
+  frozen B=460/500
+  frozen B=480/500
+  frozen B=500/500
+  Frozen: mean=0.909411  sd=0.01675  CI=[0.876659, 0.940915]  (1587.1s)
+
+  VERDICT: N/A
+  Written: experiments/frozen_bootstrap/c2_frozen_fixed/c2frozen_gpt-4.1_gpqa_diamond_zero_shot_B500.json

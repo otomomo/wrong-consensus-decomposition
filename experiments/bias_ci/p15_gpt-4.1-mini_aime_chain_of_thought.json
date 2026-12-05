@@ -1,0 +1,18 @@
+{
+  "cell": "gpt-4.1-mini|aime|chain_of_thought",
+  "model": "gpt-4.1-mini",
+  "benchmark": "aime",
+  "prompt": "chain_of_thought",
+  "phi_point": 0.4678214649126883,
+  "kappa_rival": 4.756945189323103,
+  "kappa_emp_subset": 10.168291850847233,
+  "bias": 0.0003531750557460578,
+  "phi_bc": 0.4674682898569422,
+  "ci_refit_lo": 0.41605328026990607,
+  "ci_refit_hi": 0.5337603865883176,
+  "n_boot_valid": 1000,
+  "n_boot_total": 1000,
+  "n_sim": 10000,
+  "seed": 0,
+  "elapsed_s": 2741.961502313614
+}

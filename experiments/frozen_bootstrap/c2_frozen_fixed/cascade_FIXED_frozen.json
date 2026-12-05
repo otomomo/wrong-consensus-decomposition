@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Genuine fixed-pipeline FROZEN-q bootstrap CI (B=500, n_sim=5000, seed 0). Fix for the C2 'CI = copied re-fit' mismatch: CIs are centered on the fixed point, not the byte-identical copy of the buggy re-fit CI.",
+  "supersedes": "experiments/frozen_bootstrap/c2_cascade_FIXED.json (carried copied re-fit CIs)",
+  "n_pass": 8,
+  "n_cells": 8,
+  "all_within_ci": true,
+  "max_abs_d_canon": 0.003066,
+  "missing": [],
+  "cells": [
+    {
+      "cell": "gpt-4.1|aime|zero_shot",
+      "point": 0.753637,
+      "canonical": 0.752976,
+      "d_canon": 0.000661,
+      "n_test": 333,
+      "ci": [
+        0.704918,
+        0.812052
+      ],
+      "ci_center": 0.758485,
+      "boot_se_sd": 0.027511,
+      "within_ci": true,
+      "old_refit_ci": [
+        0.7334,
+        0.8389
+      ]
+    },
+    {
+      "cell": "gpt-4.1|gpqa_diamond|zero_shot",
+      "point": 0.908867,
+      "canonical": 0.908995,
+      "d_canon": -0.000128,
+      "n_test": 205,
+      "ci": [
+        0.881794,
+        0.93834
+      ],
+      "ci_center": 0.910067,
+      "boot_se_sd": 0.015435,
+      "within_ci": true,
+      "old_refit_ci": [
+        0.8773,
+        0.9518
+      ]
+    },
+    {
+      "cell": "gpt-4.1-mini|aime|zero_shot",
+      "point": 0.591533,
+      "canonical": 0.594599,
+      "d_canon": -0.003066,
+      "n_test": 915,
+      "ci": [
+        0.563821,
+        0.624806
+      ],
+      "ci_center": 0.594314,
+      "boot_se_sd": 0.015247,
+      "within_ci": true,
+      "old_refit_ci": [
+        0.5772,
+        0.6554
+      ]
+    },
+    {
+      "cell": "gpt-4.1-mini|gpqa_diamond|zero_shot",
+      "point": 0.788047,
+      "canonical": 0.785181,
+      "d_canon": 0.002866,
+      "n_test": 639,
+      "ci": [
+        0.769734,
+        0.807327
+      ],
+      "ci_center": 0.78853,
+      "boot_se_sd": 0.009451,
+      "within_ci": true,
+      "old_refit_ci": [
+        0.7666,
+        0.8423
+      ]
+    },
+    {
+      "cell": "gpt-4.1-mini|aime|chain_of_thought",
+      "point": 0.748748,
+      "canonical": 0.745927,
+      "d_canon": 0.002821,
+      "n_test": 204,
+      "ci": [
+        0.678989,
+        0.82433
+      ],
+      "ci_center": 0.75166,
+      "boot_se_sd": 0.039334,
+      "within_ci": true,
+      "old_refit_ci": [
+        0.7248,
+        0.866
+      ]
+    },
+    {
+      "cell": "gpt-4.1-mini|gpqa_diamond|chain_of_thought",
+      "point": 0.890625,
+      "canonical": 0.888873,
+      "d_canon": 0.001752,
+      "n_test": 150,
+      "ci": [
+        0.842981,
+        0.934861
+      ],
+      "ci_center": 0.888921,
+      "boot_se_sd": 0.024297,
+      "within_ci": true,
+      "old_refit_ci": [
+        0.869,
+        0.9768
+      ]
+    },
+    {
+      "cell": "gpt-4.1-nano|aime|zero_shot",
+      "point": 0.851334,
+      "canonical": 0.853998,
+      "d_canon": -0.002664,
+      "n_test": 310,
+      "ci": [
+        0.766666,
+        0.96279
+      ],
+      "ci_center": 0.864728,
+      "boot_se_sd": 0.0501,
+      "within_ci": true,
+      "old_refit_ci": [
+        0.807,
+        0.9115
+      ]
+    },
+    {
+      "cell": "gpt-4.1-nano|gpqa_diamond|zero_shot",
+      "point": 0.876768,
+      "canonical": 0.874009,
+      "d_canon": 0.002759,
+      "n_test": 243,
+      "ci": [
+        0.842569,
+        0.914057
+      ],
+      "ci_center": 0.878313,
+      "boot_se_sd": 0.018451,
+      "within_ci": true,
+      "old_refit_ci": [
+        0.8509,
+        0.9223
+      ]
+    }
+  ]
+}

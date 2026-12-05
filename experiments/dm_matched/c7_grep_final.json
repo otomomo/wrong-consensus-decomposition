@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-11-03",
+  "purpose": "C7: full-text grep final list \u2014 phrases needing revision per KBS plan",
+  "source_file": "paper/main.tex",
+  "targets": {
+    "T1_phi_bounds": [],
+    "T7_absorbed": [
+      {
+        "line": 87,
+        "phrase": "absorbed",
+        "text": "absorbed by a run-level preference-heterogeneity reference. A controlled"
+      },
+      {
+        "line": 828,
+        "phrase": "absorbed",
+        "text": "AIME vs.\\ $0.85$--$1.01$ on GPQA). The dispersion parameter is fitted on a random \\emph{held-out half} of the eligible c"
+      },
+      {
+        "line": 870,
+        "phrase": "absorbed",
+        "text": "it is largely absorbed by the per-case preference, and on open-domain a"
+      },
+      {
+        "line": 1150,
+        "phrase": "absorbed",
+        "text": "Appendix~\\ref{app:dispersion} shows is more than absorbed by a calibrated run-level"
+      },
+      {
+        "line": 1610,
+        "phrase": "absorbed",
+        "text": "residual on AIME is therefore more than absorbed by this calibrated"
+      }
+    ],
+    "T12_inherited": [
+      {
+        "line": 647,
+        "phrase": "inherited",
+        "text": "1983--2025; the subset is inherited from the release, not chosen by the authors);"
+      },
+      {
+        "line": 688,
+        "phrase": "inherited",
+        "text": "top-p) are inherited from Ding's collection pipeline and are"
+      },
+      {
+        "line": 695,
+        "phrase": "inherited",
+        "text": "the raw argmax of that run's own answer counts, which were untied, and these labels are inherited rather than recomputed"
+      }
+    ],
+    "T5T8_two_run": [
+      {
+        "line": 90,
+        "phrase": "two-run",
+        "text": "($\\phi\\approx1$), robust to a two-run design; the largest model's AIME"
+      },
+      {
+        "line": 465,
+        "phrase": "two run",
+        "text": "one wrong run and at least two runs in total; every wrong run of an"
+      },
+      {
+        "line": 935,
+        "phrase": "two-run",
+        "text": "above $1$. Three checks bear out this reading. First, the two-run"
+      },
+      {
+        "line": 957,
+        "phrase": "two run",
+        "text": "\\emph{own} sampling structure (two runs, $K=50$, one leave-one-out donor per"
+      },
+      {
+        "line": 974,
+        "phrase": "two run",
+        "text": "Tier-3 cell to its first two runs per question (matching the published"
+      },
+      {
+        "line": 977,
+        "phrase": "two-run",
+        "text": "\\texttt{results/tier3\\_kappa\\_r2.json}). The two-run"
+      },
+      {
+        "line": 1724,
+        "phrase": "two run",
+        "text": "fraction of pairs on which the two runs select different plurality"
+      }
+    ]
+  },
+  "total_matches": 15,
+  "action": "Each match needs a T-number assignment and locked replacement text per KBS_REVISION_PLAN.md \u00a73"
+}

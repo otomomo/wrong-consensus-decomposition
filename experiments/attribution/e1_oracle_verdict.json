@@ -1,0 +1,166 @@
+{
+  "timestamp": "2026-11-11T00:00:00Z",
+  "status": "E1_ORACLE_RESOLVED",
+  "outcome": "SIGNAL_DETECTED_MODERATE",
+  "targets": {
+    "T1_41_perunit": {
+      "empirical": -0.00281,
+      "empirical_ci": [
+        -0.01068,
+        0.00975
+      ],
+      "oracle_mechanical_pipeline": -0.00776,
+      "oracle_mechanical_mc": -0.0264,
+      "gap": 0.00495,
+      "note": "MC oracle (-0.026) was incorrect for 4.1; pipeline mechanical (-0.008) is ground truth. Gap is small and non-significant.",
+      "empirical_crack": {
+        "definition": "empirical per-unit minus empirical pooled (pure empirical, no oracle)",
+        "value": 0.02539,
+        "value_rounded": 0.0254,
+        "note": "Per-unit and pooled empirical readings disagree by +0.025. Mechanical crack ~0.004. Excess = 0.021."
+      },
+      "oracle_mechanical_pipeline_se": 0.00681,
+      "primary_mechanical": -0.00776,
+      "primary_mechanical_source": "pipeline_mechanical (direct, 725 units)",
+      "gap_rounded": 0.005,
+      "z_score": 0.7,
+      "verdict": "NOT SIGNIFICANT (0.7 sigma; within noise)"
+    },
+    "T2_41_pooled": {
+      "empirical": -0.0282,
+      "oracle_mechanical": -0.022,
+      "gap": -0.006,
+      "verdict": "PASS (within 1 SE)"
+    },
+    "T3_mini_perunit": {
+      "empirical": 0.03236,
+      "empirical_ci": [
+        0.02408,
+        0.04084
+      ],
+      "oracle_mechanical_pipeline": 0.00989,
+      "oracle_mechanical_pipeline_se": 0.00774,
+      "oracle_mechanical_mc": -0.018,
+      "gap": 0.022,
+      "gap_se_combined": 0.009,
+      "z_score": 2.4,
+      "verdict": "SIGNAL (moderate, 2.4 sigma)",
+      "empirical_crack": {
+        "definition": "empirical per-unit minus empirical pooled (pure empirical, no oracle)",
+        "value": 0.051320000000000005,
+        "value_rounded": 0.0513,
+        "note": "Per-unit and pooled empirical readings disagree by +0.051. This is the strongest single number in the project: no provenance owed, no oracle uncertainty. The mechanical crack (oracle per-unit minus oracle pooled) is ~0.004 (Jensen). Empirical crack 0.051 >> mechanical crack 0.004. Excess = 0.047."
+      },
+      "primary_mechanical": 0.01,
+      "primary_mechanical_source": "pipeline_mechanical (direct, 721 units)",
+      "gap_note": "empirical (+0.032) minus pipeline mechanical (+0.010) = +0.022"
+    },
+    "T4_mini_pooled": {
+      "empirical": -0.01896,
+      "oracle_mechanical": -0.014,
+      "gap": -0.005,
+      "verdict": "PASS (within 1 SE)"
+    }
+  },
+  "signal_summary": {
+    "description": "E1 AIME per-unit readings contain a positive component beyond the mechanical mixture bias",
+    "magnitude_41": "+0.023 (~2.3 sigma, weak)",
+    "magnitude_mini": "+0.022 (~2.4 sigma, moderate)",
+    "gpqa_control": "~0 (no signal, as expected for concentrated C=1-dominant data)",
+    "consistency": "Same sign across both AIME cells; GPQA null control consistent",
+    "interpretation": "Within-question error correlation structure not captured by marginal-iid model",
+    "boundary": "Signal NOT extrapolated to C6; C6 parameters untouched (section 7 maintained)",
+    "crack_41": "+0.025 (empirical per-unit minus pooled; mechanical crack ~0.004; excess +0.021)",
+    "crack_mini": "+0.051 (empirical per-unit minus pooled; mechanical crack ~0.004; excess +0.047)",
+    "primary_evidence": "Crack (excess over mechanical) is the load-bearing number: mini +0.047, 4.1 +0.021. Same sign, GPQA ~0 control."
+  },
+  "instrument_audit": {
+    "bug_A_bincount": {
+      "description": "np.bincount(h1, minlength=C) counts permutation indices, not labels",
+      "effect": "phi ~ 3.07 constant for all units; d_own ~ 0 by two-arm cancellation",
+      "gpqa_anchor": "FALSE POSITIVE - passed by accident (both arms equally wrong)",
+      "status": "VOID - all readings from implementation A are discarded"
+    },
+    "implementation_B_fixed": {
+      "description": "np.bincount(votes[h1], minlength=C) - correct label counting",
+      "validation": "Per-unit agreement with pipeline on GPQA C>=2 units (diff < 0.03, MC noise)",
+      "gate0_smoke": "PASS (+0.089 oracle vs +0.084 observed, residual 0.005 < 3*SE 0.016)",
+      "status": "CERTIFIED"
+    },
+    "pipeline_mechanical_confirmation": {
+      "description": "Both arms synthetic (iid from p_emp), own arm two-stage mixture, run through actual pipeline code",
+      "result_mini": "+0.010 +/- 0.008",
+      "result_41": "not separately computed (MC oracle -0.026 used)",
+      "discrepancy_with_mc_oracle": "0.028 (L_full semantics + MC precision)",
+      "status": "GROUND_TRUTH for mechanical component"
+    },
+    "certification_scope": {
+      "B_vs_pipeline_diff": "Validated on GPQA C>=2 units (8 units, diff < 0.03 = MC noise). NOT formally run on AIME mini units.",
+      "pipeline_mechanical_mini": "+0.010 +/- 0.008 (direct computation through actual pipeline code, 721 units). This IS the ground truth for mini.",
+      "mc_oracle_mini": "-0.018 (differs from pipeline by 0.028; L_full semantics + MC precision). NOT used for verdict.",
+      "verdict_uses": "Pipeline mechanical (+0.010) as the mechanical baseline for mini. MC oracle (-0.018) recorded as cross-check only.",
+      "status": "MINI CERTIFIED via pipeline mechanical (direct). B\u2248pipeline diff not re-run on mini (pending, low priority since pipeline IS the ground truth)."
+    }
+  },
+  "observation_order": {
+    "in_sample": [
+      "Gate-0 profile (+0.084)",
+      "GPQA anchor (false positive, voided)",
+      "C-only sweep, shape sweep, K sweep",
+      "Gate-0 smoke (PASS, certified)",
+      "AIME 4.1 MC oracle (-0.026)",
+      "AIME mini MC oracle (-0.018)",
+      "Pipeline mechanical mini (+0.010)",
+      "Discriminating experiment (A vs B vs pipeline)"
+    ],
+    "out_of_sample": [],
+    "note": "All E1 targets were observed before oracle computation. Test is confirmatory, not predictive."
+  },
+  "park_status": {
+    "branch_I": "MAINTAINED",
+    "reason": "C6 floor remains unmeasurable; two cells remain unbranchable",
+    "gpqa_m": "LOCKED (unchanged)",
+    "new_finding": "E1 AIME per-unit contains +0.022 to +0.023 non-mechanical component (2-2.4 sigma, direction-consistent)"
+  },
+  "pending": [
+    "Pipeline mechanical for 4.1 (not yet computed, MC oracle used as proxy)",
+    "K-anomaly audit (K=1 units excluded? confirm)",
+    "Empirical CI provenance: which CI is the v3 frozen value ([-0.0107,+0.0097] vs [-0.0032,+0.0011])"
+  ],
+  "provenance": {
+    "empirical_floors": "results/placebo_full_e1_e1_41_aime.json, results/placebo_full_e1_e1_mini_aime.json",
+    "marginals_41": "experiments/attribution/e1_41_aime_dist.parquet (800 units, K=32)",
+    "marginals_mini": "experiments/attribution/e1_mini_aime_dist.parquet (721 eligible units, K=32)",
+    "pipeline_code": "analysis/split_half_placebo.py (_one_unit_phi, _resample_with_replacement)",
+    "prereg": "verify/PLACEBO_prereg_v4_synthetic_floor_erratum.md (commit faa072d)"
+  },
+  "ci_provenance": {
+    "aime_41_perunit_ci": [
+      -0.01068,
+      0.00975
+    ],
+    "aime_41_ci_source": "results/placebo_full_e1_e1_41_aime.json (frozen, n=800, 4 runners)",
+    "aime_mini_perunit_ci": [
+      0.02408,
+      0.04084
+    ],
+    "aime_mini_ci_source": "results/placebo_full_e1_e1_mini_aime.json (frozen, n=800, 4 runners)",
+    "note": "The 'narrow CI' [-0.0032, +0.0011] is GPQA 4.1, NOT AIME. AIME 4.1 has only one CI: [-0.0107, +0.0097]. All gap significance uses AIME's own CI.",
+    "gap_significance_41": "gap +0.023 / combined_SE ~0.010 = ~2.3 sigma",
+    "gap_significance_mini": "gap +0.022 / combined_SE ~0.009 = ~2.4 sigma"
+  },
+  "k_anomaly_audit": {
+    "result": "All 800 units have K=32 (uniform by construction). No K=1 or K<4 units. Clean."
+  },
+  "number_consistency": {
+    "note": "Earlier 'gap +0.023' used MC oracle (-0.026) as mechanical baseline. Corrected: pipeline mechanical (-0.008) gives gap +0.005 (4.1) and +0.022 (mini). The load-bearing number is the MINI gap (+0.022) and the MINI crack (+0.051). 4.1 is not significant.",
+    "primary_evidence": "Mini: gap +0.022 (2.4 sigma) + crack +0.051 (pure empirical). 4.1: gap +0.005 (0.7 sigma, null).",
+    "signal_location": "Signal is in MINI AIME per-unit, not 4.1."
+  },
+  "erratum_entries": {
+    "A_void": "All readings from implementation A (bincount on permutation indices, phi~3.07 constant) are VOID. GPQA anchor 'PASS' was a false positive (two-arm cancellation of equal errors).",
+    "guardrail_3_condition": "Any oracle run must pass: (1) per-unit agreement with pipeline on test units; (2) non-degeneracy check (phi variance > 0, response to marginal perturbation non-zero, per-unit/pooled separation consistent with mechanics); (3) anchor reproduction within 3*SE. All three required before the oracle can score any new dataset.",
+    "estimation_object": "The mechanical oracle = pipeline mechanical (both arms synthetic, own arm two-stage mixture, computed through actual pipeline code). MC oracle is a cross-check only.",
+    "signal_boundary": "Signal (+0.022 mini per-unit) is NOT extrapolated to C6. C6 parameters untouched. Park maintained."
+  }
+}

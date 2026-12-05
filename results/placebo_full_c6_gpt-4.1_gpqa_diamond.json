@@ -1,0 +1,29 @@
+{
+  "cell": "gpt-4.1|gpqa_diamond|zero_shot",
+  "n_units": 450,
+  "n_runners": 18,
+  "n_skipped_degenerate": 0,
+  "null": "bayes_dirichlet",
+  "alpha0": 1.0,
+  "n_sim": 20000,
+  "n_splits": 30,
+  "seed": 0,
+  "K_matched": 32,
+  "n_matched_used": 450,
+  "phi_real_pooled": 0.9881425248060314,
+  "phi_own_pooled": 0.9902207522113292,
+  "phi_pooledcase_pooled": 0.9907461280628843,
+  "d_own_pooled": -0.002078227405297839,
+  "d_own_perunit": -0.002095861419724513,
+  "d_own_perunit_ci": [
+    -0.00471804515062776,
+    0.0005438845093548567
+  ],
+  "d_pooledcase_pooled": -0.0026036032568529377,
+  "phi_real_matchedK": 0.9882808646487905,
+  "phi_pseudo_matchedK": 0.9883286623134426,
+  "d_matched_pooled": -4.77976646521272e-05,
+  "script": "analysis/split_half_placebo.py",
+  "timestamp": "2026-11-09T15:27:54.976212+00:00",
+  "wall_s": 18853.9
+}

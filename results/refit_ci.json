@@ -1,0 +1,169 @@
+{
+  "n_boot": 500,
+  "n_sim": 10000,
+  "seed": 42,
+  "shrink": 1.0,
+  "cells": [
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "aime",
+      "prompt": "chain_of_thought",
+      "K": 50,
+      "p": 0.3754,
+      "C": 9.00235294117647,
+      "n_test": 165,
+      "phi_point": 0.7811,
+      "refit_ci": [
+        0.701,
+        0.808
+      ],
+      "refit_mean": 0.7549,
+      "phi_bias_corrected": 0.8074,
+      "jb_ci": [
+        0.7543,
+        0.8613
+      ]
+    },
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "aime",
+      "prompt": "zero_shot",
+      "K": 50,
+      "p": 0.2599,
+      "C": 13.881509433962265,
+      "n_test": 817,
+      "phi_point": 0.5935,
+      "refit_ci": [
+        0.5516,
+        0.6025
+      ],
+      "refit_mean": 0.5777,
+      "phi_bias_corrected": 0.6093,
+      "jb_ci": [
+        0.5846,
+        0.6355
+      ]
+    },
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "gpqa_diamond",
+      "prompt": "chain_of_thought",
+      "K": 50,
+      "p": 0.5496,
+      "C": 4.0,
+      "n_test": 138,
+      "phi_point": 0.8923,
+      "refit_ci": [
+        0.8465,
+        0.9408
+      ],
+      "refit_mean": 0.8946,
+      "phi_bias_corrected": 0.89,
+      "jb_ci": [
+        0.8437,
+        0.938
+      ]
+    },
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "gpqa_diamond",
+      "prompt": "zero_shot",
+      "K": 50,
+      "p": 0.4919,
+      "C": 4.0,
+      "n_test": 599,
+      "phi_point": 0.7826,
+      "refit_ci": [
+        0.7513,
+        0.8145
+      ],
+      "refit_mean": 0.7821,
+      "phi_bias_corrected": 0.783,
+      "jb_ci": [
+        0.7506,
+        0.8138
+      ]
+    },
+    {
+      "model": "gpt-4.1-nano",
+      "benchmark": "aime",
+      "prompt": "zero_shot",
+      "K": 50,
+      "p": 0.1632,
+      "C": 20.09111111111111,
+      "n_test": 287,
+      "phi_point": 0.8672,
+      "refit_ci": [
+        0.7707,
+        0.8596
+      ],
+      "refit_mean": 0.814,
+      "phi_bias_corrected": 0.9205,
+      "jb_ci": [
+        0.8749,
+        0.9638
+      ]
+    },
+    {
+      "model": "gpt-4.1-nano",
+      "benchmark": "gpqa_diamond",
+      "prompt": "zero_shot",
+      "K": 50,
+      "p": 0.385,
+      "C": 4.0,
+      "n_test": 219,
+      "phi_point": 0.8715,
+      "refit_ci": [
+        0.8272,
+        0.8858
+      ],
+      "refit_mean": 0.8558,
+      "phi_bias_corrected": 0.8871,
+      "jb_ci": [
+        0.8571,
+        0.9157
+      ]
+    },
+    {
+      "model": "gpt-4.1",
+      "benchmark": "aime",
+      "prompt": "zero_shot",
+      "K": 50,
+      "p": 0.123,
+      "C": 13.977777777777778,
+      "n_test": 321,
+      "phi_point": 0.7512,
+      "refit_ci": [
+        0.684,
+        0.7718
+      ],
+      "refit_mean": 0.7285,
+      "phi_bias_corrected": 0.7739,
+      "jb_ci": [
+        0.7306,
+        0.8184
+      ]
+    },
+    {
+      "model": "gpt-4.1",
+      "benchmark": "gpqa_diamond",
+      "prompt": "zero_shot",
+      "K": 50,
+      "p": 0.4737,
+      "C": 4.0,
+      "n_test": 190,
+      "phi_point": 0.9034,
+      "refit_ci": [
+        0.8619,
+        0.926
+      ],
+      "refit_mean": 0.8964,
+      "phi_bias_corrected": 0.9104,
+      "jb_ci": [
+        0.8808,
+        0.9449
+      ]
+    }
+  ],
+  "note": "P1-3 (12-03): regenerated after run-level same-set fix (P1-1); sign convention phi_JB = 2*phi_hat - mean_b(phi_b) aligned with manuscript footnote; jb_ci = 95% percentile of per-replicate JB-corrected values. Farm split: 4 cells x .35 + 4 cells x .21, 8x500 boots."
+}

@@ -1,0 +1,23 @@
+Cell: gpt-4.1-mini|gpqa_diamond|zero_shot
+  C=4.00  K=50  n_runs=1325  n_cases=198
+  B=500  n_sim=5000  seed=0
+  Point: φ=0.7880  n_test=639  n_frozen=639  (12.9s)
+  frozen B=20/500
+  frozen B=40/500
+  frozen B=60/500
+  frozen B=80/500
+  frozen B=100/500
+  frozen B=120/500
+  frozen B=140/500
+  frozen B=160/500
+  frozen B=180/500
+  frozen B=200/500
+  frozen B=220/500
+  frozen B=240/500
+  frozen B=260/500
+  frozen B=280/500
+  frozen B=300/500
+  frozen B=320/500
+  frozen B=340/500
+  frozen B=360/500
+  frozen B=380/500

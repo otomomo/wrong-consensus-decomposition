@@ -1,0 +1,18 @@
+{
+  "cell": "gpt-4.1-mini|gpqa_diamond|chain_of_thought",
+  "model": "gpt-4.1-mini",
+  "benchmark": "gpqa_diamond",
+  "prompt": "chain_of_thought",
+  "phi_point": 0.6796001148116302,
+  "kappa_rival": 3.7366516474369518,
+  "kappa_emp_subset": 5.498309323377127,
+  "bias": 0.0007230765951763418,
+  "phi_bc": 0.6788770382164538,
+  "ci_refit_lo": 0.6283551868128684,
+  "ci_refit_hi": 0.7377621078795141,
+  "n_boot_valid": 1000,
+  "n_boot_total": 1000,
+  "n_sim": 10000,
+  "seed": 0,
+  "elapsed_s": 2562.6805522441864
+}

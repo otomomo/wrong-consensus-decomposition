@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-11-06",
+  "purpose": "Step 2 — C3 observed-vs-band recheck, FULL 8 cells (bands from c3_finite_donor_percell/mini/nano, observed = FIXED canonical φ).",
+  "conclusion": "8/8: observed φ below finite-donor band → NOT explained by finite-donor bias (real shared-bias/mechanical deficit). Bands unchanged (simulation property of donor pool); only observed updated. Conclusion STABLE across all 8 cells, not just 2.",
+  "supersedes": "c3_recheck_fixed.json (2-cell subset)",
+  "cells": [
+    {
+      "cell": "gpt-4.1|aime|zero_shot",
+      "obs_buggy": 0.6868,
+      "obs_fixed": 0.753,
+      "finite_band": [
+        1.0195,
+        1.0332
+      ],
+      "explained_by_finite_bias": false,
+      "verdict": "real deficit (below finite band)"
+    },
+    {
+      "cell": "gpt-4.1|gpqa_diamond|zero_shot",
+      "obs_buggy": 0.9149,
+      "obs_fixed": 0.909,
+      "finite_band": [
+        1.0003,
+        1.0057
+      ],
+      "explained_by_finite_bias": false,
+      "verdict": "real deficit (below finite band)"
+    },
+    {
+      "cell": "gpt-4.1-mini|aime|chain_of_thought",
+      "obs_buggy": 0.7264,
+      "obs_fixed": 0.7459,
+      "finite_band": [
+        1.0119,
+        1.0291
+      ],
+      "explained_by_finite_bias": false,
+      "verdict": "real deficit (below finite band)"
+    },
+    {
+      "cell": "gpt-4.1-mini|aime|zero_shot",
+      "obs_buggy": 0.5863,
+      "obs_fixed": 0.5946,
+      "finite_band": [
+        1.0038,
+        1.0163
+      ],
+      "explained_by_finite_bias": false,
+      "verdict": "real deficit (below finite band)"
+    },
+    {
+      "cell": "gpt-4.1-mini|gpqa_diamond|chain_of_thought",
+      "obs_buggy": 0.9269,
+      "obs_fixed": 0.8889,
+      "finite_band": [
+        1.0013,
+        1.0124
+      ],
+      "explained_by_finite_bias": false,
+      "verdict": "real deficit (below finite band)"
+    },
+    {
+      "cell": "gpt-4.1-mini|gpqa_diamond|zero_shot",
+      "obs_buggy": 0.8063,
+      "obs_fixed": 0.7852,
+      "finite_band": [
+        0.9994,
+        1.0039
+      ],
+      "explained_by_finite_bias": false,
+      "verdict": "real deficit (below finite band)"
+    },
+    {
+      "cell": "gpt-4.1-nano|aime|zero_shot",
+      "obs_buggy": 0.7811,
+      "obs_fixed": 0.854,
+      "finite_band": [
+        1.0257,
+        1.0415
+      ],
+      "explained_by_finite_bias": false,
+      "verdict": "real deficit (below finite band)"
+    },
+    {
+      "cell": "gpt-4.1-nano|gpqa_diamond|zero_shot",
+      "obs_buggy": 0.9023,
+      "obs_fixed": 0.874,
+      "finite_band": [
+        1.0021,
+        1.0093
+      ],
+      "explained_by_finite_bias": false,
+      "verdict": "real deficit (below finite band)"
+    }
+  ]
+}

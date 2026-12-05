@@ -1,0 +1,29 @@
+{
+  "cell": "gpt-4.1|aime|zero_shot",
+  "n_units": 450,
+  "n_runners": 18,
+  "n_skipped_degenerate": 0,
+  "null": "bayes_dirichlet",
+  "alpha0": 1.0,
+  "n_sim": 20000,
+  "n_splits": 30,
+  "seed": 0,
+  "K_matched": 32,
+  "n_matched_used": 450,
+  "phi_real_pooled": 0.905563092932641,
+  "phi_own_pooled": 0.9450306701014052,
+  "phi_pooledcase_pooled": 0.9385555671941266,
+  "d_own_pooled": -0.039467577168764145,
+  "d_own_perunit": -0.034863652033379156,
+  "d_own_perunit_ci": [
+    -0.049113225975428824,
+    -0.017557808600757965
+  ],
+  "d_pooledcase_pooled": -0.03299247426148555,
+  "phi_real_matchedK": 0.9454381254040698,
+  "phi_pseudo_matchedK": 0.9716320462899791,
+  "d_matched_pooled": -0.026193920885909328,
+  "script": "analysis/split_half_placebo.py",
+  "timestamp": "2026-11-09T15:48:04.725879+00:00",
+  "wall_s": 20063.7
+}

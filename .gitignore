@@ -1,0 +1,52 @@
+# python / notebooks
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# run intermediates
+results/*.tmp
+results/tmp/
+
+# latex build artifacts
+paper/*.pdf
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.abs
+paper/main.fdb_latexmk
+paper/main.fls
+paper/arxiv/*.aux
+paper/arxiv/*.log
+paper/arxiv/*.out
+paper/arxiv/*.blg
+paper/arxiv/main.fdb_latexmk
+paper/arxiv/main.fls
+!paper/arxiv/main.bbl
+paper/cover_letter.fdb_latexmk
+paper/cover_letter.fls
+/main.abs
+/main.aux
+/main.log
+/main.out
+/main.pdf
+/main.fdb_latexmk
+/main.fls
+*.spl
+
+# packaging
+paper/kbs/
+paper/arxiv/*.tar.gz
+paper/arxiv/kbs_*/
+
+# local archives of frozen manuscript versions
+
+# internal working dirs
+ops/
+AGENTS.md
+review/
+.aris/
+scratch/
+data/logs/
