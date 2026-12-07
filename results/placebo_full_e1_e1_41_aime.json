@@ -1,0 +1,29 @@
+{
+  "cell": "WHOLE_DIST",
+  "n_units": 800,
+  "n_runners": 4,
+  "n_skipped_degenerate": 0,
+  "null": "bayes_dirichlet",
+  "alpha0": 1.0,
+  "n_sim": 20000,
+  "n_splits": 30,
+  "seed": 0,
+  "K_matched": 32,
+  "n_matched_used": 800,
+  "phi_real_pooled": 0.9577399537138759,
+  "phi_own_pooled": 0.9859447199206148,
+  "phi_pooledcase_pooled": 0.9612613786629441,
+  "d_own_pooled": -0.02820476620673895,
+  "d_own_perunit": -0.002807711821717179,
+  "d_own_perunit_ci": [
+    -0.010684571690056878,
+    0.009748288103678702
+  ],
+  "d_pooledcase_pooled": -0.0035214249490682636,
+  "phi_real_matchedK": 0.9564569446287302,
+  "phi_pseudo_matchedK": 0.9859447199206148,
+  "d_matched_pooled": -0.02948777529188462,
+  "script": "analysis/split_half_placebo.py",
+  "timestamp": "2026-11-09T18:54:40.785753+00:00",
+  "wall_s": 31259.8
+}

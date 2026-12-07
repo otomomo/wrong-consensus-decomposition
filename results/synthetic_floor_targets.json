@@ -1,0 +1,57 @@
+{
+  "provenance": {
+    "description": "Frozen target manifest for synthetic floor validation (prereg v3 §4). Gate script reads these constants; does NOT live-read farm JSON.",
+    "frozen": "2026-11-10",
+    "source_prereg": "verify/PLACEBO_prereg_v3_synthetic_floor.md §4 + Erratum A.1",
+    "acceptance_rules": {
+      "per_unit": "sign consistency (dead zone |val|<0.005) AND synthetic CI [p2.5,p97.5] overlaps empirical CI",
+      "pooled": "sign consistency (dead zone |val|<0.005) AND empirical point within synthetic [p2.5,p97.5] band (Erratum A.1)"
+    },
+    "dead_zone": 0.005
+  },
+  "targets": {
+    "e1_41_aime_perunit": {
+      "point": -0.002807711821717179,
+      "ci": [-0.010684571690056878, 0.009748288103678702],
+      "source_file": "results/placebo_full_e1_e1_41_aime.json",
+      "source_hash_sha256_16": "123e3423d7323f20",
+      "field": "d_own_perunit / d_own_perunit_ci",
+      "acceptance": "per_unit"
+    },
+    "e1_41_aime_pooled": {
+      "point": -0.0035214249490682636,
+      "ci": null,
+      "source_file": "results/placebo_full_e1_e1_41_aime.json",
+      "source_hash_sha256_16": "123e3423d7323f20",
+      "field": "d_pooledcase_pooled",
+      "acceptance": "pooled"
+    },
+    "e1_mini_aime_perunit": {
+      "point": 0.03235512554967288,
+      "ci": [0.0240790483065244, 0.04083553109525338],
+      "source_file": "results/placebo_full_e1_e1_mini_aime.json",
+      "source_hash_sha256_16": "a38bdb2fdea6ef2c",
+      "field": "d_own_perunit / d_own_perunit_ci",
+      "acceptance": "per_unit"
+    },
+    "e1_mini_aime_pooled": {
+      "point": -0.00021902394957029614,
+      "ci": null,
+      "source_file": "results/placebo_full_e1_e1_mini_aime.json",
+      "source_hash_sha256_16": "a38bdb2fdea6ef2c",
+      "field": "d_pooledcase_pooled",
+      "acceptance": "pooled",
+      "note": "IN DEAD ZONE (|val| < 0.005): sign consistency passes trivially; only band-containment is binding"
+    }
+  },
+  "run_config": {
+    "B_independent_datasets": 100,
+    "n_sim_per_dataset": 5000,
+    "n_splits_per_dataset": 10,
+    "thread_pin": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1",
+    "seeds": "seed_base = 42; dataset i uses seed = seed_base + i",
+    "budget_estimated_wall_hours_pinned": 12,
+    "budget_note": "E1 validation ~5.7h + C6 floor (conditional) ~5.7h = ~12h total. Single-threaded BLAS (bit-exact, reproducible).",
+    "direction_safety": "Reducing n_sim/n_splits widens the floor CI band -> biases toward M (conservative). Cannot create false T."
+  }
+}

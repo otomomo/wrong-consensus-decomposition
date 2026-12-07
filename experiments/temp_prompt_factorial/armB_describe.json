@@ -1,0 +1,42 @@
+{
+  "provenance": {
+    "arm": "B",
+    "model": "gemma4:26b",
+    "temperature": 1.0,
+    "prompt": "zero-shot",
+    "bench": "aime200",
+    "k": 50,
+    "source": "data/night_run/armB_gemma426b_aime.jsonl",
+    "note": "INTERIM, K-thinned, CoT arm pending; feeds interim section, NOT the frozen mechanism section"
+  },
+  "n_pairs": 800,
+  "n_questions": 200,
+  "runs_per_q": 4,
+  "totals": {
+    "n_votes": 40000,
+    "n_valid": 34784,
+    "n_trunc": 5216,
+    "n_infra": 0,
+    "n_correct": 1303,
+    "trunc_rate": 0.1304
+  },
+  "p_overall_single_sample": 0.0374597516099356,
+  "plurality_consensus_accuracy": 0.04125,
+  "mean_plurality_share_raw_agreement": 0.3771415132934388,
+  "gap_consensus_minus_single": 0.0037902483900644005,
+  "per_pair_p_distribution": {
+    "mean": 0.04037715104638912,
+    "stdev": 0.16628567116559434,
+    "min": 0.0,
+    "max": 1.0,
+    "frac_zero": 0.8648648648648649,
+    "frac_perfect": 0.02059202059202059
+  },
+  "h3_four_run_structure": {
+    "n_questions": 200,
+    "runs_per_q": 4,
+    "mean_within_range": 0.020248929060922218,
+    "max_within_range": 0.6666666666666666,
+    "frac_q_all_agree": 0.8307692307692308
+  }
+}

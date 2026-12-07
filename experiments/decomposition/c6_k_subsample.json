@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-11-03",
+  "null": "rival (LOO per-case preference)",
+  "purpose": "C6 (R3-Q4): K-subsampling invariance test. If phi changes significantly with K, phi is NOT K-invariant, and cross-source comparison requires matched protocol (E1).",
+  "args": {
+    "input_cases": "data/raw/case_results_deid.parquet",
+    "input_dist": "data/raw/answer_distributions_deid.parquet",
+    "output": "experiments/decomposition/c6_k_subsample.json",
+    "seeds": 20,
+    "n_sim": 10000
+  },
+  "cells": {
+    "gpt-4.1-mini|aime|chain_of_thought": {
+      "K_original": 50,
+      "K_targets": [
+        32,
+        16
+      ],
+      "K=32": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.6122,
+        "phi_lo": 0.60001,
+        "phi_hi": 0.624336,
+        "phi_std": 0.007586
+      },
+      "K=16": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.325853,
+        "phi_lo": 0.320207,
+        "phi_hi": 0.331101,
+        "phi_std": 0.003676
+      }
+    },
+    "gpt-4.1-mini|aime|zero_shot": {
+      "K_original": 50,
+      "K_targets": [
+        32,
+        16
+      ],
+      "K=32": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.470488,
+        "phi_lo": 0.467956,
+        "phi_hi": 0.473023,
+        "phi_std": 0.00181
+      },
+      "K=16": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.260585,
+        "phi_lo": 0.258887,
+        "phi_hi": 0.261932,
+        "phi_std": 0.000972
+      }
+    },
+    "gpt-4.1-mini|gpqa_diamond|chain_of_thought": {
+      "K_original": 50,
+      "K_targets": [
+        32,
+        16
+      ],
+      "K=32": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.612302,
+        "phi_lo": 0.596019,
+        "phi_hi": 0.625645,
+        "phi_std": 0.008274
+      },
+      "K=16": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.314176,
+        "phi_lo": 0.30637,
+        "phi_hi": 0.321052,
+        "phi_std": 0.004158
+      }
+    },
+    "gpt-4.1-mini|gpqa_diamond|zero_shot": {
+      "K_original": 50,
+      "K_targets": [
+        32,
+        16
+      ],
+      "K=32": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.53084,
+        "phi_lo": 0.528148,
+        "phi_hi": 0.533675,
+        "phi_std": 0.001714
+      },
+      "K=16": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.271543,
+        "phi_lo": 0.269832,
+        "phi_hi": 0.27309,
+        "phi_std": 0.000927
+      }
+    },
+    "gpt-4.1-nano|aime|zero_shot": {
+      "K_original": 50,
+      "K_targets": [
+        32,
+        16
+      ],
+      "K=32": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.558063,
+        "phi_lo": 0.550784,
+        "phi_hi": 0.567153,
+        "phi_std": 0.004852
+      },
+      "K=16": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.302079,
+        "phi_lo": 0.298564,
+        "phi_hi": 0.306437,
+        "phi_std": 0.002341
+      }
+    },
+    "gpt-4.1-nano|gpqa_diamond|zero_shot": {
+      "K_original": 50,
+      "K_targets": [
+        32,
+        16
+      ],
+      "K=32": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.57217,
+        "phi_lo": 0.564307,
+        "phi_hi": 0.580352,
+        "phi_std": 0.004564
+      },
+      "K=16": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.290174,
+        "phi_lo": 0.286836,
+        "phi_hi": 0.294182,
+        "phi_std": 0.002063
+      }
+    },
+    "gpt-4.1|aime|zero_shot": {
+      "K_original": 50,
+      "K_targets": [
+        32,
+        16
+      ],
+      "K=32": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.521495,
+        "phi_lo": 0.516628,
+        "phi_hi": 0.525638,
+        "phi_std": 0.00269
+      },
+      "K=16": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.279585,
+        "phi_lo": 0.276986,
+        "phi_hi": 0.281907,
+        "phi_std": 0.001414
+      }
+    },
+    "gpt-4.1|gpqa_diamond|zero_shot": {
+      "K_original": 50,
+      "K_targets": [
+        32,
+        16
+      ],
+      "K=32": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.588033,
+        "phi_lo": 0.584191,
+        "phi_hi": 0.592338,
+        "phi_std": 0.002564
+      },
+      "K=16": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.293389,
+        "phi_lo": 0.291613,
+        "phi_hi": 0.296221,
+        "phi_std": 0.001346
+      }
+    }
+  }
+}

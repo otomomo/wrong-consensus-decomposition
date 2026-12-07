@@ -1,0 +1,112 @@
+{
+ "schema_version": "1.0",
+ "generated_by": "tiebreak_compare.py (post-hoc, no MC) - 3-seed form",
+ "purpose": "Random-vs-argmin tie-break sensitivity for the headline phi. Regenerated 12-05 from the pair-join-fixed pipeline (results/kappa_rival_tie_argmin.json vs results/kappa_rival_tie_rnd{1,2,3}.json, bootstrap=100, n_sim=2000, seed 0, tie_seeds 1-3). The originally committed tie files came from an older code version (raw per-vote randomization, non-released data) and are replaced.",
+ "inputs": [
+  "results/kappa_rival_tie_argmin.json",
+  "results/kappa_rival_tie_rnd1.json",
+  "results/kappa_rival_tie_rnd2.json",
+  "results/kappa_rival_tie_rnd3.json"
+ ],
+ "n_cells": 8,
+ "max_abs_delta_phi": 0.0092,
+ "any_phi_gt1_flip": false,
+ "cells": [
+  {
+   "model": "gpt-4.1",
+   "benchmark": "aime",
+   "prompt": "zero_shot",
+   "phi_argmin": 0.7495,
+   "phi_rnd1": 0.7554,
+   "delta_rnd1": 0.0059,
+   "phi_rnd2": 0.7554,
+   "delta_rnd2": 0.0059,
+   "phi_rnd3": 0.7522,
+   "delta_rnd3": 0.0028
+  },
+  {
+   "model": "gpt-4.1",
+   "benchmark": "gpqa_diamond",
+   "prompt": "zero_shot",
+   "phi_argmin": 0.9041,
+   "phi_rnd1": 0.9036,
+   "delta_rnd1": -0.0005,
+   "phi_rnd2": 0.9035,
+   "delta_rnd2": -0.0005,
+   "phi_rnd3": 0.9013,
+   "delta_rnd3": -0.0028
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "benchmark": "aime",
+   "prompt": "chain_of_thought",
+   "phi_argmin": 0.7775,
+   "phi_rnd1": 0.7764,
+   "delta_rnd1": -0.0011,
+   "phi_rnd2": 0.7762,
+   "delta_rnd2": -0.0014,
+   "phi_rnd3": 0.7805,
+   "delta_rnd3": 0.003
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "benchmark": "aime",
+   "prompt": "zero_shot",
+   "phi_argmin": 0.5916,
+   "phi_rnd1": 0.5858,
+   "delta_rnd1": -0.0059,
+   "phi_rnd2": 0.5831,
+   "delta_rnd2": -0.0085,
+   "phi_rnd3": 0.5825,
+   "delta_rnd3": -0.0092
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "benchmark": "gpqa_diamond",
+   "prompt": "chain_of_thought",
+   "phi_argmin": 0.8921,
+   "phi_rnd1": 0.8879,
+   "delta_rnd1": -0.0042,
+   "phi_rnd2": 0.8882,
+   "delta_rnd2": -0.0039,
+   "phi_rnd3": 0.8862,
+   "delta_rnd3": -0.006
+  },
+  {
+   "model": "gpt-4.1-mini",
+   "benchmark": "gpqa_diamond",
+   "prompt": "zero_shot",
+   "phi_argmin": 0.7876,
+   "phi_rnd1": 0.7861,
+   "delta_rnd1": -0.0016,
+   "phi_rnd2": 0.7837,
+   "delta_rnd2": -0.004,
+   "phi_rnd3": 0.7836,
+   "delta_rnd3": -0.0041
+  },
+  {
+   "model": "gpt-4.1-nano",
+   "benchmark": "aime",
+   "prompt": "zero_shot",
+   "phi_argmin": 0.863,
+   "phi_rnd1": 0.8604,
+   "delta_rnd1": -0.0026,
+   "phi_rnd2": 0.8632,
+   "delta_rnd2": 0.0002,
+   "phi_rnd3": 0.8669,
+   "delta_rnd3": 0.004
+  },
+  {
+   "model": "gpt-4.1-nano",
+   "benchmark": "gpqa_diamond",
+   "prompt": "zero_shot",
+   "phi_argmin": 0.8736,
+   "phi_rnd1": 0.8717,
+   "delta_rnd1": -0.0019,
+   "phi_rnd2": 0.8699,
+   "delta_rnd2": -0.0037,
+   "phi_rnd3": 0.8723,
+   "delta_rnd3": -0.0013
+  }
+ ]
+}

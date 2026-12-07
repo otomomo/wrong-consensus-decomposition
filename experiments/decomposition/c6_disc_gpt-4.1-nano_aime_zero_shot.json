@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-11-09",
+  "null": "rival (LOO preference) \u2014 cross-runner vs within-runner donor pools",
+  "purpose": "C6 discriminative: does the cross-runner low-\u03c6 reflect within-run shared deviation, or is it an artifact of cross-runner heterogeneity? ratio_within_over_cross isolates the effect.",
+  "args": {
+    "input_cases": "data/raw/case_results_deid.parquet",
+    "input_dist": "data/raw/answer_distributions_deid.parquet",
+    "output": "experiments/decomposition/c6_disc_gpt-4.1-nano_aime_zero_shot.json",
+    "cells": "gpt-4.1-nano|aime|zero_shot",
+    "n_sim": 50000,
+    "seed": 0,
+    "c_gpqa": 4,
+    "aime_c_mode": "mean_distinct"
+  },
+  "cells": {
+    "gpt-4.1-nano|aime|zero_shot": {
+      "phi_cross": 0.858628185800327,
+      "phi_within": 0.40230725542623363,
+      "ratio_within_over_cross": 0.46854652814738806,
+      "k_emp": 7.103437071189045,
+      "k_cross": 6.099211285381838,
+      "k_within": 2.857764272203028,
+      "k_emp_raw": 0.3113738019169329,
+      "k_cross_raw": 0.2673543226456865,
+      "k_within_raw": 0.125267939660833,
+      "p_all": 0.16315555555555555,
+      "denom": 0.043834245140263066,
+      "n_test": 313,
+      "n_cross": 288,
+      "n_within": 266,
+      "cell": "gpt-4.1-nano|aime|zero_shot",
+      "benchmark": "aime",
+      "K_original": 50,
+      "C": 20.09111111111111,
+      "n_sim": 50000,
+      "seed": 0,
+      "n_runners": 18,
+      "n_cases": 178,
+      "time_s": 136.2
+    }
+  }
+}

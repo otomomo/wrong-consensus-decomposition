@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "finite_donor_mc_allprompts.py",
+  "args": {
+    "tier3": [],
+    "include_ding": true,
+    "ding_cases": "data/raw/case_results_deid.parquet",
+    "ding_dist": "data/raw/answer_distributions_deid.parquet",
+    "ding_model": "gpt-4.1-mini",
+    "output": "experiments/finite_donor/c3_mini.json",
+    "reps": 300,
+    "n_sim_cal": 8000,
+    "seed": 0,
+    "workers": 1,
+    "obs_tier3_json": "./results/tier3_kappa.json",
+    "obs_ding_json": "results/kappa_rival_preference.json"
+  },
+  "note": "phi = kappa_rival/kappa_emp (the (1-p)/(c-1) denom cancels) under an i.i.d. generative null per case. p_ref/q_ref are estimated from ALL observed votes of each case (best estimate of the i.i.d. null that generated the data). Per replication, n_obs_runs synthetic runs are drawn from the null and the SAME leave-one-out pipeline as kappa_rival_preference.py is run on them. TWO phi are reported per replication on the same synthetic test runs:   phi_finite = mean(E_alpha|wrong with leave-one-out q_hat,p_lopo) /                mean(alpha_emp)  -> mirrors the paper's estimator;   phi_oracle = mean(E_alpha|wrong with the TRUE p_ref,q_ref) /                mean(alpha_emp)  -> unbiased (phi_true=1), isolates the                inner-MC + finite-test noise. finite_minus_oracle_bias = phi_finite - phi_oracle is the finite-donor plug-in bias. MECHANISM: estimating q_hat from a few donor runs makes it MORE concentrated than the true q (E||q_hat||^2 > ||q||^2, a multinomial/Jensen effect); a more concentrated q makes wrong voters agree more on the same wrong option, raising the simulated E[alpha|wrong] and hence inflating phi above 1. If phi_oracle ~ 1 and phi_finite ~ 1+bias with the observed phi landing in the phi_finite band, the observed overshoot is the finite-donor plug-in bias, not a real effect. Scope: quantifies plug-in bias under the i.i.d. null only; does NOT model inter-voter correlation (a real shared-bias mechanism, which pushes phi BELOW 1 and is a signal, not noise).",
+  "cells": {
+    "gpt-4.1-mini|gpqa_diamond|zero_shot": {
+      "n_cases_calibrated": 184,
+      "observed_phi": 0.8063340080005763,
+      "phi_finite": {
+        "n": 300,
+        "mean": 1.0017929411408268,
+        "median": 1.0018282583854363,
+        "sd": 0.0014119835158259793,
+        "p05": 0.9994308093221637,
+        "p95": 1.0039299545343519,
+        "p99": 1.0047841610740083,
+        "P_gt_1": 0.9033333333333333
+      },
+      "phi_oracle": {
+        "n": 300,
+        "mean": 0.9998632662858244,
+        "median": 0.9996926976635572,
+        "sd": 0.00399500397472341,
+        "p05": 0.9932932218527104,
+        "p95": 1.0065751494578443,
+        "p99": 1.009370668718188,
+        "P_gt_1": 0.48
+      },
+      "finite_minus_oracle_bias": {
+        "n": 300,
+        "mean": 0.0019296748550021961,
+        "median": 0.0019091083040960188,
+        "sd": 0.0036549375908646346,
+        "p05": -0.004314326295822057,
+        "p95": 0.007864715564238612,
+        "p99": 0.011246209238049889,
+        "P_gt_1": 0.0
+      },
+      "observed_explained_by_finite_bias": false,
+      "observed_within_oracle_plus_bias_band": false
+    },
+    "gpt-4.1-mini|gpqa_diamond|chain_of_thought": {
+      "n_cases_calibrated": 126,
+      "observed_phi": 0.9269002471045149,
+      "phi_finite": {
+        "n": 300,
+        "mean": 1.0070201110226404,
+        "median": 1.0070730315844667,
+        "sd": 0.00361399472060218,
+        "p05": 1.0013370821252905,
+        "p95": 1.0123973987879393,
+        "p99": 1.0144693748565312,
+        "P_gt_1": 0.9666666666666667
+      },
+      "phi_oracle": {
+        "n": 300,
+        "mean": 0.9996285453744521,
+        "median": 0.9993353967706087,
+        "sd": 0.00851818638300742,
+        "p05": 0.986687159709136,
+        "p95": 1.0140225754489063,
+        "p99": 1.0208661210520569,
+        "P_gt_1": 0.45666666666666667
+      },
+      "finite_minus_oracle_bias": {
+        "n": 300,
+        "mean": 0.007391565648188086,
+        "median": 0.007916646768929614,
+        "sd": 0.0073478139462644625,
+        "p05": -0.005339471701957454,
+        "p95": 0.018611843327538954,
+        "p99": 0.023457438285926932,
+        "P_gt_1": 0.0
+      },
+      "observed_explained_by_finite_bias": false,
+      "observed_within_oracle_plus_bias_band": false
+    },
+    "gpt-4.1-mini|aime|zero_shot": {
+      "n_cases_calibrated": 194,
+      "observed_phi": 0.5862896140970527,
+      "phi_finite": {
+        "n": 300,
+        "mean": 1.01039848538844,
+        "median": 1.0104068070008996,
+        "sd": 0.004071417766668539,
+        "p05": 1.0038402877467043,
+        "p95": 1.016298008825093,
+        "p99": 1.019412232850121,
+        "P_gt_1": 1.0
+      },
+      "phi_oracle": {
+        "n": 300,
+        "mean": 1.0012000082162325,
+        "median": 1.000515042446203,
+        "sd": 0.009134673205525691,
+        "p05": 0.9872846261791705,
+        "p95": 1.017023275995219,
+        "p99": 1.0238031596793622,
+        "P_gt_1": 0.5133333333333333
+      },
+      "finite_minus_oracle_bias": {
+        "n": 300,
+        "mean": 0.009198477172207831,
+        "median": 0.009179868822695114,
+        "sd": 0.007898384489757973,
+        "p05": -0.004422046326579864,
+        "p95": 0.022078209713353215,
+        "p99": 0.02881599318344536,
+        "P_gt_1": 0.0
+      },
+      "observed_explained_by_finite_bias": false,
+      "observed_within_oracle_plus_bias_band": false
+    },
+    "gpt-4.1-mini|aime|chain_of_thought": {
+      "n_cases_calibrated": 119,
+      "observed_phi": 0.7263719514748915,
+      "phi_finite": {
+        "n": 300,
+        "mean": 1.020558624586868,
+        "median": 1.0205465704271333,
+        "sd": 0.005271259526314759,
+        "p05": 1.0118566840171026,
+        "p95": 1.0290932239656285,
+        "p99": 1.0318204533308226,
+        "P_gt_1": 1.0
+      },
+      "phi_oracle": {
+        "n": 300,
+        "mean": 0.9992809011124802,
+        "median": 0.9990816389546104,
+        "sd": 0.012686554590794043,
+        "p05": 0.9784925871541605,
+        "p95": 1.0178981026432754,
+        "p99": 1.0284350402653555,
+        "P_gt_1": 0.45666666666666667
+      },
+      "finite_minus_oracle_bias": {
+        "n": 300,
+        "mean": 0.021277723474387677,
+        "median": 0.021810457148437823,
+        "sd": 0.011344898070249358,
+        "p05": 0.0013054860101712308,
+        "p95": 0.039931216585118445,
+        "p99": 0.04702002509861652,
+        "P_gt_1": 0.0
+      },
+      "observed_explained_by_finite_bias": false,
+      "observed_within_oracle_plus_bias_band": false
+    }
+  }
+}

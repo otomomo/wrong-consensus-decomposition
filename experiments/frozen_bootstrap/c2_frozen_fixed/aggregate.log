@@ -1,0 +1,10 @@
+cell | point | canon | d_canon | CI | within | (old re-fit CI)
+gpt-4.1|aime|zero_shot                     0.7536 0.7530 +0.0007 [0.7102,0.8082] OK  (old [0.7334,0.8389])
+gpt-4.1|gpqa_diamond|zero_shot             0.9089 0.9090 -0.0001 [0.8767,0.9409] OK  (old [0.8773,0.9518])
+gpt-4.1-mini|aime|chain_of_thought         0.7487 0.7459 +0.0028 [0.6778,0.8310] OK  (old [0.7248,0.8660])
+gpt-4.1-mini|gpqa_diamond|chain_of_thought 0.8906 0.8889 +0.0018 [0.8436,0.9342] OK  (old [0.8690,0.9768])
+gpt-4.1-nano|aime|zero_shot                0.8513 0.8540 -0.0027 [0.7609,0.9539] OK  (old [0.8070,0.9115])
+gpt-4.1-nano|gpqa_diamond|zero_shot        0.8768 0.8740 +0.0028 [0.8412,0.9091] OK  (old [0.8509,0.9223])
+
+6/8 within CI, max|d_canon|=0.002821, missing=['gpt-4.1-mini|aime|zero_shot', 'gpt-4.1-mini|gpqa_diamond|zero_shot']
+wrote experiments/frozen_bootstrap/c2_frozen_fixed/cascade_FIXED_frozen.json

@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "three_arm_rival.py",
+  "null": "rival (LOO per-case preference, iid_mc_plurality_pref)",
+  "args": {
+    "input_cases": "data/raw/case_results_deid.parquet",
+    "input_dist": "data/raw/answer_distributions_deid.parquet",
+    "output": "results/three_arm_rival.json",
+    "seed": 0,
+    "n_sim": 100000
+  },
+  "note": "Three-arm convention decomposition under the rival null. phi = kappa_rival_case / kappa_empirical_subset (same test-run population on both sides). p = run-level (gd['A'].mean()), matching committed line 360. Each arm gets its own MC simulation with the rival null.",
+  "cells": {
+    "gpt-4.1-mini|aime|chain_of_thought": {
+      "null": "rival (LOO per-case preference)",
+      "p_run_level": 0.375435,
+      "C_options": 9.0024,
+      "denom": 0.078048,
+      "K": 50,
+      "arm1_published": {
+        "k_rival": 4.181218,
+        "k_emp_sub": 5.716151,
+        "phi": 0.731474,
+        "n_test": 212,
+        "n_draw": 167,
+        "mc_se": 0.002787
+      },
+      "arm2_intermediate": {
+        "k_rival": 4.16197,
+        "k_emp_sub": 5.714095,
+        "phi": 0.728369,
+        "n_test": 211,
+        "n_draw": 163,
+        "mc_se": 0.002696
+      },
+      "arm3_new_main": {
+        "k_rival": 4.18033,
+        "k_emp_sub": 5.323672,
+        "phi": 0.785234,
+        "n_test": 200,
+        "n_draw": 160,
+        "mc_se": 0.001534
+      },
+      "n_wrong": {
+        "A1": 237,
+        "A2": 236,
+        "A3": 225
+      },
+      "n_runs": 425,
+      "dA_winner_source": -0.003105,
+      "dU_unparseable": 0.056865,
+      "tot": 0.05376
+    },
+    "gpt-4.1-mini|aime|zero_shot": {
+      "null": "rival (LOO per-case preference)",
+      "p_run_level": 0.259894,
+      "C_options": 13.8815,
+      "denom": 0.057455,
+      "K": 50,
+      "arm1_published": {
+        "k_rival": 3.969929,
+        "k_emp_sub": 6.762691,
+        "phi": 0.587034,
+        "n_test": 917,
+        "n_draw": 811,
+        "mc_se": 0.001788
+      },
+      "arm2_intermediate": {
+        "k_rival": 3.957211,
+        "k_emp_sub": 6.748092,
+        "phi": 0.586419,
+        "n_test": 913,
+        "n_draw": 806,
+        "mc_se": 0.001822
+      },
+      "arm3_new_main": {
+        "k_rival": 3.953048,
+        "k_emp_sub": 6.386024,
+        "phi": 0.619015,
+        "n_test": 883,
+        "n_draw": 785,
+        "mc_se": 0.001947
+      },
+      "n_wrong": {
+        "A1": 919,
+        "A2": 915,
+        "A3": 885
+      },
+      "n_runs": 1325,
+      "dA_winner_source": -0.000615,
+      "dU_unparseable": 0.032596,
+      "tot": 0.031982
+    },
+    "gpt-4.1-mini|gpqa_diamond|chain_of_thought": {
+      "null": "rival (LOO per-case preference)",
+      "p_run_level": 0.549647,
+      "C_options": 4.0,
+      "denom": 0.150118,
+      "K": 50,
+      "arm1_published": {
+        "k_rival": 4.27783,
+        "k_emp_sub": 4.615678,
+        "phi": 0.926804,
+        "n_test": 152,
+        "n_draw": 138,
+        "mc_se": 0.000278
+      },
+      "arm2_intermediate": {
+        "k_rival": 4.266894,
+        "k_emp_sub": 4.608258,
+        "phi": 0.925923,
+        "n_test": 146,
+        "n_draw": 134,
+        "mc_se": 0.00028
+      },
+      "arm3_new_main": {
+        "k_rival": 4.27184,
+        "k_emp_sub": 4.594098,
+        "phi": 0.929854,
+        "n_test": 145,
+        "n_draw": 133,
+        "mc_se": 0.000268
+      },
+      "n_wrong": {
+        "A1": 178,
+        "A2": 167,
+        "A3": 165
+      },
+      "n_runs": 425,
+      "dA_winner_source": -0.000881,
+      "dU_unparseable": 0.00393,
+      "tot": 0.00305
+    },
+    "gpt-4.1-mini|gpqa_diamond|zero_shot": {
+      "null": "rival (LOO per-case preference)",
+      "p_run_level": 0.491925,
+      "C_options": 4.0,
+      "denom": 0.169358,
+      "K": 50,
+      "arm1_published": {
+        "k_rival": 3.662056,
+        "k_emp_sub": 4.537449,
+        "phi": 0.807074,
+        "n_test": 641,
+        "n_draw": 600,
+        "mc_se": 0.000414
+      },
+      "arm2_intermediate": {
+        "k_rival": 3.67384,
+        "k_emp_sub": 4.535403,
+        "phi": 0.810036,
+        "n_test": 624,
+        "n_draw": 588,
+        "mc_se": 0.000391
+      },
+      "arm3_new_main": {
+        "k_rival": 3.681974,
+        "k_emp_sub": 4.523372,
+        "phi": 0.813989,
+        "n_test": 616,
+        "n_draw": 583,
+        "mc_se": 0.000389
+      },
+      "n_wrong": {
+        "A1": 641,
+        "A2": 624,
+        "A3": 617
+      },
+      "n_runs": 1325,
+      "dA_winner_source": 0.002962,
+      "dU_unparseable": 0.003953,
+      "tot": 0.006915
+    },
+    "gpt-4.1-nano|aime|zero_shot": {
+      "null": "rival (LOO per-case preference)",
+      "p_run_level": 0.163156,
+      "C_options": 20.0911,
+      "denom": 0.043834,
+      "K": 50,
+      "arm1_published": {
+        "k_rival": 5.550431,
+        "k_emp_sub": 7.103437,
+        "phi": 0.781373,
+        "n_test": 313,
+        "n_draw": 288,
+        "mc_se": 0.002144
+      },
+      "arm2_intermediate": {
+        "k_rival": 5.537753,
+        "k_emp_sub": 7.102806,
+        "phi": 0.779657,
+        "n_test": 312,
+        "n_draw": 285,
+        "mc_se": 0.002069
+      },
+      "arm3_new_main": {
+        "k_rival": 5.54473,
+        "k_emp_sub": 7.102806,
+        "phi": 0.780639,
+        "n_test": 312,
+        "n_draw": 287,
+        "mc_se": 0.002372
+      },
+      "n_wrong": {
+        "A1": 347,
+        "A2": 346,
+        "A3": 346
+      },
+      "n_runs": 450,
+      "dA_winner_source": -0.001715,
+      "dU_unparseable": 0.000982,
+      "tot": -0.000733
+    },
+    "gpt-4.1-nano|gpqa_diamond|zero_shot": {
+      "null": "rival (LOO per-case preference)",
+      "p_run_level": 0.384978,
+      "C_options": 4.0,
+      "denom": 0.205007,
+      "K": 50,
+      "arm1_published": {
+        "k_rival": 3.212968,
+        "k_emp_sub": 3.556049,
+        "phi": 0.903522,
+        "n_test": 244,
+        "n_draw": 222,
+        "mc_se": 0.000418
+      },
+      "arm2_intermediate": {
+        "k_rival": 3.218459,
+        "k_emp_sub": 3.564317,
+        "phi": 0.902967,
+        "n_test": 239,
+        "n_draw": 219,
+        "mc_se": 0.000329
+      },
+      "arm3_new_main": {
+        "k_rival": 3.222726,
+        "k_emp_sub": 3.558797,
+        "phi": 0.905566,
+        "n_test": 238,
+        "n_draw": 218,
+        "mc_se": 0.000384
+      },
+      "n_wrong": {
+        "A1": 269,
+        "A2": 264,
+        "A3": 262
+      },
+      "n_runs": 450,
+      "dA_winner_source": -0.000555,
+      "dU_unparseable": 0.002599,
+      "tot": 0.002044
+    },
+    "gpt-4.1|aime|zero_shot": {
+      "null": "rival (LOO per-case preference)",
+      "p_run_level": 0.123022,
+      "C_options": 13.9778,
+      "denom": 0.067575,
+      "K": 50,
+      "arm1_published": {
+        "k_rival": 4.262297,
+        "k_emp_sub": 6.202033,
+        "phi": 0.687242,
+        "n_test": 335,
+        "n_draw": 323,
+        "mc_se": 0.000877
+      },
+      "arm2_intermediate": {
+        "k_rival": 4.272355,
+        "k_emp_sub": 6.182498,
+        "phi": 0.69104,
+        "n_test": 334,
+        "n_draw": 320,
+        "mc_se": 0.000959
+      },
+      "arm3_new_main": {
+        "k_rival": 4.257236,
+        "k_emp_sub": 6.130596,
+        "phi": 0.694424,
+        "n_test": 332,
+        "n_draw": 320,
+        "mc_se": 0.001055
+      },
+      "n_wrong": {
+        "A1": 375,
+        "A2": 374,
+        "A3": 372
+      },
+      "n_runs": 450,
+      "dA_winner_source": 0.003798,
+      "dU_unparseable": 0.003384,
+      "tot": 0.007182
+    },
+    "gpt-4.1|gpqa_diamond|zero_shot": {
+      "null": "rival (LOO per-case preference)",
+      "p_run_level": 0.473733,
+      "C_options": 4.0,
+      "denom": 0.175422,
+      "K": 50,
+      "arm1_published": {
+        "k_rival": 4.526479,
+        "k_emp_sub": 4.928597,
+        "phi": 0.918411,
+        "n_test": 205,
+        "n_draw": 190,
+        "mc_se": 0.000134
+      },
+      "arm2_intermediate": {
+        "k_rival": 4.518517,
+        "k_emp_sub": 4.928597,
+        "phi": 0.916796,
+        "n_test": 205,
+        "n_draw": 191,
+        "mc_se": 0.000288
+      },
+      "arm3_new_main": {
+        "k_rival": 4.517101,
+        "k_emp_sub": 4.928597,
+        "phi": 0.916509,
+        "n_test": 205,
+        "n_draw": 191,
+        "mc_se": 0.00077
+      },
+      "n_wrong": {
+        "A1": 234,
+        "A2": 234,
+        "A3": 234
+      },
+      "n_runs": 450,
+      "dA_winner_source": -0.001615,
+      "dU_unparseable": -0.000287,
+      "tot": -0.001903
+    }
+  }
+}

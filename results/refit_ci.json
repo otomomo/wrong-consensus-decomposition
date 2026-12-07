@@ -1,0 +1,169 @@
+{
+  "n_boot": 500,
+  "n_sim": 10000,
+  "seed": 42,
+  "shrink": 1.0,
+  "cells": [
+    {
+      "model": "gpt-4.1",
+      "benchmark": "aime",
+      "prompt": "zero_shot",
+      "K": 50,
+      "p": 0.123,
+      "C": 13.977777777777778,
+      "n_test": 320,
+      "phi_point": 0.7524,
+      "refit_ci": [
+        0.7094,
+        0.7994
+      ],
+      "refit_mean": 0.7537,
+      "phi_bias_corrected": 0.7511,
+      "jb_ci": [
+        0.7054,
+        0.7953
+      ]
+    },
+    {
+      "model": "gpt-4.1",
+      "benchmark": "gpqa_diamond",
+      "prompt": "zero_shot",
+      "K": 50,
+      "p": 0.4737,
+      "C": 4.0,
+      "n_test": 188,
+      "phi_point": 0.9037,
+      "refit_ci": [
+        0.8709,
+        0.9356
+      ],
+      "refit_mean": 0.9044,
+      "phi_bias_corrected": 0.9029,
+      "jb_ci": [
+        0.8718,
+        0.9365
+      ]
+    },
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "aime",
+      "prompt": "chain_of_thought",
+      "K": 50,
+      "p": 0.3754,
+      "C": 9.00235294117647,
+      "n_test": 159,
+      "phi_point": 0.7815,
+      "refit_ci": [
+        0.7218,
+        0.8439
+      ],
+      "refit_mean": 0.7813,
+      "phi_bias_corrected": 0.7817,
+      "jb_ci": [
+        0.719,
+        0.8412
+      ]
+    },
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "aime",
+      "prompt": "zero_shot",
+      "K": 50,
+      "p": 0.2599,
+      "C": 13.881509433962265,
+      "n_test": 786,
+      "phi_point": 0.5899,
+      "refit_ci": [
+        0.5661,
+        0.618
+      ],
+      "refit_mean": 0.591,
+      "phi_bias_corrected": 0.5888,
+      "jb_ci": [
+        0.5618,
+        0.6137
+      ]
+    },
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "gpqa_diamond",
+      "prompt": "chain_of_thought",
+      "K": 50,
+      "p": 0.5496,
+      "C": 4.0,
+      "n_test": 138,
+      "phi_point": 0.8921,
+      "refit_ci": [
+        0.8427,
+        0.941
+      ],
+      "refit_mean": 0.8933,
+      "phi_bias_corrected": 0.8909,
+      "jb_ci": [
+        0.8432,
+        0.9415
+      ]
+    },
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "gpqa_diamond",
+      "prompt": "zero_shot",
+      "K": 50,
+      "p": 0.4919,
+      "C": 4.0,
+      "n_test": 592,
+      "phi_point": 0.787,
+      "refit_ci": [
+        0.7548,
+        0.8176
+      ],
+      "refit_mean": 0.7851,
+      "phi_bias_corrected": 0.7889,
+      "jb_ci": [
+        0.7564,
+        0.8192
+      ]
+    },
+    {
+      "model": "gpt-4.1-nano",
+      "benchmark": "aime",
+      "prompt": "zero_shot",
+      "K": 50,
+      "p": 0.1632,
+      "C": 20.09111111111111,
+      "n_test": 282,
+      "phi_point": 0.869,
+      "refit_ci": [
+        0.8189,
+        0.922
+      ],
+      "refit_mean": 0.8684,
+      "phi_bias_corrected": 0.8696,
+      "jb_ci": [
+        0.8159,
+        0.919
+      ]
+    },
+    {
+      "model": "gpt-4.1-nano",
+      "benchmark": "gpqa_diamond",
+      "prompt": "zero_shot",
+      "K": 50,
+      "p": 0.385,
+      "C": 4.0,
+      "n_test": 214,
+      "phi_point": 0.8739,
+      "refit_ci": [
+        0.8445,
+        0.9075
+      ],
+      "refit_mean": 0.8743,
+      "phi_bias_corrected": 0.8734,
+      "jb_ci": [
+        0.8403,
+        0.9033
+      ]
+    }
+  ],
+  "note": "P1-3 refit column, corrected (12-05): case-bootstrap sensitivity analysis (basic bootstrap interval, phi_JB = 2*phi_hat - phi_b). Each bootstrap case copy carries an independent case identity so a run leave-one-out donor set can never include that run own bootstrap duplicate (self-donation); the point estimate uses the same Monte Carlo setting as the bootstrap replicates (n_sim=1e4). Sign convention aligned with manuscript footnote; jb_ci = 95% percentile of per-replicate JB-corrected values."
+}

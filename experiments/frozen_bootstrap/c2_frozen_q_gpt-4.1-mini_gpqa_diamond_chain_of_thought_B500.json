@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-11-04",
+  "cell": "gpt-4.1-mini|gpqa_diamond|chain_of_thought",
+  "null": "rival (LOO per-case preference)",
+  "purpose": "C2 CI pathology diagnostic: frozen-q\u0302 vs re-fit bootstrap",
+  "args": {
+    "input_cases": "data/raw/case_results_deid.parquet",
+    "input_dist": "data/raw/answer_distributions_deid.parquet",
+    "output": "experiments/frozen_bootstrap/c2_frozen_q_gpt-4.1-mini_gpqa_diamond_chain_of_thought_B500.json",
+    "cell": "gpt-4.1-mini|gpqa_diamond|chain_of_thought",
+    "B": 500,
+    "n_sim": 5000,
+    "seed": 0,
+    "skip_refit": true
+  },
+  "point_estimate": {
+    "phi": 0.926668,
+    "n_test": 152,
+    "n_frozen_params": 152
+  },
+  "frozen_bootstrap": {
+    "n_valid": 500,
+    "mean": 0.926969,
+    "sd": 0.024192,
+    "lo_2.5": 0.880843,
+    "hi_97.5": 0.975086,
+    "ci_center": 0.927964,
+    "B": 500,
+    "time_s": 545.7
+  },
+  "refit_bootstrap": "skipped",
+  "diagnosis": {
+    "frozen_mean_minus_point": 0.000301,
+    "frozen_bias_in_sd": 0.01
+  },
+  "timing": {
+    "point_s": 1.3,
+    "frozen_s": 545.7,
+    "refit_s": 0.0,
+    "total_s": 547.0
+  }
+}

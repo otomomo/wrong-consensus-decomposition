@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "e1_subsample_sensitivity.py --merge",
+  "purpose": "Branch-B deviation sensitivity: phi and subsample SD under the design-spec without-replacement (hypergeometric) model vs the implemented multinomial model, same seeds/data/n_sim. Confirms the SD ratio is < 1 (near FPC 0.606) and the point prediction is unaffected; the tol impact is bounded by e1_tol_sensitivity_analytic.json.",
+  "n_chunks": 80,
+  "FPC": 0.36735,
+  "FPC_SD_ratio_bound": 0.60609,
+  "cells": {
+    "gpt-4.1|aime|zero_shot": {
+      "n_seeds": 20,
+      "n_valid_multinomial": 20,
+      "n_valid_hyper": 20,
+      "n_sim": 100000,
+      "k_prime": 32,
+      "phi_mean_multinomial": 0.788506,
+      "phi_mean_hyper": 0.793717,
+      "sd_multinomial": 0.005149,
+      "sd_hyper": 0.004983,
+      "delta_phi_hyper_minus_multinomial": 0.005211,
+      "sd_ratio_hyper_over_multinomial": 0.96776
+    },
+    "gpt-4.1|gpqa_diamond|zero_shot": {
+      "n_seeds": 20,
+      "n_valid_multinomial": 20,
+      "n_valid_hyper": 20,
+      "n_sim": 100000,
+      "k_prime": 32,
+      "phi_mean_multinomial": 0.942929,
+      "phi_mean_hyper": 0.945514,
+      "sd_multinomial": 0.006672,
+      "sd_hyper": 0.005038,
+      "delta_phi_hyper_minus_multinomial": 0.002585,
+      "sd_ratio_hyper_over_multinomial": 0.7551
+    },
+    "gpt-4.1-mini|aime|zero_shot": {
+      "n_seeds": 20,
+      "n_valid_multinomial": 20,
+      "n_valid_hyper": 20,
+      "n_sim": 100000,
+      "k_prime": 32,
+      "phi_mean_multinomial": 0.61648,
+      "phi_mean_hyper": 0.630344,
+      "sd_multinomial": 0.003639,
+      "sd_hyper": 0.003699,
+      "delta_phi_hyper_minus_multinomial": 0.013864,
+      "sd_ratio_hyper_over_multinomial": 1.01649
+    },
+    "gpt-4.1-mini|gpqa_diamond|zero_shot": {
+      "n_seeds": 20,
+      "n_valid_multinomial": 20,
+      "n_valid_hyper": 20,
+      "n_sim": 100000,
+      "k_prime": 32,
+      "phi_mean_multinomial": 0.812652,
+      "phi_mean_hyper": 0.814928,
+      "sd_multinomial": 0.004317,
+      "sd_hyper": 0.003418,
+      "delta_phi_hyper_minus_multinomial": 0.002276,
+      "sd_ratio_hyper_over_multinomial": 0.79175
+    }
+  }
+}

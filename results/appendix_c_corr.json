@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "appendix_c_corr.py",
+  "args": {
+    "input": "results/kappa_rival_preference.json",
+    "output": "results/appendix_c_corr.json"
+  },
+  "note": "Descriptive Spearman over the 8 cells (n=8, observational; the three candidate drivers are mutually confounded). phi = share_explained_mech (C-invariant); gamma_emp = kappa_empirical = E[alpha|wrong]/((1-p)/(C-1)), whose dimension depends on C (hence not comparable across C).",
+  "n_cells": 8,
+  "labels": [
+    "gpt-4.1|aime|zero_shot",
+    "gpt-4.1|gpqa_diamond|zero_shot",
+    "gpt-4.1-mini|aime|chain_of_thought",
+    "gpt-4.1-mini|aime|zero_shot",
+    "gpt-4.1-mini|gpqa_diamond|chain_of_thought",
+    "gpt-4.1-mini|gpqa_diamond|zero_shot",
+    "gpt-4.1-nano|aime|zero_shot",
+    "gpt-4.1-nano|gpqa_diamond|zero_shot"
+  ],
+  "phi": [
+    0.7508412600808032,
+    0.9037828460300755,
+    0.7854958335563882,
+    0.5914869367748987,
+    0.8921086997529402,
+    0.7827074439922195,
+    0.867192595580505,
+    0.8722141155140766
+  ],
+  "gamma_emp": [
+    6.258693154942902,
+    4.938512209857534,
+    5.68948237843447,
+    6.760851610575742,
+    4.65028530168011,
+    4.537449145024624,
+    7.088532267427933,
+    3.5588522741376445
+  ],
+  "p": [
+    0.12302222222222223,
+    0.47373333333333334,
+    0.3754352941176471,
+    0.2598943396226415,
+    0.5496470588235294,
+    0.49192452830188677,
+    0.16315555555555555,
+    0.38497777777777775
+  ],
+  "C": [
+    13.977777777777778,
+    4.0,
+    9.00235294117647,
+    13.881509433962265,
+    4.0,
+    4.0,
+    20.09111111111111,
+    4.0
+  ],
+  "open": [
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0
+  ],
+  "open_definition": "open=1 for aime (open-ended numeric answer), open=0 for gpqa_diamond (4-choice MCQ). Defined ONLY in appendix_c_corr.py; the V2 donor script (runs_per_case_hist.py) has no open metric, so no cross-script sign conflict is possible.",
+  "phi_rank": [
+    2.0,
+    8.0,
+    4.0,
+    1.0,
+    7.0,
+    3.0,
+    5.0,
+    6.0
+  ],
+  "gamma_emp_rank": [
+    6.0,
+    4.0,
+    5.0,
+    7.0,
+    3.0,
+    2.0,
+    8.0,
+    1.0
+  ],
+  "p_rank": [
+    1.0,
+    6.0,
+    4.0,
+    3.0,
+    8.0,
+    7.0,
+    2.0,
+    5.0
+  ],
+  "C_rank": [
+    7.0,
+    2.5,
+    5.0,
+    6.0,
+    2.5,
+    2.5,
+    8.0,
+    2.5
+  ],
+  "mirror_check": {
+    "claim": "phi-open = -0.8728716 vs gamma-open = +0.8728716 (exact magnitude mirror) is a GENUINE mirror, not a sign bug",
+    "sign_flip_ruled_out": "both correlations use the identical open_flag in this single script; a sign-convention bug would flip BOTH (giving -0.87/-0.87), never produce a mirror",
+    "phi_open_groups": {
+      "aime_open_mean": 0.7487541564981488,
+      "gpqa_closed_mean": 0.862703276322328,
+      "direction": "phi LOWER on open (aime) cells -> rho(phi,open) < 0"
+    },
+    "gamma_open_groups": {
+      "aime_open_mean": 6.449389852845262,
+      "gpqa_closed_mean": 4.421274732674978,
+      "direction": "gamma HIGHER on open (aime) cells -> rho(gamma,open) > 0"
+    },
+    "theory": "phi is C-invariant coverage (lower on high-C/open cells); gamma_emp = kappa_empirical scales with C (higher on high-C/open cells); opposite open-direction is expected.",
+    "exact_value": "abs(rho) = 4/sqrt(21) = 0.8728716, the clean rank-biserial for this 5-open/3-closed split -> structural, not a convention artifact"
+  },
+  "spearman": {
+    "phi_vs_p": {
+      "rho": 0.5714285714285715,
+      "p": 0.1389599571607067
+    },
+    "phi_vs_C": {
+      "rho": -0.5580809183750252,
+      "p": 0.15056817707150397
+    },
+    "phi_vs_open": {
+      "rho": -0.6546536707079771,
+      "p": 0.07814074941121586
+    },
+    "gamma_emp_vs_p": {
+      "rho": -0.7619047619047621,
+      "p": 0.028004939153071794
+    },
+    "gamma_emp_vs_C": {
+      "rho": 0.9132233209773138,
+      "p": 0.001529138242959905
+    },
+    "gamma_emp_vs_open": {
+      "rho": 0.8728715609439694,
+      "p": 0.004659214943993945
+    }
+  },
+  "paper_attribution_finding": {
+    "issue": "paper Appendix C currently attributes 'r_s = -0.76 with answer-space size C' to Gamma_emp; the value -0.761 is actually the phi_vs_C correlation (phi is the C-invariant coverage). The true Gamma_emp vs C correlation is +0.913 (gamma_emp_vs_C), not -0.76.",
+    "phi_vs_C": -0.5580809183750252,
+    "gamma_emp_vs_C": 0.9132233209773138,
+    "fix": "T3 should cite phi_vs_C = -0.76 (phi lower on high-C/open cells) and, if a Gamma_emp/C figure is kept, gamma_emp_vs_C = +0.91 (Gamma_emp higher on high-C cells). Do not attach -0.76 to Gamma_emp."
+  },
+  "coefficient_naming": "the three 'rank correlations' are scipy.stats.spearmanr over the 8 cells; with the binary open indicator this is the tie-corrected rank-biserial, here at the n=8 structural ceiling 4/sqrt(21)=0.87 (perfect separation). In T3 these are labeled 'rank correlation r_s' and marked 'descriptive only' (n=8, mutually confounded drivers, not a causal claim)."
+}

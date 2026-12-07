@@ -1,0 +1,520 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-11-04",
+  "null": "rival (LOO per-case preference)",
+  "purpose": "C6 decomposition: WHY does phi change with K? Per-cell x per-K' split of kappa_emp, kappa_rival, tie rates, and winner flip rates. Decomposes dphi/phi = d_k_rival/k_rival - d_k_emp/k_emp.",
+  "args": {
+    "input_cases": "data/raw/case_results_deid.parquet",
+    "input_dist": "data/raw/answer_distributions_deid.parquet",
+    "output": "experiments/decomposition/c6_decomposition_v2.json",
+    "seeds": 20,
+    "n_sim": 100000,
+    "cells": null
+  },
+  "cells": {
+    "gpt-4.1-mini|aime|chain_of_thought": {
+      "K_original": 50,
+      "C": 9.00235294117647,
+      "K=50": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.743501,
+        "k_emp_mean": 5.717976,
+        "k_rival_mean": 4.251322,
+        "k_emp_raw_mean": 0.446275,
+        "k_rival_raw_mean": 0.331806,
+        "p_all_mean": 0.375435,
+        "tie_rate_all": 0.032941,
+        "tie_rate_wrong": 0.061321,
+        "winner_flip_rate": null,
+        "n_test_mean": 204.0,
+        "time_s": 921.5
+      },
+      "K=32": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.796421,
+        "k_emp_mean": 6.600736,
+        "k_rival_mean": 5.256809,
+        "k_emp_raw_mean": 0.461587,
+        "k_rival_raw_mean": 0.367622,
+        "p_all_mean": 0.440353,
+        "tie_rate_all": 0.049882,
+        "tie_rate_wrong": 0.089937,
+        "winner_flip_rate": 0.922118,
+        "n_test_mean": 200.3,
+        "time_s": 555.6
+      },
+      "K=16": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.833377,
+        "k_emp_mean": 6.710765,
+        "k_rival_mean": 5.59208,
+        "k_emp_raw_mean": 0.475683,
+        "k_rival_raw_mean": 0.396409,
+        "p_all_mean": 0.432706,
+        "tie_rate_all": 0.090235,
+        "tie_rate_wrong": 0.153496,
+        "winner_flip_rate": 0.926353,
+        "n_test_mean": 200.0,
+        "time_s": 235.5
+      },
+      "decomposition_K50to32": {
+        "d_k_emp_pct": 15.438,
+        "d_k_rival_pct": 23.651,
+        "d_phi_predicted_pct": 8.213,
+        "d_phi_actual_pct": 7.118,
+        "driver": "k_rival rise"
+      },
+      "decomposition_K50to16": {
+        "d_k_emp_pct": 17.363,
+        "d_k_rival_pct": 31.537,
+        "d_phi_predicted_pct": 14.175,
+        "d_phi_actual_pct": 12.088,
+        "driver": "k_rival rise"
+      }
+    },
+    "gpt-4.1-mini|aime|zero_shot": {
+      "K_original": 50,
+      "C": 13.881509433962265,
+      "K=50": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.594954,
+        "k_emp_mean": 6.765679,
+        "k_rival_mean": 4.025267,
+        "k_emp_raw_mean": 0.388721,
+        "k_rival_raw_mean": 0.231271,
+        "p_all_mean": 0.259894,
+        "tie_rate_all": 0.075472,
+        "tie_rate_wrong": 0.142857,
+        "winner_flip_rate": null,
+        "n_test_mean": 915.0,
+        "time_s": 5683.7
+      },
+      "K=32": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.61648,
+        "k_emp_mean": 7.537944,
+        "k_rival_mean": 4.646941,
+        "k_emp_raw_mean": 0.407333,
+        "k_rival_raw_mean": 0.251111,
+        "p_all_mean": 0.303887,
+        "tie_rate_all": 0.098038,
+        "tie_rate_wrong": 0.151178,
+        "winner_flip_rate": 0.938566,
+        "n_test_mean": 918.0,
+        "time_s": 3288.1
+      },
+      "K=16": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.665172,
+        "k_emp_mean": 7.843834,
+        "k_rival_mean": 5.21744,
+        "k_emp_raw_mean": 0.42587,
+        "k_rival_raw_mean": 0.283274,
+        "p_all_mean": 0.300604,
+        "tie_rate_all": 0.154113,
+        "tie_rate_wrong": 0.232278,
+        "winner_flip_rate": 0.938415,
+        "n_test_mean": 922.4,
+        "time_s": 1518.4
+      },
+      "decomposition_K50to32": {
+        "d_k_emp_pct": 11.414,
+        "d_k_rival_pct": 15.444,
+        "d_phi_predicted_pct": 4.03,
+        "d_phi_actual_pct": 3.618,
+        "driver": "k_rival rise"
+      },
+      "decomposition_K50to16": {
+        "d_k_emp_pct": 15.936,
+        "d_k_rival_pct": 29.617,
+        "d_phi_predicted_pct": 13.682,
+        "d_phi_actual_pct": 11.802,
+        "driver": "k_rival rise"
+      }
+    },
+    "gpt-4.1-mini|gpqa_diamond|chain_of_thought": {
+      "K_original": 50,
+      "C": 4.0,
+      "K=50": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.888829,
+        "k_emp_mean": 4.631923,
+        "k_rival_mean": 4.116988,
+        "k_emp_raw_mean": 0.695333,
+        "k_rival_raw_mean": 0.618033,
+        "p_all_mean": 0.549647,
+        "tie_rate_all": 0.014118,
+        "tie_rate_wrong": 0.031646,
+        "winner_flip_rate": null,
+        "n_test_mean": 150.0,
+        "time_s": 440.8
+      },
+      "K=32": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 1.017286,
+        "k_emp_mean": 5.022368,
+        "k_rival_mean": 5.1084,
+        "k_emp_raw_mean": 0.699179,
+        "k_rival_raw_mean": 0.711211,
+        "p_all_mean": 0.582118,
+        "tie_rate_all": 0.018706,
+        "tie_rate_wrong": 0.033071,
+        "winner_flip_rate": 0.717882,
+        "n_test_mean": 147.2,
+        "time_s": 296.0
+      },
+      "K=16": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 1.007005,
+        "k_emp_mean": 5.105986,
+        "k_rival_mean": 5.141172,
+        "k_emp_raw_mean": 0.709397,
+        "k_rival_raw_mean": 0.714337,
+        "p_all_mean": 0.583059,
+        "tie_rate_all": 0.034118,
+        "tie_rate_wrong": 0.054572,
+        "winner_flip_rate": 0.714706,
+        "n_test_mean": 143.6,
+        "time_s": 124.2
+      },
+      "decomposition_K50to32": {
+        "d_k_emp_pct": 8.429,
+        "d_k_rival_pct": 24.081,
+        "d_phi_predicted_pct": 15.652,
+        "d_phi_actual_pct": 14.452,
+        "driver": "k_rival rise"
+      },
+      "decomposition_K50to16": {
+        "d_k_emp_pct": 10.235,
+        "d_k_rival_pct": 24.877,
+        "d_phi_predicted_pct": 14.642,
+        "d_phi_actual_pct": 13.296,
+        "driver": "k_rival rise"
+      }
+    },
+    "gpt-4.1-mini|gpqa_diamond|zero_shot": {
+      "K_original": 50,
+      "C": 4.0,
+      "K=50": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.785195,
+        "k_emp_mean": 4.539453,
+        "k_rival_mean": 3.564357,
+        "k_emp_raw_mean": 0.768795,
+        "k_rival_raw_mean": 0.603654,
+        "p_all_mean": 0.491925,
+        "tie_rate_all": 0.008302,
+        "tie_rate_wrong": 0.00936,
+        "winner_flip_rate": null,
+        "n_test_mean": 639.0,
+        "time_s": 2088.7
+      },
+      "K=32": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.812652,
+        "k_emp_mean": 4.748798,
+        "k_rival_mean": 3.859125,
+        "k_emp_raw_mean": 0.772595,
+        "k_rival_raw_mean": 0.627848,
+        "p_all_mean": 0.511887,
+        "tie_rate_all": 0.014792,
+        "tie_rate_wrong": 0.019544,
+        "winner_flip_rate": 0.728717,
+        "n_test_mean": 642.9,
+        "time_s": 1235.6
+      },
+      "K=16": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.822553,
+        "k_emp_mean": 4.767677,
+        "k_rival_mean": 3.921551,
+        "k_emp_raw_mean": 0.778471,
+        "k_rival_raw_mean": 0.640327,
+        "p_all_mean": 0.510113,
+        "tie_rate_all": 0.027925,
+        "tie_rate_wrong": 0.038908,
+        "winner_flip_rate": 0.729245,
+        "n_test_mean": 642.7,
+        "time_s": 533.9
+      },
+      "decomposition_K50to32": {
+        "d_k_emp_pct": 4.612,
+        "d_k_rival_pct": 8.27,
+        "d_phi_predicted_pct": 3.658,
+        "d_phi_actual_pct": 3.497,
+        "driver": "k_rival rise"
+      },
+      "decomposition_K50to16": {
+        "d_k_emp_pct": 5.028,
+        "d_k_rival_pct": 10.021,
+        "d_phi_predicted_pct": 4.994,
+        "d_phi_actual_pct": 4.758,
+        "driver": "k_rival rise"
+      }
+    },
+    "gpt-4.1-nano|aime|zero_shot": {
+      "K_original": 50,
+      "C": 20.09111111111111,
+      "K=50": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.854296,
+        "k_emp_mean": 7.1398,
+        "k_rival_mean": 6.099501,
+        "k_emp_raw_mean": 0.312968,
+        "k_rival_raw_mean": 0.267367,
+        "p_all_mean": 0.163156,
+        "tie_rate_all": 0.128889,
+        "tie_rate_wrong": 0.159744,
+        "winner_flip_rate": null,
+        "n_test_mean": 310.0,
+        "time_s": 1646.2
+      },
+      "K=32": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.875933,
+        "k_emp_mean": 8.231654,
+        "k_rival_mean": 7.210141,
+        "k_emp_raw_mean": 0.335249,
+        "k_rival_raw_mean": 0.293644,
+        "p_all_mean": 0.222444,
+        "tie_rate_all": 0.145556,
+        "tie_rate_wrong": 0.184347,
+        "winner_flip_rate": 0.945778,
+        "n_test_mean": 312.4,
+        "time_s": 966.8
+      },
+      "K=16": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.921991,
+        "k_emp_mean": 8.677931,
+        "k_rival_mean": 8.000574,
+        "k_emp_raw_mean": 0.356553,
+        "k_rival_raw_mean": 0.328726,
+        "p_all_mean": 0.215556,
+        "tie_rate_all": 0.220444,
+        "tie_rate_wrong": 0.275573,
+        "winner_flip_rate": 0.943667,
+        "n_test_mean": 313.6,
+        "time_s": 417.0
+      },
+      "decomposition_K50to32": {
+        "d_k_emp_pct": 15.293,
+        "d_k_rival_pct": 18.209,
+        "d_phi_predicted_pct": 2.916,
+        "d_phi_actual_pct": 2.533,
+        "driver": "k_rival rise"
+      },
+      "decomposition_K50to16": {
+        "d_k_emp_pct": 21.543,
+        "d_k_rival_pct": 31.168,
+        "d_phi_predicted_pct": 9.625,
+        "d_phi_actual_pct": 7.924,
+        "driver": "k_rival rise"
+      }
+    },
+    "gpt-4.1-nano|gpqa_diamond|zero_shot": {
+      "K_original": 50,
+      "C": 4.0,
+      "K=50": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.870878,
+        "k_emp_mean": 3.569479,
+        "k_rival_mean": 3.10858,
+        "k_emp_raw_mean": 0.73177,
+        "k_rival_raw_mean": 0.637282,
+        "p_all_mean": 0.384978,
+        "tie_rate_all": 0.008889,
+        "tie_rate_wrong": 0.01626,
+        "winner_flip_rate": null,
+        "n_test_mean": 243.0,
+        "time_s": 678.3
+      },
+      "K=32": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.941761,
+        "k_emp_mean": 3.685849,
+        "k_rival_mean": 3.470806,
+        "k_emp_raw_mean": 0.737833,
+        "k_rival_raw_mean": 0.694832,
+        "p_all_mean": 0.399333,
+        "tie_rate_all": 0.016111,
+        "tie_rate_wrong": 0.021371,
+        "winner_flip_rate": 0.730222,
+        "n_test_mean": 242.8,
+        "time_s": 457.8
+      },
+      "K=16": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.944737,
+        "k_emp_mean": 3.745112,
+        "k_rival_mean": 3.537581,
+        "k_emp_raw_mean": 0.747333,
+        "k_rival_raw_mean": 0.705971,
+        "p_all_mean": 0.401222,
+        "tie_rate_all": 0.03,
+        "tie_rate_wrong": 0.037366,
+        "winner_flip_rate": 0.729333,
+        "n_test_mean": 240.2,
+        "time_s": 193.8
+      },
+      "decomposition_K50to32": {
+        "d_k_emp_pct": 3.26,
+        "d_k_rival_pct": 11.652,
+        "d_phi_predicted_pct": 8.392,
+        "d_phi_actual_pct": 8.139,
+        "driver": "k_rival rise"
+      },
+      "decomposition_K50to16": {
+        "d_k_emp_pct": 4.92,
+        "d_k_rival_pct": 13.801,
+        "d_phi_predicted_pct": 8.88,
+        "d_phi_actual_pct": 8.481,
+        "driver": "k_rival rise"
+      }
+    },
+    "gpt-4.1|aime|zero_shot": {
+      "K_original": 50,
+      "C": 13.977777777777778,
+      "K=50": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.753093,
+        "k_emp_mean": 6.193065,
+        "k_rival_mean": 4.663952,
+        "k_emp_raw_mean": 0.418498,
+        "k_rival_raw_mean": 0.315168,
+        "p_all_mean": 0.123022,
+        "tie_rate_all": 0.057778,
+        "tie_rate_wrong": 0.068657,
+        "winner_flip_rate": null,
+        "n_test_mean": 333.0,
+        "time_s": 1612.5
+      },
+      "K=32": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.788506,
+        "k_emp_mean": 6.625651,
+        "k_rival_mean": 5.224164,
+        "k_emp_raw_mean": 0.431779,
+        "k_rival_raw_mean": 0.340453,
+        "p_all_mean": 0.154222,
+        "tie_rate_all": 0.081778,
+        "tie_rate_wrong": 0.100365,
+        "winner_flip_rate": 0.959222,
+        "n_test_mean": 335.6,
+        "time_s": 971.3
+      },
+      "K=16": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.834821,
+        "k_emp_mean": 6.827844,
+        "k_rival_mean": 5.699787,
+        "k_emp_raw_mean": 0.446942,
+        "k_rival_raw_mean": 0.373104,
+        "p_all_mean": 0.150444,
+        "tie_rate_all": 0.144333,
+        "tie_rate_wrong": 0.174565,
+        "winner_flip_rate": 0.962333,
+        "n_test_mean": 335.4,
+        "time_s": 419.5
+      },
+      "decomposition_K50to32": {
+        "d_k_emp_pct": 6.985,
+        "d_k_rival_pct": 12.012,
+        "d_phi_predicted_pct": 5.027,
+        "d_phi_actual_pct": 4.702,
+        "driver": "k_rival rise"
+      },
+      "decomposition_K50to16": {
+        "d_k_emp_pct": 10.25,
+        "d_k_rival_pct": 22.209,
+        "d_phi_predicted_pct": 11.96,
+        "d_phi_actual_pct": 10.852,
+        "driver": "k_rival rise"
+      }
+    },
+    "gpt-4.1|gpqa_diamond|zero_shot": {
+      "K_original": 50,
+      "C": 4.0,
+      "K=50": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.907388,
+        "k_emp_mean": 4.919698,
+        "k_rival_mean": 4.464073,
+        "k_emp_raw_mean": 0.863024,
+        "k_rival_raw_mean": 0.783098,
+        "p_all_mean": 0.473733,
+        "tie_rate_all": 0.002222,
+        "tie_rate_wrong": 0.009662,
+        "winner_flip_rate": null,
+        "n_test_mean": 205.0,
+        "time_s": 544.2
+      },
+      "K=32": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.942929,
+        "k_emp_mean": 5.030073,
+        "k_rival_mean": 4.74283,
+        "k_emp_raw_mean": 0.86771,
+        "k_rival_raw_mean": 0.818173,
+        "p_all_mean": 0.482444,
+        "tie_rate_all": 0.006111,
+        "tie_rate_wrong": 0.00801,
+        "winner_flip_rate": 0.698,
+        "n_test_mean": 202.8,
+        "time_s": 370.0
+      },
+      "K=16": {
+        "seeds": 20,
+        "n_valid": 20,
+        "phi_mean": 0.950471,
+        "k_emp_mean": 5.030379,
+        "k_rival_mean": 4.781006,
+        "k_emp_raw_mean": 0.871262,
+        "k_rival_raw_mean": 0.828088,
+        "p_all_mean": 0.480333,
+        "tie_rate_all": 0.015222,
+        "tie_rate_wrong": 0.018357,
+        "winner_flip_rate": 0.702444,
+        "n_test_mean": 202.8,
+        "time_s": 157.0
+      },
+      "decomposition_K50to32": {
+        "d_k_emp_pct": 2.244,
+        "d_k_rival_pct": 6.244,
+        "d_phi_predicted_pct": 4.001,
+        "d_phi_actual_pct": 3.917,
+        "driver": "k_rival rise"
+      },
+      "decomposition_K50to16": {
+        "d_k_emp_pct": 2.25,
+        "d_k_rival_pct": 7.1,
+        "d_phi_predicted_pct": 4.85,
+        "d_phi_actual_pct": 4.748,
+        "driver": "k_rival rise"
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-11-03",
+  "cell": "gpt-4.1-mini|gpqa_diamond|zero_shot",
+  "null": "rival (LOO per-case preference)",
+  "args": {
+    "input_cases": "data/raw/case_results_deid.parquet",
+    "input_dist": "data/raw/answer_distributions_deid.parquet",
+    "output": "experiments/frozen_bootstrap/c2_gpt-4.1-mini_gpqa_diamond_zero_shot_B500.json",
+    "cell": "gpt-4.1-mini|gpqa_diamond|zero_shot",
+    "B": 500,
+    "n_sim": 5000,
+    "seed": 0
+  },
+  "point_estimate": {
+    "phi": 0.809294,
+    "k_rival": 3.672129,
+    "k_emp": 4.537449,
+    "n_test": 641,
+    "n_draw": 593,
+    "mc_se": 0.000456
+  },
+  "bootstrap": {
+    "B": 500,
+    "n_valid": 500,
+    "phi_lo_2.5": 0.766559,
+    "phi_hi_97.5": 0.842305,
+    "boot_se": 0.018315
+  },
+  "decomposition": {
+    "mc_se": 0.000456,
+    "boot_se_data_sampling": 0.018315,
+    "note": "mc_se = Monte Carlo error (fixed data, finite n_sim). boot_se_data_sampling = data sampling uncertainty (case + run resampling). These are independent sources of uncertainty. The total CI width should account for both."
+  },
+  "timing": {
+    "point_s": 4.73,
+    "bootstrap_s": 2919.37,
+    "total_s": 2924.11,
+    "per_iter_s": 5.84
+  }
+}

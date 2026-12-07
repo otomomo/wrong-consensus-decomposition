@@ -1,0 +1,18 @@
+{
+  "cell": "gpt-4.1-mini|aime|zero_shot",
+  "model": "gpt-4.1-mini",
+  "benchmark": "aime",
+  "prompt": "zero_shot",
+  "phi_point": 0.3112743512263167,
+  "kappa_rival": 4.361262700397977,
+  "kappa_emp_subset": 14.010992821014847,
+  "bias": -0.0002204093642090288,
+  "phi_bc": 0.3114947605905257,
+  "ci_refit_lo": 0.2898641661716514,
+  "ci_refit_hi": 0.33121208184547934,
+  "n_boot_valid": 1000,
+  "n_boot_total": 1000,
+  "n_sim": 10000,
+  "seed": 0,
+  "elapsed_s": 8164.455013036728
+}

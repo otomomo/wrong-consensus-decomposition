@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-11-03",
+  "cell": "gpt-4.1|aime|zero_shot",
+  "null": "rival (LOO per-case preference)",
+  "args": {
+    "input_cases": "data/raw/case_results_deid.parquet",
+    "input_dist": "data/raw/answer_distributions_deid.parquet",
+    "output": "experiments/frozen_bootstrap/c2_gpt-4.1_aime_zero_shot_B100.json",
+    "cell": "gpt-4.1|aime|zero_shot",
+    "B": 100,
+    "n_sim": 10000,
+    "seed": 0
+  },
+  "point_estimate": {
+    "phi": 0.688363,
+    "k_rival": 4.269251,
+    "k_emp": 6.202033,
+    "n_test": 335,
+    "n_draw": 319,
+    "mc_se": 0.001057
+  },
+  "bootstrap": {
+    "B": 100,
+    "n_valid": 100,
+    "phi_lo_2.5": 0.737444,
+    "phi_hi_97.5": 0.833899,
+    "boot_se": 0.025792
+  },
+  "decomposition": {
+    "mc_se": 0.001057,
+    "boot_se_data_sampling": 0.025792,
+    "note": "mc_se = Monte Carlo error (fixed data, finite n_sim). boot_se_data_sampling = data sampling uncertainty (case + run resampling). These are independent sources of uncertainty. The total CI width should account for both."
+  },
+  "timing": {
+    "point_s": 8.96,
+    "bootstrap_s": 850.27,
+    "total_s": 859.23,
+    "per_iter_s": 8.5
+  }
+}

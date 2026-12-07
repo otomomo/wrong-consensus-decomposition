@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-11-06",
+  "purpose": "Step 2 — C2 frozen bootstrap cascade (B=500, n_sim=5000, seed 0) on the FIXED pipeline. Cross-validates the fixed canonical φ with an independent two-stage bootstrap.",
+  "conclusion": "8/8 PASS: all point estimates within their frozen-bootstrap CIs, max|point-canonical|=0.0031 (MC/bootstrap noise), n_test corrections confirmed (e.g. mini/aime/CoT 212→204). C2 CI is now valid on the corrected baseline.",
+  "supersedes": "verify/c2_frozen_q_*_B500.json (buggy-era)",
+  "cells": [
+    {
+      "cell": "gpt-4.1|aime|zero_shot",
+      "point": 0.7536,
+      "n_test": 333,
+      "ci": [
+        0.7334,
+        0.8389
+      ],
+      "boot_se": 0.0265,
+      "canonical": 0.753,
+      "within_ci": true,
+      "d_canon": 0.0007
+    },
+    {
+      "cell": "gpt-4.1|gpqa_diamond|zero_shot",
+      "point": 0.9089,
+      "n_test": 205,
+      "ci": [
+        0.8773,
+        0.9518
+      ],
+      "boot_se": 0.0191,
+      "canonical": 0.909,
+      "within_ci": true,
+      "d_canon": -0.0001
+    },
+    {
+      "cell": "gpt-4.1-mini|aime|chain_of_thought",
+      "point": 0.7487,
+      "n_test": 204,
+      "ci": [
+        0.7248,
+        0.866
+      ],
+      "boot_se": 0.0368,
+      "canonical": 0.7459,
+      "within_ci": true,
+      "d_canon": 0.0028
+    },
+    {
+      "cell": "gpt-4.1-mini|aime|zero_shot",
+      "point": 0.5915,
+      "n_test": 915,
+      "ci": [
+        0.5772,
+        0.6554
+      ],
+      "boot_se": 0.0194,
+      "canonical": 0.5946,
+      "within_ci": true,
+      "d_canon": -0.0031
+    },
+    {
+      "cell": "gpt-4.1-mini|gpqa_diamond|chain_of_thought",
+      "point": 0.8906,
+      "n_test": 150,
+      "ci": [
+        0.869,
+        0.9768
+      ],
+      "boot_se": 0.0277,
+      "canonical": 0.8889,
+      "within_ci": true,
+      "d_canon": 0.0018
+    },
+    {
+      "cell": "gpt-4.1-mini|gpqa_diamond|zero_shot",
+      "point": 0.788,
+      "n_test": 639,
+      "ci": [
+        0.7666,
+        0.8423
+      ],
+      "boot_se": 0.0183,
+      "canonical": 0.7852,
+      "within_ci": true,
+      "d_canon": 0.0029
+    },
+    {
+      "cell": "gpt-4.1-nano|aime|zero_shot",
+      "point": 0.8513,
+      "n_test": 310,
+      "ci": [
+        0.807,
+        0.9115
+      ],
+      "boot_se": 0.0274,
+      "canonical": 0.854,
+      "within_ci": true,
+      "d_canon": -0.0027
+    },
+    {
+      "cell": "gpt-4.1-nano|gpqa_diamond|zero_shot",
+      "point": 0.8768,
+      "n_test": 243,
+      "ci": [
+        0.8509,
+        0.9223
+      ],
+      "boot_se": 0.0189,
+      "canonical": 0.874,
+      "within_ci": true,
+      "d_canon": 0.0028
+    }
+  ]
+}

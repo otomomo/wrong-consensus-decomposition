@@ -1,0 +1,70 @@
+{
+  "timestamp": "2026-11-14T12:56:01.251094+00:00",
+  "protocol": "split-half within-run, bridge data (1 model, 4 runs/case, K=32)",
+  "n_sim": 20000,
+  "n_splits": 30,
+  "seed": 0,
+  "cells": {
+    "gpt-4.1-mini_aime": {
+      "n_cases": 800,
+      "n_valid_units": 733,
+      "n_runs_per_case": 4,
+      "K_votes_per_run": 32,
+      "phi_SH": 1.08508,
+      "ci_95": [
+        1.07584,
+        1.09478
+      ],
+      "mean_realized": 0.449685,
+      "mean_null": 0.487944,
+      "gap": 0.08508,
+      "gap_interpretation": "phi_SH < 1: within-run correlation detected"
+    },
+    "gpt-4.1-mini_gpqa": {
+      "n_cases": 792,
+      "n_valid_units": 791,
+      "n_runs_per_case": 4,
+      "K_votes_per_run": 32,
+      "phi_SH": 1.009337,
+      "ci_95": [
+        1.007568,
+        1.011196
+      ],
+      "mean_realized": 0.872398,
+      "mean_null": 0.880543,
+      "gap": 0.009337,
+      "gap_interpretation": "phi_SH \u2248 1: votes i.i.d. within run, no within-run excess"
+    },
+    "gpt-4.1_aime": {
+      "n_cases": 800,
+      "n_valid_units": 737,
+      "n_runs_per_case": 4,
+      "K_votes_per_run": 32,
+      "phi_SH": 1.076427,
+      "ci_95": [
+        1.068975,
+        1.084635
+      ],
+      "mean_realized": 0.466489,
+      "mean_null": 0.502141,
+      "gap": 0.076427,
+      "gap_interpretation": "phi_SH < 1: within-run correlation detected"
+    },
+    "gpt-4.1_gpqa": {
+      "n_cases": 792,
+      "n_valid_units": 792,
+      "n_runs_per_case": 4,
+      "K_votes_per_run": 32,
+      "phi_SH": 1.010083,
+      "ci_95": [
+        1.007484,
+        1.012975
+      ],
+      "mean_realized": 0.899569,
+      "mean_null": 0.908639,
+      "gap": 0.010083,
+      "gap_interpretation": "phi_SH < 1: within-run correlation detected"
+    }
+  },
+  "elapsed_s": 438.9
+}

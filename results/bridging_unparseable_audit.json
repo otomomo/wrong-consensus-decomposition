@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "bridging_unparseable_audit.py",
+  "question": "bridging AIME p drop vs Ding: parsing artifact or model behavior? unparseable_share = 0 rules out the artifact",
+  "cells": [
+    {
+      "file": "gpt41_gpt-4.1-mini_aime.jsonl",
+      "n_runs": 800,
+      "n_votes": 25600,
+      "vote_lengths": [
+        32
+      ],
+      "n_unparseable": 0,
+      "unparseable_share": 0.0,
+      "n_api_fail_votes": 0,
+      "n_rows_with_api_fail": 0,
+      "other_non_numeric_votes": {}
+    },
+    {
+      "file": "gpt41_gpt-4.1-mini_gpqa.jsonl",
+      "n_runs": 792,
+      "n_votes": 25313,
+      "vote_lengths": [
+        1,
+        32
+      ],
+      "n_unparseable": 0,
+      "unparseable_share": 0.0,
+      "n_api_fail_votes": 0,
+      "n_rows_with_api_fail": 0,
+      "other_non_numeric_votes": {
+        "1,2,4": 256,
+        "(\\cos(\\theta/2), \\sin (\\theta/2))": 128,
+        "9.5*1e4 GeV": 128,
+        "G2 is a transcription factor, G1 and G3 show gene redundancy, G1 is epistatic towards G3": 128,
+        "triisopropyl borate": 128,
+        "SARS-CoV-2 nsp10/nsp14-ExoN operates as heterodimers in a mismatch repair mechanism. The N-terminal ExoN domain of nsp14 could bind to nsp10 making an active exonuclease complex that prevents the breakdown of dsRNA.": 128,
+        "6.3x10^-7 M": 128,
+        "A = cyclohexane-1,3,5-trione, B = methyl 2-hydroxypropanoate": 128,
+        "stronger \u2013 slower": 128,
+        "3,3,4-trimethylchromane and 3-isopropyl-3-methyl-2,3-dihydrobenzofuran": 128
+      }
+    },
+    {
+      "file": "gpt41_gpt-4.1_aime.jsonl",
+      "n_runs": 800,
+      "n_votes": 25600,
+      "vote_lengths": [
+        32
+      ],
+      "n_unparseable": 0,
+      "unparseable_share": 0.0,
+      "n_api_fail_votes": 0,
+      "n_rows_with_api_fail": 0,
+      "other_non_numeric_votes": {
+        "C12H14O2": 70,
+        "~7.8": 57,
+        "C11H12O2": 32,
+        "5-isopropyl-3,4-dimethylocta-1,7-diene": 27,
+        "~2.9": 1
+      }
+    },
+    {
+      "file": "gpt41_gpt-4.1_gpqa.jsonl",
+      "n_runs": 792,
+      "n_votes": 25344,
+      "vote_lengths": [
+        32
+      ],
+      "n_unparseable": 167,
+      "unparseable_share": 0.006589330808080808,
+      "n_api_fail_votes": 0,
+      "n_rows_with_api_fail": 0,
+      "other_non_numeric_votes": {
+        "1/3": 131,
+        "(\\cos(\\theta/2), \\sin (\\theta/2))": 128,
+        "G2 is a transcription factor, G1 and G3 show gene redundancy, G1 is epistatic towards G3": 128,
+        "triisopropyl borate": 128,
+        "SARS-CoV-2 nsp10/nsp14-ExoN operates as heterodimers in a mismatch repair mechanism. The N-terminal ExoN domain of nsp14 could bind to nsp10 making an active exonuclease complex that prevents the breakdown of dsRNA.": 128,
+        "(1S,2R,4R)-4-isopropyl-2-methoxy-1-methylcyclohexyl propionate": 128,
+        "6.3x10^-7 M": 128,
+        "1,2,4": 128,
+        "A = methyl 1-(2-((2,4-dimethylphenyl)sulfinyl)ethyl)-2-oxocyclohexane-1-carboxylate, B = ethyl 2-ethyl-2-(1-(2-methoxy-2-oxo-1-phenylethyl)cyclopentyl)butanoate": 128,
+        "A = 4,4-diiodocyclobut-2-en-1-one, B = 3, 1, 2, 4": 128
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "cell": "gpt-4.1|aime|zero_shot",
+  "model": "gpt-4.1",
+  "benchmark": "aime",
+  "prompt": "zero_shot",
+  "phi_point": 0.5304688719378834,
+  "kappa_rival": 5.315234061614411,
+  "kappa_emp_subset": 10.019879285653564,
+  "bias": 0.0018519393972651343,
+  "phi_bc": 0.5286169325406183,
+  "ci_refit_lo": 0.4534810041859088,
+  "ci_refit_hi": 0.6231857200232126,
+  "n_boot_valid": 1000,
+  "n_boot_total": 1000,
+  "n_sim": 10000,
+  "seed": 0,
+  "elapsed_s": 1508.8892471790314
+}

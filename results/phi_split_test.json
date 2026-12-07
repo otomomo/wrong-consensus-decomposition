@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "phi_split_test.py",
+  "args": {
+    "input": "results/kappa_rival_preference.json",
+    "output": "results/phi_split_test.json",
+    "seed": 0,
+    "n_perm": 10000,
+    "bootstrap": 10000
+  },
+  "note": "Permutation test of the benchmark split of phi across the 8 cells (n=4 per benchmark; exchangeability of benchmark labels is the null): p_permutation = Monte Carlo (1e4 shuffles), p_exact_enumeration = exhaustive over all C(8,4)=70 labelings. Coupled bootstrap resamples cells within benchmark. Small n: treat p as descriptive.",
+  "cells": [
+    "gpt-4.1|aime|zero_shot",
+    "gpt-4.1|gpqa_diamond|zero_shot",
+    "gpt-4.1-mini|aime|chain_of_thought",
+    "gpt-4.1-mini|aime|zero_shot",
+    "gpt-4.1-mini|gpqa_diamond|chain_of_thought",
+    "gpt-4.1-mini|gpqa_diamond|zero_shot",
+    "gpt-4.1-nano|aime|zero_shot",
+    "gpt-4.1-nano|gpqa_diamond|zero_shot"
+  ],
+  "phi": [
+    0.7508412600808032,
+    0.9037828460300755,
+    0.7854958335563882,
+    0.5914869367748987,
+    0.8921086997529402,
+    0.7827074439922195,
+    0.867192595580505,
+    0.8722141155140766
+  ],
+  "benchmark": [
+    "a",
+    "g",
+    "a",
+    "a",
+    "g",
+    "g",
+    "a",
+    "g"
+  ],
+  "d_obs": 0.11394911982417921,
+  "p_permutation": 0.0861913808619138,
+  "p_exact_enumeration": 0.08571428571428572,
+  "n_exact_labelings": 70,
+  "d_ci_bootstrap": [
+    0.011063857304133284,
+    0.22640411266123717
+  ]
+}

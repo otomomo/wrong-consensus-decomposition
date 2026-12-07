@@ -1,0 +1,527 @@
+{
+  "schema_version": "1.1",
+  "generated_by": "kappa_rival_preference.py",
+  "args": {
+    "input_cases": "case_results_deid.parquet",
+    "input_dist": "answer_distributions_deid.parquet",
+    "output": "shrink_lam1.0.json",
+    "seed": 0,
+    "bootstrap": 2000,
+    "n_sim": 20000,
+    "min_wrong": 1,
+    "shrink": 1.0,
+    "tie_break": "argmin",
+    "tie_seed": 0,
+    "c_gpqa": 4,
+    "aime_c_mode": "mean_distinct",
+    "aime_c_fixed": null,
+    "restrict_case_ids": null
+  },
+  "note": "kappa_empirical = E[alpha|wrong]/((1-p)/(C-1)) over ALL wrong runs. kappa_empirical_subset = same over the held-out TEST runs only (the same population that produces kappa_rival_case). share_explained_mech = rival_case / empirical_subset, so the ratio compares the same test-run population on both sides. kappa_iid_perq = primary null (uniform distractor). kappa_rival_case = leak-free per-case answer-preference null: each test run simulated i.i.d. with wrong voters following the per-case option preference estimated from the OTHER runs of that case, and with leave-one-out case accuracy (no self-prediction). kappa_rival_pool = same but preference pooled over all cases in the cell (negative control). mechanical_addon_case = rival_case - perq. shared_residual_case = empirical - rival_case. CIs: run-level percentile bootstrap (B=10^4) plus case-clustered bootstrap; mc_se_* = Monte Carlo SE of the simulated means (from the per-draw std, aggregated over test runs). If rival_case ~= empirical, the 'shared bias' label over-claims.",
+  "cells": [
+    {
+      "model": "gpt-4.1",
+      "benchmark": "aime",
+      "prompt": "zero_shot",
+      "n_runs": 450,
+      "n_cases": 180,
+      "n_wrong": 375,
+      "K": 50,
+      "K_nonuniform": false,
+      "n_K_anomalous": 0,
+      "K_anomalous_ids": [],
+      "p": 0.12302222222222223,
+      "consensus_acc": 0.16666666666666666,
+      "C_options": 13.977777777777778,
+      "kappa_empirical": 6.258693154942902,
+      "kappa_empirical_subset": 6.212510135819987,
+      "kappa_iid_perq": 2.126469971911083,
+      "kappa_rival_case": 4.671510380276341,
+      "kappa_rival_pool": 0.9910316100296825,
+      "mechanical_addon_case": 2.545040408365258,
+      "shared_residual_case": 1.5871827746665614,
+      "share_explained_mech": 0.7519521543057812,
+      "share_explained_mech_ci": [
+        0.680823311565529,
+        0.8270602656994117
+      ],
+      "kappa_empirical_ci": [
+        5.871115886208527,
+        6.6343725927427535
+      ],
+      "kappa_rival_case_ci": [
+        4.338750885310597,
+        4.984157331150591
+      ],
+      "kappa_rival_pool_ci": [
+        0.9714447202532354,
+        1.0141453578174995
+      ],
+      "kappa_empirical_ci_clustered": [
+        5.745464048177552,
+        6.777003739775753
+      ],
+      "kappa_empirical_subset_ci_clustered": [
+        5.661520785473232,
+        6.796361079466682
+      ],
+      "kappa_rival_case_ci_clustered": [
+        4.194118438906138,
+        5.212128039291873
+      ],
+      "share_explained_mech_ci_clustered": [
+        0.7053669682336733,
+        0.8013926278174962
+      ],
+      "mc_se_rival_case": 0.0013444997595071435,
+      "mc_se_rival_pool": 0.0022147843852800696,
+      "n_test_runs": 320,
+      "n_test_with_draw": 320,
+      "n_test_cases": 112,
+      "n_test_all_q_definable": 333,
+      "n_mc_miss": 13,
+      "coverage_note": "n_test_runs = common valid set S (intersection of q-definable and MC-estimable). n_test_all_q_definable = runs with definable q (superset). n_mc_miss = q-definable but MC produced no wrong draw (theoretical zero or MC miss)."
+    },
+    {
+      "model": "gpt-4.1",
+      "benchmark": "gpqa_diamond",
+      "prompt": "zero_shot",
+      "n_runs": 450,
+      "n_cases": 182,
+      "n_wrong": 234,
+      "K": 50,
+      "K_nonuniform": false,
+      "n_K_anomalous": 0,
+      "K_anomalous_ids": [],
+      "p": 0.47373333333333334,
+      "consensus_acc": 0.48,
+      "C_options": 4.0,
+      "kappa_empirical": 4.938512209857534,
+      "kappa_empirical_subset": 4.947940531187166,
+      "kappa_iid_perq": 2.111365222945205,
+      "kappa_rival_case": 4.471336380528943,
+      "kappa_rival_pool": 2.2926184709690287,
+      "mechanical_addon_case": 2.3599711575837383,
+      "shared_residual_case": 0.4671758293285908,
+      "share_explained_mech": 0.9036762572924718,
+      "share_explained_mech_ci": [
+        0.8620856332947135,
+        0.9472325694849435
+      ],
+      "kappa_empirical_ci": [
+        4.811346494903627,
+        5.063753386213482
+      ],
+      "kappa_rival_case_ci": [
+        4.305777368001306,
+        4.637603340114361
+      ],
+      "kappa_rival_pool_ci": [
+        2.261273044389207,
+        2.3222663762602793
+      ],
+      "kappa_empirical_ci_clustered": [
+        4.775882216896818,
+        5.085558656116271
+      ],
+      "kappa_empirical_subset_ci_clustered": [
+        4.751782036523101,
+        5.13290015979049
+      ],
+      "kappa_rival_case_ci_clustered": [
+        4.203814438307261,
+        4.719148165292255
+      ],
+      "share_explained_mech_ci_clustered": [
+        0.8694895341604105,
+        0.9365472156215895
+      ],
+      "mc_se_rival_case": 0.00045485812086167927,
+      "mc_se_rival_pool": 0.00025553270584389515,
+      "n_test_runs": 188,
+      "n_test_with_draw": 188,
+      "n_test_cases": 71,
+      "n_test_all_q_definable": 205,
+      "n_mc_miss": 17,
+      "coverage_note": "n_test_runs = common valid set S (intersection of q-definable and MC-estimable). n_test_all_q_definable = runs with definable q (superset). n_mc_miss = q-definable but MC produced no wrong draw (theoretical zero or MC miss)."
+    },
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "aime",
+      "prompt": "chain_of_thought",
+      "n_runs": 425,
+      "n_cases": 172,
+      "n_wrong": 237,
+      "K": 50,
+      "K_nonuniform": false,
+      "n_K_anomalous": 0,
+      "K_anomalous_ids": [],
+      "p": 0.3754352941176471,
+      "consensus_acc": 0.4423529411764706,
+      "C_options": 9.00235294117647,
+      "kappa_empirical": 5.68948237843447,
+      "kappa_empirical_subset": 5.472052497388608,
+      "kappa_iid_perq": 2.5302298906249394,
+      "kappa_rival_case": 4.254354607763326,
+      "kappa_rival_pool": 1.406243426754951,
+      "mechanical_addon_case": 1.7241247171383867,
+      "shared_residual_case": 1.4351277706711443,
+      "share_explained_mech": 0.7774696258476328,
+      "share_explained_mech_ci": [
+        0.6946597738002602,
+        0.8713750851956008
+      ],
+      "kappa_empirical_ci": [
+        5.26777193285315,
+        6.104705386868202
+      ],
+      "kappa_rival_case_ci": [
+        3.9360874107837005,
+        4.602502943207999
+      ],
+      "kappa_rival_pool_ci": [
+        1.3665996225025505,
+        1.450303388918529
+      ],
+      "kappa_empirical_ci_clustered": [
+        5.246488857831654,
+        6.1739698675551375
+      ],
+      "kappa_empirical_subset_ci_clustered": [
+        4.962409325935553,
+        6.00942491208221
+      ],
+      "kappa_rival_case_ci_clustered": [
+        3.8330989360344363,
+        4.783822812518721
+      ],
+      "share_explained_mech_ci_clustered": [
+        0.7194278683047604,
+        0.8355378344137993
+      ],
+      "mc_se_rival_case": 0.003301049567491027,
+      "mc_se_rival_pool": 0.0028786770814683903,
+      "n_test_runs": 161,
+      "n_test_with_draw": 161,
+      "n_test_cases": 63,
+      "n_test_all_q_definable": 204,
+      "n_mc_miss": 43,
+      "coverage_note": "n_test_runs = common valid set S (intersection of q-definable and MC-estimable). n_test_all_q_definable = runs with definable q (superset). n_mc_miss = q-definable but MC produced no wrong draw (theoretical zero or MC miss)."
+    },
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "aime",
+      "prompt": "zero_shot",
+      "n_runs": 1325,
+      "n_cases": 196,
+      "n_wrong": 919,
+      "K": 50,
+      "K_nonuniform": false,
+      "n_K_anomalous": 0,
+      "K_anomalous_ids": [],
+      "p": 0.2598943396226415,
+      "consensus_acc": 0.30641509433962266,
+      "C_options": 13.881509433962265,
+      "kappa_empirical": 6.760851610575742,
+      "kappa_empirical_subset": 6.797531129995,
+      "kappa_iid_perq": 2.4834414537787417,
+      "kappa_rival_case": 4.011249168185775,
+      "kappa_rival_pool": 1.545909585773481,
+      "mechanical_addon_case": 1.5278077144070332,
+      "shared_residual_case": 2.7496024423899668,
+      "share_explained_mech": 0.5901038320347826,
+      "share_explained_mech_ci": [
+        0.5588591711319946,
+        0.6250527187235704
+      ],
+      "kappa_empirical_ci": [
+        6.452477005978287,
+        7.087009955613364
+      ],
+      "kappa_rival_case_ci": [
+        3.8920383187795626,
+        4.134720114637435
+      ],
+      "kappa_rival_pool_ci": [
+        1.5190174494266213,
+        1.5738073602671896
+      ],
+      "kappa_empirical_ci_clustered": [
+        6.367117111795878,
+        7.17668656902487
+      ],
+      "kappa_empirical_subset_ci_clustered": [
+        6.355820746910137,
+        7.246712364470241
+      ],
+      "kappa_rival_case_ci_clustered": [
+        3.755974625628106,
+        4.27922634010953
+      ],
+      "share_explained_mech_ci_clustered": [
+        0.5652231165288283,
+        0.6156609518206694
+      ],
+      "mc_se_rival_case": 0.0021336199388692885,
+      "mc_se_rival_pool": 0.002408794590827431,
+      "n_test_runs": 798,
+      "n_test_with_draw": 798,
+      "n_test_cases": 156,
+      "n_test_all_q_definable": 915,
+      "n_mc_miss": 117,
+      "coverage_note": "n_test_runs = common valid set S (intersection of q-definable and MC-estimable). n_test_all_q_definable = runs with definable q (superset). n_mc_miss = q-definable but MC produced no wrong draw (theoretical zero or MC miss)."
+    },
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "gpqa_diamond",
+      "prompt": "chain_of_thought",
+      "n_runs": 425,
+      "n_cases": 180,
+      "n_wrong": 178,
+      "K": 50,
+      "K_nonuniform": false,
+      "n_K_anomalous": 0,
+      "K_anomalous_ids": [],
+      "p": 0.5496470588235294,
+      "consensus_acc": 0.5811764705882353,
+      "C_options": 4.0,
+      "kappa_empirical": 4.65028530168011,
+      "kappa_empirical_subset": 4.614738085502702,
+      "kappa_iid_perq": 2.5208130246931466,
+      "kappa_rival_case": 4.118428408626622,
+      "kappa_rival_pool": 2.7423562717357473,
+      "mechanical_addon_case": 1.5976153839334755,
+      "shared_residual_case": 0.5318568930534875,
+      "share_explained_mech": 0.8924511710783225,
+      "share_explained_mech_ci": [
+        0.82981820968019,
+        0.9587815296796711
+      ],
+      "kappa_empirical_ci": [
+        4.442938563277094,
+        4.862890088408298
+      ],
+      "kappa_rival_case_ci": [
+        3.9104443839907104,
+        4.3345799035866
+      ],
+      "kappa_rival_pool_ci": [
+        2.683196575497001,
+        2.800340773336793
+      ],
+      "kappa_empirical_ci_clustered": [
+        4.373165059098286,
+        4.9315321316614416
+      ],
+      "kappa_empirical_subset_ci_clustered": [
+        4.279823842606746,
+        4.948377650823623
+      ],
+      "kappa_rival_case_ci_clustered": [
+        3.7727936704233263,
+        4.469094301948424
+      ],
+      "share_explained_mech_ci_clustered": [
+        0.8428595696414072,
+        0.9393821604245957
+      ],
+      "mc_se_rival_case": 0.0012029903472077854,
+      "mc_se_rival_pool": 0.0019167816792363143,
+      "n_test_runs": 138,
+      "n_test_with_draw": 138,
+      "n_test_cases": 58,
+      "n_test_all_q_definable": 150,
+      "n_mc_miss": 12,
+      "coverage_note": "n_test_runs = common valid set S (intersection of q-definable and MC-estimable). n_test_all_q_definable = runs with definable q (superset). n_mc_miss = q-definable but MC produced no wrong draw (theoretical zero or MC miss)."
+    },
+    {
+      "model": "gpt-4.1-mini",
+      "benchmark": "gpqa_diamond",
+      "prompt": "zero_shot",
+      "n_runs": 1325,
+      "n_cases": 198,
+      "n_wrong": 641,
+      "K": 50,
+      "K_nonuniform": false,
+      "n_K_anomalous": 0,
+      "K_anomalous_ids": [],
+      "p": 0.49192452830188677,
+      "consensus_acc": 0.5162264150943396,
+      "C_options": 4.0,
+      "kappa_empirical": 4.537449145024624,
+      "kappa_empirical_subset": 4.551034317470303,
+      "kappa_iid_perq": 2.1820934367142977,
+      "kappa_rival_case": 3.571970516898969,
+      "kappa_rival_pool": 2.2852900184786296,
+      "mechanical_addon_case": 1.3898770801846712,
+      "shared_residual_case": 0.9654786281256551,
+      "share_explained_mech": 0.7848700466149093,
+      "share_explained_mech_ci": [
+        0.7611433970405682,
+        0.8086328812847254
+      ],
+      "kappa_empirical_ci": [
+        4.446051665596034,
+        4.628468948918384
+      ],
+      "kappa_rival_case_ci": [
+        3.489279253160939,
+        3.652759247054448
+      ],
+      "kappa_rival_pool_ci": [
+        2.268323256395821,
+        2.3013589622286057
+      ],
+      "kappa_empirical_ci_clustered": [
+        4.383565393307517,
+        4.685070456745367
+      ],
+      "kappa_empirical_subset_ci_clustered": [
+        4.387486673785851,
+        4.709301749045317
+      ],
+      "kappa_rival_case_ci_clustered": [
+        3.3639104477752406,
+        3.7873123637069677
+      ],
+      "share_explained_mech_ci_clustered": [
+        0.7551867901828093,
+        0.8140427923321062
+      ],
+      "mc_se_rival_case": 0.0003540042314316234,
+      "mc_se_rival_pool": 0.0009841221742116926,
+      "n_test_runs": 595,
+      "n_test_with_draw": 595,
+      "n_test_cases": 119,
+      "n_test_all_q_definable": 639,
+      "n_mc_miss": 44,
+      "coverage_note": "n_test_runs = common valid set S (intersection of q-definable and MC-estimable). n_test_all_q_definable = runs with definable q (superset). n_mc_miss = q-definable but MC produced no wrong draw (theoretical zero or MC miss)."
+    },
+    {
+      "model": "gpt-4.1-nano",
+      "benchmark": "aime",
+      "prompt": "zero_shot",
+      "n_runs": 450,
+      "n_cases": 178,
+      "n_wrong": 347,
+      "K": 50,
+      "K_nonuniform": false,
+      "n_K_anomalous": 0,
+      "K_anomalous_ids": [],
+      "p": 0.16315555555555555,
+      "consensus_acc": 0.2288888888888889,
+      "C_options": 20.09111111111111,
+      "kappa_empirical": 7.088532267427933,
+      "kappa_empirical_subset": 6.977308938339795,
+      "kappa_iid_perq": 2.6869603601104477,
+      "kappa_rival_case": 6.095515616126382,
+      "kappa_rival_pool": 1.817225368432439,
+      "mechanical_addon_case": 3.408555256015934,
+      "shared_residual_case": 0.9930166513015513,
+      "share_explained_mech": 0.8736198540144863,
+      "share_explained_mech_ci": [
+        0.7768166712773982,
+        0.999600033985284
+      ],
+      "kappa_empirical_ci": [
+        6.450781318993649,
+        7.753862879061868
+      ],
+      "kappa_rival_case_ci": [
+        5.659831535666653,
+        6.573190583516583
+      ],
+      "kappa_rival_pool_ci": [
+        1.7857311064630605,
+        1.8496898766422036
+      ],
+      "kappa_empirical_ci_clustered": [
+        6.509667689184068,
+        7.7030572189791675
+      ],
+      "kappa_empirical_subset_ci_clustered": [
+        6.2876841304142586,
+        7.646640813120305
+      ],
+      "kappa_rival_case_ci_clustered": [
+        5.569521978007861,
+        6.696579489767145
+      ],
+      "share_explained_mech_ci_clustered": [
+        0.8238670223040574,
+        0.9273796959763917
+      ],
+      "mc_se_rival_case": 0.002362466940298184,
+      "mc_se_rival_pool": 0.0029532503131645452,
+      "n_test_runs": 284,
+      "n_test_with_draw": 284,
+      "n_test_cases": 111,
+      "n_test_all_q_definable": 310,
+      "n_mc_miss": 26,
+      "coverage_note": "n_test_runs = common valid set S (intersection of q-definable and MC-estimable). n_test_all_q_definable = runs with definable q (superset). n_mc_miss = q-definable but MC produced no wrong draw (theoretical zero or MC miss)."
+    },
+    {
+      "model": "gpt-4.1-nano",
+      "benchmark": "gpqa_diamond",
+      "prompt": "zero_shot",
+      "n_runs": 450,
+      "n_cases": 178,
+      "n_wrong": 269,
+      "K": 50,
+      "K_nonuniform": false,
+      "n_K_anomalous": 0,
+      "K_anomalous_ids": [],
+      "p": 0.38497777777777775,
+      "consensus_acc": 0.4022222222222222,
+      "C_options": 4.0,
+      "kappa_empirical": 3.5588522741376445,
+      "kappa_empirical_subset": 3.5757515536927302,
+      "kappa_iid_perq": 1.8175435205826969,
+      "kappa_rival_case": 3.120605511461963,
+      "kappa_rival_pool": 1.8581917890630137,
+      "mechanical_addon_case": 1.303061990879266,
+      "shared_residual_case": 0.43824676267568163,
+      "share_explained_mech": 0.8727131806009476,
+      "share_explained_mech_ci": [
+        0.8307812418871521,
+        0.9181216268018776
+      ],
+      "kappa_empirical_ci": [
+        3.448211607926238,
+        3.6742076126779826
+      ],
+      "kappa_rival_case_ci": [
+        3.012670313191137,
+        3.2315283631918814
+      ],
+      "kappa_rival_pool_ci": [
+        1.8369401561834362,
+        1.8809678493827182
+      ],
+      "kappa_empirical_ci_clustered": [
+        3.4299132289387,
+        3.685901720599947
+      ],
+      "kappa_empirical_subset_ci_clustered": [
+        3.4275783082219125,
+        3.722191957486075
+      ],
+      "kappa_rival_case_ci_clustered": [
+        2.964286028182718,
+        3.2772509562040053
+      ],
+      "share_explained_mech_ci_clustered": [
+        0.8397578456107007,
+        0.9036788122981779
+      ],
+      "mc_se_rival_case": 0.00035719401890559873,
+      "mc_se_rival_pool": 0.0008580396365379156,
+      "n_test_runs": 216,
+      "n_test_with_draw": 216,
+      "n_test_cases": 86,
+      "n_test_all_q_definable": 243,
+      "n_mc_miss": 27,
+      "coverage_note": "n_test_runs = common valid set S (intersection of q-definable and MC-estimable). n_test_all_q_definable = runs with definable q (superset). n_mc_miss = q-definable but MC produced no wrong draw (theoretical zero or MC miss)."
+    }
+  ]
+}

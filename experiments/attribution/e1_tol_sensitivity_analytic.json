@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "e1_tol_sensitivity_analytic.py (no MC)",
+  "purpose": "Bound the E1 tolerance's sensitivity to the subsampling model. The model only changes SD_sub; boot_SE (frozen) and the point prediction (unbiased in the expected tally under both models) are unchanged. Since boot_SE dominates tol in all four cells, a finite-population-correction change in SD_sub moves tol only slightly. Linearity-free bound; the MC confirms the actual ratio.",
+  "K": 50,
+  "K_prime": 32,
+  "FPC": 0.36735,
+  "SD_ratio_FPC_bound": 0.60609,
+  "cells": [
+    {
+      "cell": "gpt-4.1|aime|zero_shot",
+      "boot_SE": 0.027511,
+      "SD_sub_multinomial": 0.005149,
+      "pred": 0.7892,
+      "tol_stated": 0.0549,
+      "tol_recomputed": 0.054858,
+      "SD_sub_share_of_tol_var": 0.0338,
+      "d_tol_d_SD_sub": 0.36058,
+      "FPC_bound_SD_ratio": 0.6061,
+      "max_abs_pct_tol_change_over_range": 1.277,
+      "band_half_width_current": 0.054858,
+      "scenarios": [
+        {
+          "sd_factor": 0.5,
+          "sd_sub": 0.002574,
+          "tol": 0.054157,
+          "delta_tol_vs_current": -0.000701,
+          "pct_delta_tol": -1.277
+        },
+        {
+          "sd_factor": 0.6061,
+          "sd_sub": 0.003121,
+          "tol": 0.054267,
+          "delta_tol_vs_current": -0.00059,
+          "pct_delta_tol": -1.076
+        },
+        {
+          "sd_factor": 0.64,
+          "sd_sub": 0.003295,
+          "tol": 0.054307,
+          "delta_tol_vs_current": -0.000551,
+          "pct_delta_tol": -1.004
+        },
+        {
+          "sd_factor": 1.0,
+          "sd_sub": 0.005149,
+          "tol": 0.054858,
+          "delta_tol_vs_current": 0.0,
+          "pct_delta_tol": 0.0
+        },
+        {
+          "sd_factor": 1.2,
+          "sd_sub": 0.006179,
+          "tol": 0.055265,
+          "delta_tol_vs_current": 0.000407,
+          "pct_delta_tol": 0.742
+        }
+      ]
+    },
+    {
+      "cell": "gpt-4.1|gpqa_diamond|zero_shot",
+      "boot_SE": 0.015435,
+      "SD_sub_multinomial": 0.006672,
+      "pred": 0.9425,
+      "tol_stated": 0.033,
+      "tol_recomputed": 0.032958,
+      "SD_sub_share_of_tol_var": 0.1574,
+      "d_tol_d_SD_sub": 0.77769,
+      "FPC_bound_SD_ratio": 0.6061,
+      "max_abs_pct_tol_change_over_range": 6.089,
+      "band_half_width_current": 0.032958,
+      "scenarios": [
+        {
+          "sd_factor": 0.5,
+          "sd_sub": 0.003336,
+          "tol": 0.030951,
+          "delta_tol_vs_current": -0.002007,
+          "pct_delta_tol": -6.089
+        },
+        {
+          "sd_factor": 0.6061,
+          "sd_sub": 0.004044,
+          "tol": 0.031274,
+          "delta_tol_vs_current": -0.001684,
+          "pct_delta_tol": -5.111
+        },
+        {
+          "sd_factor": 0.64,
+          "sd_sub": 0.00427,
+          "tol": 0.031389,
+          "delta_tol_vs_current": -0.001569,
+          "pct_delta_tol": -4.761
+        },
+        {
+          "sd_factor": 1.0,
+          "sd_sub": 0.006672,
+          "tol": 0.032958,
+          "delta_tol_vs_current": 0.0,
+          "pct_delta_tol": 0.0
+        },
+        {
+          "sd_factor": 1.2,
+          "sd_sub": 0.008006,
+          "tol": 0.03408,
+          "delta_tol_vs_current": 0.001122,
+          "pct_delta_tol": 3.406
+        }
+      ]
+    },
+    {
+      "cell": "gpt-4.1-mini|aime|zero_shot",
+      "boot_SE": 0.015247,
+      "SD_sub_multinomial": 0.003639,
+      "pred": 0.6155,
+      "tol_stated": 0.0307,
+      "tol_recomputed": 0.030723,
+      "SD_sub_share_of_tol_var": 0.0539,
+      "d_tol_d_SD_sub": 0.45501,
+      "FPC_bound_SD_ratio": 0.6061,
+      "max_abs_pct_tol_change_over_range": 2.042,
+      "band_half_width_current": 0.030723,
+      "scenarios": [
+        {
+          "sd_factor": 0.5,
+          "sd_sub": 0.001819,
+          "tol": 0.030096,
+          "delta_tol_vs_current": -0.000627,
+          "pct_delta_tol": -2.042
+        },
+        {
+          "sd_factor": 0.6061,
+          "sd_sub": 0.002206,
+          "tol": 0.030195,
+          "delta_tol_vs_current": -0.000528,
+          "pct_delta_tol": -1.72
+        },
+        {
+          "sd_factor": 0.64,
+          "sd_sub": 0.002329,
+          "tol": 0.030231,
+          "delta_tol_vs_current": -0.000493,
+          "pct_delta_tol": -1.604
+        },
+        {
+          "sd_factor": 1.0,
+          "sd_sub": 0.003639,
+          "tol": 0.030723,
+          "delta_tol_vs_current": 0.0,
+          "pct_delta_tol": 0.0
+        },
+        {
+          "sd_factor": 1.2,
+          "sd_sub": 0.004367,
+          "tol": 0.031086,
+          "delta_tol_vs_current": 0.000362,
+          "pct_delta_tol": 1.179
+        }
+      ]
+    },
+    {
+      "cell": "gpt-4.1-mini|gpqa_diamond|zero_shot",
+      "boot_SE": 0.009451,
+      "SD_sub_multinomial": 0.004317,
+      "pred": 0.8132,
+      "tol_stated": 0.0204,
+      "tol_recomputed": 0.020365,
+      "SD_sub_share_of_tol_var": 0.1726,
+      "d_tol_d_SD_sub": 0.81435,
+      "FPC_bound_SD_ratio": 0.6061,
+      "max_abs_pct_tol_change_over_range": 6.698,
+      "band_half_width_current": 0.020365,
+      "scenarios": [
+        {
+          "sd_factor": 0.5,
+          "sd_sub": 0.002158,
+          "tol": 0.019001,
+          "delta_tol_vs_current": -0.001364,
+          "pct_delta_tol": -6.698
+        },
+        {
+          "sd_factor": 0.6061,
+          "sd_sub": 0.002617,
+          "tol": 0.019221,
+          "delta_tol_vs_current": -0.001144,
+          "pct_delta_tol": -5.618
+        },
+        {
+          "sd_factor": 0.64,
+          "sd_sub": 0.002763,
+          "tol": 0.019299,
+          "delta_tol_vs_current": -0.001066,
+          "pct_delta_tol": -5.233
+        },
+        {
+          "sd_factor": 1.0,
+          "sd_sub": 0.004317,
+          "tol": 0.020365,
+          "delta_tol_vs_current": 0.0,
+          "pct_delta_tol": 0.0
+        },
+        {
+          "sd_factor": 1.2,
+          "sd_sub": 0.00518,
+          "tol": 0.021124,
+          "delta_tol_vs_current": 0.000759,
+          "pct_delta_tol": 3.728
+        }
+      ]
+    }
+  ],
+  "conclusion": "The subsampling-model choice (multinomial vs without-replacement) can move the E1 tolerance by at most a few percent (boot_SE dominates tol), so the K-explained / protocol-effect verdict is robust to the model unless a cell's phi_E1 sits within that percent of a band edge (check when the student's phi_E1 arrives)."
+}

@@ -1,0 +1,1209 @@
+{
+  "bench": "aime",
+  "n": 200,
+  "questions": [
+    {
+      "idx": 0,
+      "q": "In an office at various times during the day, the boss gives the secretary a letter to type, each time putting the letter on top of the pile in the secretary's in-box. When there is time, the secretary takes the top letter off the pile and types it. There are nine letters to be typed during the day, and the boss delivers them in the order 1, 2, 3, 4, 5, 6, 7, 8, 9. While leaving for lunch, the secretary tells a colleague that letter 8 has already been typed, but says nothing else about the morning's typing. The colleague wonders which of the nine letters remain to be typed after lunch and in what order they will be typed. Based upon the above information, how many such after-lunch typing orders are possible? (That there are no letters left to be typed is one of the possibilities.)",
+      "gt": "704",
+      "year": "1988"
+    },
+    {
+      "idx": 1,
+      "q": "The adjoining figure shows two intersecting chords in a circle, with $B$ on minor arc $AD$ . Suppose that the radius of the circle is $5$ , that $BC=6$ , and that $AD$ is bisected by $BC$ . Suppose further that $AD$ is the only chord starting at $A$ which is bisected by $BC$ . It follows that the sine of the central angle of minor arc $AB$ is a rational number. If this number is expressed as a fraction $\\frac{m}{n}$ in lowest terms, what is the product $mn$ ? [asy]size(140); defaultpen(linewidth(.8pt)+fontsize(11pt)); dotfactor=1; pair O1=(0,0); pair A=(-0.91,-0.41); pair B=(-0.99,0.13); pair C=(0.688,0.728); pair D=(-0.25,0.97); path C1=Circle(O1,1); draw(C1); label(\"$A$\",A,W); label(\"$B$\",B,W); label(\"$C$\",C,NE); label(\"$D$\",D,N); draw(A--D); draw(B--C); pair F=intersectionpoint(A--D,B--C); add(pathticks(A--F,1,0.5,0,3.5)); add(pathticks(F--D,1,0.5,0,3.5)); [/asy]",
+      "gt": "175",
+      "year": "1983"
+    },
+    {
+      "idx": 2,
+      "q": "A machine-shop cutting tool has the shape of a notched circle, as shown. The radius of the circle is $\\sqrt{50}$ cm, the length of $AB$ is $6$ cm and that of $BC$ is $2$ cm. The angle $ABC$ is a right angle. Find the square of the distance (in centimeters) from $B$ to the center of the circle. [asy] size(150); defaultpen(linewidth(0.6)+fontsize(11)); real r=10; pair O=(0,0), A=r*dir(45),B=(A.x,A.y-r); path P=circle(O,r); pair C=intersectionpoint(B--(B.x+r,B.y),P); // Drawing arc instead of full circle //draw(P); draw(arc(O, r, degrees(A), degrees(C))); draw(C--B--A--B); dot(A); dot(B); dot(C); label(\"$A$\",A,NE); label(\"$B$\",B,S); label(\"$C$\",C,SE); [/asy]",
+      "gt": "26",
+      "year": "1983"
+    },
+    {
+      "idx": 3,
+      "q": "Assume that $a$ , $b$ , $c$ and $d$ are positive integers such that $a^5 = b^4$ , $c^3 = d^2$ and $c - a = 19$ . Determine $d - b$ .",
+      "gt": "757",
+      "year": "1985"
+    },
+    {
+      "idx": 4,
+      "q": "Find $c$ if $a$ , $b$ , and $c$ are positive integers which satisfy $c=(a + bi)^3 - 107i$ , where $i^2 = -1$ .",
+      "gt": "198",
+      "year": "1985"
+    },
+    {
+      "idx": 5,
+      "q": "What is the largest even integer that cannot be written as the sum of two odd composite numbers? ",
+      "gt": "38",
+      "year": "1984"
+    },
+    {
+      "idx": 6,
+      "q": "A point $P$ is chosen in the interior of $\\triangle ABC$ such that when lines are drawn through $P$ parallel to the sides of $\\triangle ABC$ , the resulting smaller triangles $t_{1}$ , $t_{2}$ , and $t_{3}$ in the figure, have areas $4$ , $9$ , and $49$ , respectively. Find the area of $\\triangle ABC$ . [asy] size(200); pathpen=black+linewidth(0.65);pointpen=black; pair A=(0,0),B=(12,0),C=(4,5); D(A--B--C--cycle); D(A+(B-A)*3/4--A+(C-A)*3/4); D(B+(C-B)*5/6--B+(A-B)*5/6);D(C+(B-C)*5/12--C+(A-C)*5/12); MP(\"A\",C,N);MP(\"B\",A,SW);MP(\"C\",B,SE); /* sorry mixed up points according to resources diagram. */ MP(\"t_3\",(A+B+(B-A)*3/4+(A-B)*5/6)/2+(-1,0.8),N); MP(\"t_2\",(B+C+(B-C)*5/12+(C-B)*5/6)/2+(-0.3,0.1),WSW); MP(\"t_1\",(A+C+(C-A)*3/4+(A-C)*5/12)/2+(0,0.15),ESE); [/asy]",
+      "gt": "144",
+      "year": "1984"
+    },
+    {
+      "idx": 7,
+      "q": "In the adjoining figure, two circles with radii $8$ and $6$ are drawn with their centers $12$ units apart. At $P$ , one of the points of intersection, a line is drawn in such a way that the chords $QP$ and $PR$ have equal length. Find the square of the length of $QP$ . [asy]size(160); defaultpen(linewidth(.8pt)+fontsize(11pt)); dotfactor=3; pair O1=(0,0), O2=(12,0); path C1=Circle(O1,8), C2=Circle(O2,6); pair P=intersectionpoints(C1,C2)[0]; path C3=Circle(P,sqrt(130)); pair Q=intersectionpoints(C3,C1)[0]; pair R=intersectionpoints(C3,C2)[1]; draw(C1); draw(C2); draw(O2--O1); dot(O1); dot(O2); draw(Q--R); label(\"$Q$\",Q,NW); label(\"$P$\",P,1.5*dir(80)); label(\"$R$\",R,NE); label(\"12\",waypoint(O1--O2,0.4),S);[/asy]",
+      "gt": "130",
+      "year": "1983"
+    },
+    {
+      "idx": 8,
+      "q": "Let $m$ be the smallest integer whose cube root is of the form $n+r$ , where $n$ is a positive integer and $r$ is a positive real number less than $1/1000$ . Find $n$ .",
+      "gt": "19",
+      "year": "1987"
+    },
+    {
+      "idx": 9,
+      "q": "Diameter $AB$ of a circle has length a $2$ -digit integer (base ten). Reversing the digits gives the length of the perpendicular chord $CD$ . The distance from their intersection point $H$ to the center $O$ is a positive rational number. Determine the length of $AB$ . Pdfresizer.com-pdf-convert-aimeq12.png",
+      "gt": "65",
+      "year": "1983"
+    },
+    {
+      "idx": 10,
+      "q": "In triangle $ABC$ , $\\tan \\angle CAB = 22/7$ , and the altitude from $A$ divides $BC$ into segments of length $3$ and $17$ . What is the area of triangle $ABC$ ?",
+      "gt": "110",
+      "year": "1988"
+    },
+    {
+      "idx": 11,
+      "q": "Let the sum of a set of numbers be the sum of its elements. Let $S$ be a set of positive integers, none greater than 15. Suppose no two disjoint subsets of $S$ have the same sum. What is the largest sum a set $S$ with these properties can have?",
+      "gt": "61",
+      "year": "1986"
+    },
+    {
+      "idx": 12,
+      "q": "Suppose that the sum of the squares of two complex numbers $x$ and $y$ is $7$ and the sum of the cubes is $10$ . What is the largest real value that $x + y$ can have?",
+      "gt": "4",
+      "year": "1983"
+    },
+    {
+      "idx": 13,
+      "q": "One of Euler's conjectures was disproved in the 1960s by three American mathematicians when they showed there was a positive integer such that \\[133^5+110^5+84^5+27^5=n^{5}.\\] Find the value of $n$ .",
+      "gt": "144",
+      "year": "1989"
+    },
+    {
+      "idx": 14,
+      "q": "Let $S^{}_{}$ be a subset of $\\{1,2,3^{}_{},\\ldots,1989\\}$ such that no two members of $S^{}_{}$ differ by $4^{}_{}$ or $7^{}_{}$ . What is the largest number of elements $S^{}_{}$ can have?",
+      "gt": "905",
+      "year": "1989"
+    },
+    {
+      "idx": 15,
+      "q": "Find the value of $10\\cot(\\cot^{-1}3+\\cot^{-1}7+\\cot^{-1}13+\\cot^{-1}21).$",
+      "gt": "15",
+      "year": "1984"
+    },
+    {
+      "idx": 16,
+      "q": "Let $x_1=97$ , and for $n>1$ let $x_n=\\frac{n}{x_{n-1}}$ . Calculate the product $x_1x_2 \\ldots x_8$ .",
+      "gt": "384",
+      "year": "1985"
+    },
+    {
+      "idx": 17,
+      "q": "Let $[r,s]$ denote the least common multiple of positive integers $r$ and $s$ .  Find the number of ordered triples $(a,b,c)$ of positive integers for which $[a,b] = 1000$ , $[b,c] = 2000$ , and $[c,a] = 2000$ .",
+      "gt": "70",
+      "year": "1987"
+    },
+    {
+      "idx": 18,
+      "q": "Find the smallest positive integer whose cube ends in $888$ .",
+      "gt": "192",
+      "year": "1988"
+    },
+    {
+      "idx": 19,
+      "q": "Squares $S_1$ and $S_2$ are inscribed in right triangle $ABC$ , as shown in the figures below. Find $AC + CB$ if area $(S_1) = 441$ and area $(S_2) = 440$ . AIME 1987 Problem 15.png",
+      "gt": "462",
+      "year": "1987"
+    },
+    {
+      "idx": 20,
+      "q": "A gardener plants three maple trees, four oaks, and five birch trees in a row. He plants them in random order, each arrangement being equally likely. Let $\\frac m n$ in lowest terms be the probability that no two birch trees are next to one another. Find $m+n$ . ",
+      "gt": "106",
+      "year": "1984"
+    },
+    {
+      "idx": 21,
+      "q": "Compute $\\sqrt{(31)(30)(29)(28)+1}$ .",
+      "gt": "869",
+      "year": "1989"
+    },
+    {
+      "idx": 22,
+      "q": "The polynomial $1-x+x^2-x^3+\\cdots+x^{16}-x^{17}$ may be written in the form $a_0+a_1y+a_2y^2+\\cdots +a_{16}y^{16}+a_{17}y^{17}$ , where $y=x+1$ and the $a_i$ 's are constants. Find the value of $a_2$ .",
+      "gt": "816",
+      "year": "1986"
+    },
+    {
+      "idx": 23,
+      "q": "When a certain biased coin is flipped five times, the probability of getting heads exactly once is not equal to $0$ and is the same as that of getting heads exactly twice. Let $\\frac ij^{}_{}$ , in lowest terms, be the probability that the coin comes up heads in exactly $3$ out of $5$ flips. Find $i+j^{}_{}$ .",
+      "gt": "283",
+      "year": "1989"
+    },
+    {
+      "idx": 24,
+      "q": "Let triangle $ABC$ be a right triangle in the $xy$ -plane with a right angle at $C_{}$ . Given that the length of the hypotenuse $AB$ is $60$ , and that the medians through $A$ and $B$ lie along the lines $y=x+3$ and $y=2x+4$ respectively, find the area of triangle $ABC$ .",
+      "gt": "400",
+      "year": "1986"
+    },
+    {
+      "idx": 25,
+      "q": "Assume that $x_1,x_2,\\ldots,x_7$ are real numbers such that \\begin{align*} x_1 + 4x_2 + 9x_3 + 16x_4 + 25x_5 + 36x_6 + 49x_7 &= 1, \\\\ 4x_1 + 9x_2 + 16x_3 + 25x_4 + 36x_5 + 49x_6 + 64x_7 &= 12, \\\\ 9x_1 + 16x_2 + 25x_3 + 36x_4 + 49x_5 + 64x_6 + 81x_7 &= 123. \\end{align*} Find the value of $16x_1+25x_2+36x_3+49x_4+64x_5+81x_6+100x_7$ .",
+      "gt": "334",
+      "year": "1989"
+    },
+    {
+      "idx": 26,
+      "q": "Let $x$ , $y$ and $z$ all exceed $1$ and let $w$ be a positive number such that $\\log_xw=24$ , $\\log_y w = 40$ and $\\log_{xyz}w=12$ . Find $\\log_zw$ .",
+      "gt": "60",
+      "year": "1983"
+    },
+    {
+      "idx": 27,
+      "q": "Three circles, each of radius $3$ , are drawn with centers at $(14, 92)$ , $(17, 76)$ , and $(19, 84)$ . A line passing through $(17,76)$ is such that the total area of the parts of the three circles to one side of the line is equal to the total area of the parts of the three circles to the other side of it. What is the absolute value of the slope of this line?",
+      "gt": "24",
+      "year": "1984"
+    },
+    {
+      "idx": 28,
+      "q": "What is the sum of the solutions to the equation $\\sqrt[4]{x} = \\frac{12}{7 - \\sqrt[4]{x}}$ ?",
+      "gt": "337",
+      "year": "1986"
+    },
+    {
+      "idx": 29,
+      "q": "Let $C$ be the graph of $xy = 1$ , and denote by $C^*$ the reflection of $C$ in the line $y = 2x$ . Let the equation of $C^*$ be written in the form \\[12x^2 + bxy + cy^2 + d = 0.\\] Find the product $bc$ .",
+      "gt": "84",
+      "year": "1988"
+    },
+    {
+      "idx": 30,
+      "q": "The function f is defined on the set of integers and satisfies $f(n)= \\begin{cases}  n-3 & \\mbox{if }n\\ge 1000 \\\\  f(f(n+5)) & \\mbox{if }n<1000 \\end{cases}$ Find $f(84)$ .",
+      "gt": "997",
+      "year": "1984"
+    },
+    {
+      "idx": 31,
+      "q": "If $a<b<c<d<e^{}_{}$ are consecutive positive integers such that $b+c+d$ is a perfect square and $a+b+c+d+e^{}_{}$ is a perfect cube, what is the smallest possible value of $c^{}_{}$ ? ",
+      "gt": "675",
+      "year": "1989"
+    },
+    {
+      "idx": 32,
+      "q": "The numbers $1447$ , $1005$ and $1231$ have something in common: each is a $4$ -digit number beginning with $1$ that has exactly two identical digits. How many such numbers are there?",
+      "gt": "432",
+      "year": "1983"
+    },
+    {
+      "idx": 33,
+      "q": "Ten points are marked on a circle. How many distinct convex polygons of three or more sides can be drawn using some (or all) of the ten points as vertices? ",
+      "gt": "968",
+      "year": "1989"
+    },
+    {
+      "idx": 34,
+      "q": "The pages of a book are numbered $1_{}^{}$ through $n_{}^{}$ . When the page numbers of the book were added, one of the page numbers was mistakenly added twice, resulting in an incorrect sum of $1986_{}^{}$ . What was the number of the page that was added twice?",
+      "gt": "33",
+      "year": "1986"
+    },
+    {
+      "idx": 35,
+      "q": "By a proper divisor of a natural number we mean a positive integral divisor other than 1 and the number itself. A natural number greater than 1 will be called \"nice\" if it is equal to the product of its distinct proper divisors. What is the sum of the first ten nice numbers?",
+      "gt": "182",
+      "year": "1987"
+    },
+    {
+      "idx": 36,
+      "q": "Twenty five of King Arthur's knights are seated at their customary round table. Three of them are chosen - all choices being equally likely - and are sent off to slay a troublesome dragon. Let $P$ be the probability that at least two of the three had been sitting next to each other. If $P$ is written as a fraction in lowest terms, what is the sum of the numerator and denominator? ",
+      "gt": "57",
+      "year": "1983"
+    },
+    {
+      "idx": 37,
+      "q": "Let $a_n=6^{n}+8^{n}$ . Determine the remainder on dividing $a_{83}$ by $49$ .",
+      "gt": "35",
+      "year": "1983"
+    },
+    {
+      "idx": 38,
+      "q": "Mary told John her score on the American High School Mathematics Examination (AHSME), which was over $80$ . From this, John was able to determine the number of problems Mary solved correctly. If Mary's score had been any lower, but still over $80$ , John could not have determined this. What was Mary's score? (Recall that the AHSME consists of $30$ multiple choice problems and that one's score, $s$ , is computed by the formula $s=30+4c-w$ , where $c$ is the number of correct answers and $w$ is the number of wrong answers. Students are not penalized for problems left unanswered.)",
+      "gt": "119",
+      "year": "1984"
+    },
+    {
+      "idx": 39,
+      "q": "Find $a$ if $a$ and $b$ are integers such that $x^2 - x - 1$ is a factor of $ax^{17} + bx^{16} + 1$ .",
+      "gt": "987",
+      "year": "1988"
+    },
+    {
+      "idx": 40,
+      "q": "Sarah intended to multiply a two-digit number and a three-digit number, but she left out the multiplication sign and simply placed the two-digit number to the left of the three-digit number, thereby forming a five-digit number.  This number is exactly nine times the product Sarah should have obtained.  What is the sum of the two-digit number and the three-digit number? ",
+      "gt": "126",
+      "year": "1997"
+    },
+    {
+      "idx": 41,
+      "q": "In parallelogram $ABCD,$ let $O$ be the intersection of diagonals $\\overline{AC}$ and $\\overline{BD}$ . Angles $CAB$ and $DBC$ are each twice as large as angle $DBA,$ and angle $ACB$ is $r$ times as large as angle $AOB$ . Find the greatest integer that does not exceed $1000r$ .",
+      "gt": "777",
+      "year": "1996"
+    },
+    {
+      "idx": 42,
+      "q": "For how many ordered pairs of positive integers $(x,y),$ with $y<x\\le 100,$ are both $\\frac xy$ and $\\frac{x+1}{y+1}$ integers?",
+      "gt": "85",
+      "year": "1995"
+    },
+    {
+      "idx": 43,
+      "q": "Find $ax^5 + by^5$ if the real numbers $a,b,x,$ and $y$ satisfy the equations \\begin{align*} ax + by &= 3, \\\\ ax^2 + by^2 &= 7, \\\\ ax^3 + by^3 &= 16, \\\\ ax^4 + by^4 &= 42. \\end{align*}",
+      "gt": "20",
+      "year": "1990"
+    },
+    {
+      "idx": 44,
+      "q": "Define a domino to be an ordered pair of distinct positive integers. A proper sequence of dominos is a list of distinct dominos in which the first coordinate of each pair after the first equals the second coordinate of the immediately preceding pair, and in which $(i,j)$ and $(j,i)$ do not both appear for any $i$ and $j$ .  Let $D_{40}$ be the set of all dominos whose coordinates are no larger than 40.  Find the length of the longest proper sequence of dominos that can be formed using the dominos of $D_{40}.$",
+      "gt": "761",
+      "year": "1998"
+    },
+    {
+      "idx": 45,
+      "q": "Trapezoid $ABCD^{}_{}$ has sides $AB=92^{}_{}$ , $BC=50^{}_{}$ , $CD=19^{}_{}$ , and $AD=70^{}_{}$ , with $AB^{}_{}$ parallel to $CD^{}_{}$ . A circle with center $P^{}_{}$ on $AB^{}_{}$ is drawn tangent to $BC^{}_{}$ and $AD^{}_{}$ . Given that $AP^{}_{}=\\frac mn$ , where $m^{}_{}$ and $n^{}_{}$ are relatively prime positive integers, find $m+n^{}_{}$ .",
+      "gt": "164",
+      "year": "1992"
+    },
+    {
+      "idx": 46,
+      "q": "There is a set of 1000 switches, each of which has four positions, called $A, B, C$ , and $D$ .  When the position of any switch changes, it is only from $A$ to $B$ , from $B$ to $C$ , from $C$ to $D$ , or from $D$ to $A$ .  Initially each switch is in position $A$ .  The switches are labeled with the 1000 different integers $(2^{x})(3^{y})(5^{z})$ , where $x, y$ , and $z$ take on the values $0, 1, \\ldots, 9$ .  At step $i$ of a 1000-step process, the $i$ -th switch is advanced one step, and so are all the other switches whose labels divide the label on the $i$ -th switch.  After step 1000 has been completed, how many switches will be in position $A$ ?",
+      "gt": "650",
+      "year": "1999"
+    },
+    {
+      "idx": 47,
+      "q": "Find the smallest prime that is the fifth term of an increasing arithmetic sequence, all four preceding terms also being prime. ",
+      "gt": "29",
+      "year": "1999"
+    },
+    {
+      "idx": 48,
+      "q": "The vertices of $\\triangle ABC$ are $A = (0,0)\\,$ , $B = (0,420)\\,$ , and $C = (560,0)\\,$ .  The six faces of a die are labeled with two $A\\,$ 's, two $B\\,$ 's, and two $C\\,$ 's.  Point $P_1 = (k,m)\\,$ is chosen in the interior of $\\triangle ABC$ , and points $P_2\\,$ , $P_3\\,$ , $P_4, \\dots$ are generated by rolling the die repeatedly and applying the rule: If the die shows label $L\\,$ , where $L \\in \\{A, B, C\\}$ , and $P_n\\,$ is the most recently obtained point, then $P_{n + 1}^{}$ is the midpoint of $\\overline{P_n L}$ .  Given that $P_7 = (14,92)\\,$ , what is $k + m\\,$ ?",
+      "gt": "344",
+      "year": "1993"
+    },
+    {
+      "idx": 49,
+      "q": "The rectangle $ABCD^{}_{}$ below has dimensions $AB^{}_{} = 12 \\sqrt{3}$ and $BC^{}_{} = 13 \\sqrt{3}$ .  Diagonals $\\overline{AC}$ and $\\overline{BD}$ intersect at $P^{}_{}$ .  If triangle $ABP^{}_{}$ is cut out and removed, edges $\\overline{AP}$ and $\\overline{BP}$ are joined, and the figure is then creased along segments $\\overline{CP}$ and $\\overline{DP}$ , we obtain a triangular pyramid, all four of whose faces are isosceles triangles.  Find the volume of this pyramid. AIME 1990 Problem 14.png",
+      "gt": "594",
+      "year": "1990"
+    },
+    {
+      "idx": 50,
+      "q": "A right rectangular prism $P_{}$ (i.e., a rectangular parallelepiped) has sides of integral length $a, b, c,$ with $a\\le b\\le c.$ A plane parallel to one of the faces of $P_{}$ cuts $P_{}$ into two prisms, one of which is similar to $P_{},$ and both of which have nonzero volume.  Given that $b=1995,$ for how many ordered triples $(a, b, c)$ does such a plane exist?",
+      "gt": "40",
+      "year": "1995"
+    },
+    {
+      "idx": 51,
+      "q": "Define a positive integer $n^{}_{}$ to be a factorial tail if there is some positive integer $m^{}_{}$ such that the decimal representation of $m!$ ends with exactly $n$ zeroes. How many positive integers less than $1992$ are not factorial tails?",
+      "gt": "396",
+      "year": "1992"
+    },
+    {
+      "idx": 52,
+      "q": "Nine tiles are numbered $1, 2, 3, \\cdots, 9,$ respectively.  Each of three players randomly selects and keeps three of the tiles, and sums those three values.  The probability that all three players obtain an odd sum is $m/n,$ where $m$ and $n$ are relatively prime positive integers .  Find $m+n.$",
+      "gt": "17",
+      "year": "1998"
+    },
+    {
+      "idx": 53,
+      "q": "Two squares of a $7\\times 7$ checkerboard are painted yellow, and the rest are painted green. Two color schemes are equivalent if one can be obtained from the other by applying a rotation in the plane board. How many inequivalent color schemes are possible?",
+      "gt": "300",
+      "year": "1996"
+    },
+    {
+      "idx": 54,
+      "q": "In a five-team tournament, each team plays one game with every other team. Each team has a $50\\%$ chance of winning any game it plays. (There are no ties.) Let $\\dfrac{m}{n}$ be the probability that the tournament will produce neither an undefeated team nor a winless team, where $m$ and $n$ are relatively prime integers. Find $m+n$ .",
+      "gt": "49",
+      "year": "1996"
+    },
+    {
+      "idx": 55,
+      "q": "Three of the edges of a cube are $\\overline{AB}, \\overline{BC},$ and $\\overline{CD},$ and $\\overline{AD}$ is an interior diagonal .  Points $P, Q,$ and $R$ are on $\\overline{AB}, \\overline{BC},$ and $\\overline{CD},$ respectively, so that $AP = 5, PB = 15, BQ = 15,$ and $CR = 10.$ What is the area of the polygon that is the intersection of plane $PQR$ and the cube?",
+      "gt": "525",
+      "year": "1998"
+    },
+    {
+      "idx": 56,
+      "q": "Except for the first two terms, each term of the sequence $1000, x, 1000 - x,\\ldots$ is obtained by subtracting the preceding term from the one before that.  The last term of the sequence is the first negative term encountered.  What positive integer $x$ produces a sequence of maximum length?",
+      "gt": "618",
+      "year": "1998"
+    },
+    {
+      "idx": 57,
+      "q": "Euler's formula states that for a convex polyhedron with $V\\,$ vertices, $E\\,$ edges, and $F\\,$ faces, $V-E+F=2\\,$ . A particular convex polyhedron has 32 faces, each of which is either a triangle or a pentagon. At each of its $V\\,$ vertices, $T\\,$ triangular faces and $P^{}_{}$ pentagonal faces meet. What is the value of $100P+10T+V\\,$ ?",
+      "gt": "250",
+      "year": "1993"
+    },
+    {
+      "idx": 58,
+      "q": "In a circle of radius 42, two chords of length 78 intersect at a point whose distance from the center is 18.  The two chords divide the interior of the circle into four regions.  Two of these regions are bordered by segments of unequal lengths, and the area of either of them can be expressed uniquely in the form $m\\pi-n\\sqrt{d},$ where $m, n,$ and $d_{}$ are positive integers and $d_{}$ is not divisible by the square of any prime number.  Find $m+n+d.$",
+      "gt": "378",
+      "year": "1995"
+    },
+    {
+      "idx": 59,
+      "q": "A positive integer is called ascending if, in its decimal representation, there are at least two digits and each digit is less than any digit to its right. How many ascending positive integers are there? ",
+      "gt": "502",
+      "year": "1992"
+    },
+    {
+      "idx": 60,
+      "q": "The nine horizontal and nine vertical lines on an $8\\times8$ checkerboard form $r$ rectangles, of which $s$ are squares.  The number $s/r$ can be written in the form $m/n,$ where $m$ and $n$ are relatively prime positive integers.  Find $m + n.$",
+      "gt": "125",
+      "year": "1997"
+    },
+    {
+      "idx": 61,
+      "q": "Someone observed that $6! = 8 \\cdot 9 \\cdot 10$ .  Find the largest positive integer $n^{}_{}$ for which $n^{}_{}!$ can be expressed as the product of $n - 3_{}^{}$ consecutive positive integers.",
+      "gt": "23",
+      "year": "1990"
+    },
+    {
+      "idx": 62,
+      "q": "A triangle has vertices $P_{}^{}=(-8,5)$ , $Q_{}^{}=(-15,-19)$ , and $R_{}^{}=(1,-7)$ . The equation of the bisector of $\\angle P$ can be written in the form $ax+2y+c=0_{}^{}$ . Find $a+c_{}^{}$ .",
+      "gt": "89",
+      "year": "1990"
+    },
+    {
+      "idx": 63,
+      "q": "Let $\\mathrm {P}$ be the product of the roots of $z^6+z^4+z^3+z^2+1=0$ that have a positive imaginary part, and suppose that $\\mathrm {P}=r(\\cos{\\theta^{\\circ}}+i\\sin{\\theta^{\\circ}})$ , where $0<r$ and $0\\leq \\theta <360$ . Find $\\theta$ .",
+      "gt": "276",
+      "year": "1996"
+    },
+    {
+      "idx": 64,
+      "q": "Faces $ABC^{}_{}$ and $BCD^{}_{}$ of tetrahedron $ABCD^{}_{}$ meet at an angle of $30^\\circ$ . The area of face $ABC^{}_{}$ is $120^{}_{}$ , the area of face $BCD^{}_{}$ is $80^{}_{}$ , and $BC=10^{}_{}$ . Find the volume of the tetrahedron.",
+      "gt": "320",
+      "year": "1992"
+    },
+    {
+      "idx": 65,
+      "q": "Every card in a deck has a picture of one shape - circle, square, or triangle, which is painted in one of the three colors - red, blue, or green. Furthermore, each color is applied in one of three shades - light, medium, or dark. The deck has 27 cards, with every shape-color-shade combination represented. A set of three cards from the deck is called complementary if all of the following statements are true: i. Either each of the three cards has a different shape or all three of the card have the same shape. ii. Either each of the three cards has a different color or all three of the cards have the same color. iii. Either each of the three cards has a different shade or all three of the cards have the same shade. How many different complementary three-card sets are there?",
+      "gt": "117",
+      "year": "1997"
+    },
+    {
+      "idx": 66,
+      "q": "The two squares shown share the same center $O_{}$ and have sides of length 1. The length of $\\overline{AB}$ is $\\frac{43}{99}$ and the area of octagon $ABCDEFGH$ is $\\frac{m}{n}$ where $m_{}$ and $n_{}$ are relatively prime positive integers.  Find $m+n.$ AIME 1999 Problem 4.png",
+      "gt": "185",
+      "year": "1999"
+    },
+    {
+      "idx": 67,
+      "q": "A transformation of the first quadrant of the coordinate plane maps each point $(x,y)$ to the point $(\\sqrt{x},\\sqrt{y}).$ The vertices of quadrilateral $ABCD$ are $A=(900,300), B=(1800,600), C=(600,1800),$ and $D=(300,900).$ Let $k_{}$ be the area of the region enclosed by the image of quadrilateral $ABCD.$ Find the greatest integer that does not exceed $k_{}.$",
+      "gt": "314",
+      "year": "1999"
+    },
+    {
+      "idx": 68,
+      "q": "Let $ABCD$ be a parallelogram .  Extend $\\overline{DA}$ through $A$ to a point $P,$ and let $\\overline{PC}$ meet $\\overline{AB}$ at $Q$ and $\\overline{DB}$ at $R.$ Given that $PQ = 735$ and $QR = 112,$ find $RC.$",
+      "gt": "308",
+      "year": "1998"
+    },
+    {
+      "idx": 69,
+      "q": "Find $x^2+y^2_{}$ if $x_{}^{}$ and $y_{}^{}$ are positive integers such that \\begin{align*} xy+x+y&=71, \\\\ x^2y+xy^2&=880. \\end{align*}",
+      "gt": "146",
+      "year": "1991"
+    },
+    {
+      "idx": 70,
+      "q": "A function $f$ is defined on the complex numbers by $f(z)=(a+bi)z,$ where $a_{}$ and $b_{}$ are positive numbers.  This function has the property that the image of each point in the complex plane is equidistant from that point and the origin.  Given that $|a+bi|=8$ and that $b^2=m/n,$ where $m_{}$ and $n_{}$ are relatively prime positive integers.  Find $m+n.$",
+      "gt": "259",
+      "year": "1999"
+    },
+    {
+      "idx": 71,
+      "q": "Triangle $ABC^{}_{}$ has $AB=9^{}_{}$ and $BC: AC=40: 41^{}_{}$ . What's the largest area that this triangle can have?",
+      "gt": "820",
+      "year": "1992"
+    },
+    {
+      "idx": 72,
+      "q": "A fenced, rectangular field measures 24 meters by 52 meters. An agricultural researcher has 1994 meters of fence that can be used for internal fencing to partition the field into congruent, square test plots. The entire field must be partitioned, and the sides of the squares must be parallel to the edges of the field. What is the largest number of square test plots into which the field can be partitioned using all or some of the 1994 meters of fence?",
+      "gt": "702",
+      "year": "1994"
+    },
+    {
+      "idx": 73,
+      "q": "The harmonic mean of two positive integers is the reciprocal of the arithmetic mean of their reciprocals. For how many ordered pairs of positive integers $(x,y)$ with $x<y$ is the harmonic mean of $x$ and $y$ equal to $6^{20}$ ?",
+      "gt": "799",
+      "year": "1996"
+    },
+    {
+      "idx": 74,
+      "q": "If $\\{a_1,a_2,a_3,\\ldots,a_n\\}$ is a set of real numbers , indexed so that $a_1 < a_2 < a_3 < \\cdots < a_n,$ its complex power sum is defined to be $a_1i + a_2i^2+ a_3i^3 + \\cdots + a_ni^n,$ where $i^2 = - 1.$ Let $S_n$ be the sum of the complex power sums of all nonempty subsets of $\\{1,2,\\ldots,n\\}.$ Given that $S_8 = - 176 - 64i$ and $S_9 = p + qi,$ where $p$ and $q$ are integers, find $|p| + |q|.$",
+      "gt": "368",
+      "year": "1998"
+    },
+    {
+      "idx": 75,
+      "q": "Rhombus $PQRS^{}_{}$ is inscribed in rectangle $ABCD^{}_{}$ so that vertices $P^{}_{}$ , $Q^{}_{}$ , $R^{}_{}$ , and $S^{}_{}$ are interior points on sides $\\overline{AB}$ , $\\overline{BC}$ , $\\overline{CD}$ , and $\\overline{DA}$ , respectively. It is given that $PB^{}_{}=15$ , $BQ^{}_{}=20$ , $PR^{}_{}=30$ , and $QS^{}_{}=40$ . Let $m/n^{}_{}$ , in lowest terms, denote the perimeter of $ABCD^{}_{}$ . Find $m+n^{}_{}$ .",
+      "gt": "677",
+      "year": "1991"
+    },
+    {
+      "idx": 76,
+      "q": "Alfred and Bonnie play a game in which they take turns tossing a fair coin. The winner of a game is the first person to obtain a head. Alfred and Bonnie play this game several times with the stipulation that the loser of a game goes first in the next game. Suppose that Alfred goes first in the first game, and that the probability that he wins the sixth game is $m/n\\,$ , where $m\\,$ and $n\\,$ are relatively prime positive integers. What are the last three digits of $m+n\\,$ ? ",
+      "gt": "93",
+      "year": "1993"
+    },
+    {
+      "idx": 77,
+      "q": "Two thousand points are given on a circle. Label one of the points 1. From this point, count 2 points in the clockwise direction and label this point 2. From the point labeled 2, count 3 points in the clockwise direction and label this point 3. (See figure.) Continue this process until the labels $1,2,3\\dots,1993\\,$ are all used. Some of the points on the circle will have more than one label and some points will not have a label. What is the smallest integer that labels the same point as 1993? AIME 1993 Problem 9.png",
+      "gt": "118",
+      "year": "1993"
+    },
+    {
+      "idx": 78,
+      "q": "In Pascal's Triangle, each entry is the sum of the two entries above it. The first few rows of the triangle are shown below. \\[\\begin{array}{c@{\\hspace{8em}} c@{\\hspace{6pt}}c@{\\hspace{6pt}}c@{\\hspace{6pt}}c@{\\hspace{4pt}}c@{\\hspace{2pt}} c@{\\hspace{2pt}}c@{\\hspace{2pt}}c@{\\hspace{2pt}}c@{\\hspace{3pt}}c@{\\hspace{6pt}} c@{\\hspace{6pt}}c@{\\hspace{6pt}}c} \\vspace{4pt} \\text{Row 0: } &    &    &     &     &    &    & 1 &     &     &    &    &    &  \\\\\\vspace{4pt} \\text{Row 1: } &    &    &     &     &    & 1 &    & 1  &     &    &    &    &  \\\\\\vspace{4pt} \\text{Row 2: } &    &    &     &     & 1 &    & 2 &     & 1  &    &    &    &  \\\\\\vspace{4pt} \\text{Row 3: } &    &    &     &  1 &    & 3 &    & 3  &     & 1 &    &    &  \\\\\\vspace{4pt} \\text{Row 4: } &    &    & 1  &     & 4 &    & 6 &     & 4  &    & 1 &    &  \\\\\\vspace{4pt} \\text{Row 5: } &    & 1 &     & 5  &    &10&    &10 &     & 5 &    & 1 &  \\\\\\vspace{4pt} \\text{Row 6: } & 1 &    & 6  &     &15&    &20&     &15 &    & 6 &    & 1 \\end{array}\\] In which row of Pascal's Triangle do three consecutive entries occur that are in the ratio $3: 4: 5$ ?",
+      "gt": "62",
+      "year": "1992"
+    },
+    {
+      "idx": 79,
+      "q": "For each permutation $a_1,a_2,a_3,\\cdots,a_{10}$ of the integers $1,2,3,\\cdots,10$ , form the sum $|a_1-a_2|+|a_3-a_4|+|a_5-a_6|+|a_7-a_8|+|a_9-a_{10}|$ . The average value of all such sums can be written in the form $\\dfrac{p}{q}$ , where $p$ and $q$ are relatively prime positive integers. Find $p+q$ .",
+      "gt": "58",
+      "year": "1996"
+    },
+    {
+      "idx": 80,
+      "q": "Let $S$ be the set of integers between 1 and $2^{40}$ whose binary expansions have exactly two 1's. If a number is chosen at random from $S,$ the probability that it is divisible by 9 is $p/q,$ where $p$ and $q$ are relatively prime positive integers. Find $p+q.$",
+      "gt": "913",
+      "year": "2004"
+    },
+    {
+      "idx": 81,
+      "q": "Let $S$ be the set of points whose coordinates $x,$ $y,$ and $z$ are integers that satisfy $0\\le x\\le2,$ $0\\le y\\le3,$ and $0\\le z\\le4.$ Two distinct points are randomly chosen from $S.$ The probability that the midpoint of the segment they determine also belongs to $S$ is $m/n,$ where $m$ and $n$ are relatively prime positive integers.  Find $m + n.$",
+      "gt": "200",
+      "year": "2001"
+    },
+    {
+      "idx": 82,
+      "q": "Given that $\\log_{10} \\sin x + \\log_{10} \\cos x = -1$ and that $\\log_{10} (\\sin x + \\cos x) = \\frac{1}{2} (\\log_{10} n - 1),$ find $n.$",
+      "gt": "12",
+      "year": "2003"
+    },
+    {
+      "idx": 83,
+      "q": "Equilateral triangle $T$ is inscribed in circle $A$ , which has radius $10$ . Circle $B$ with radius $3$ is internally tangent to circle $A$ at one vertex of $T$ . Circles $C$ and $D$ , both with radius $2$ , are internally tangent to circle $A$ at the other two vertices of $T$ . Circles $B$ , $C$ , and $D$ are all externally tangent to circle $E$ , which has radius $\\dfrac mn$ , where $m$ and $n$ are relatively prime positive integers. Find $m+n$ . [asy] unitsize(3mm); defaultpen(linewidth(.8pt)); dotfactor=4;  pair A=(0,0), D=8*dir(330), C=8*dir(210), B=7*dir(90); pair Ep=(0,4-27/5); pair[] dotted={A,B,C,D,Ep};  draw(Circle(A,10)); draw(Circle(B,3)); draw(Circle(C,2)); draw(Circle(D,2)); draw(Circle(Ep,27/5));  dot(dotted); label(\"$E$\",Ep,E); label(\"$A$\",A,W); label(\"$B$\",B,W); label(\"$C$\",C,W); label(\"$D$\",D,E); [/asy]",
+      "gt": "32",
+      "year": "2009"
+    },
+    {
+      "idx": 84,
+      "q": "A unicorn is tethered by a 20-foot silver rope to the base of a magician's cylindrical tower whose radius is 8 feet. The rope is attached to the tower at ground level and to the unicorn at a height of 4 feet. The unicorn has pulled the rope taut, the end of the rope is 4 feet from the nearest point on the tower, and the length of the rope that is touching the tower is $\\frac{a-\\sqrt{b}}c$ feet, where $a, b,$ and $c$ are positive integers, and $c$ is prime. Find $a+b+c.$",
+      "gt": "813",
+      "year": "2004"
+    },
+    {
+      "idx": 85,
+      "q": "The perimeter of triangle $APM$ is $152$ , and the angle $PAM$ is a right angle. A circle of radius $19$ with center $O$ on $\\overline{AP}$ is drawn so that it is tangent to $\\overline{AM}$ and $\\overline{PM}$ . Given that $OP=m/n$ where $m$ and $n$ are relatively prime positive integers, find $m+n$ .",
+      "gt": "98",
+      "year": "2002"
+    },
+    {
+      "idx": 86,
+      "q": "Let $ABCD$ be an isosceles trapezoid with $\\overline{AD}||\\overline{BC}$ whose angle at the longer base $\\overline{AD}$ is $\\dfrac{\\pi}{3}$ . The diagonals have length $10\\sqrt {21}$ , and point $E$ is at distances $10\\sqrt {7}$ and $30\\sqrt {7}$ from vertices $A$ and $D$ , respectively. Let $F$ be the foot of the altitude from $C$ to $\\overline{AD}$ . The distance $EF$ can be expressed in the form $m\\sqrt {n}$ , where $m$ and $n$ are positive integers and $n$ is not divisible by the square of any prime. Find $m + n$ .",
+      "gt": "32",
+      "year": "2008"
+    },
+    {
+      "idx": 87,
+      "q": "A sequence is defined as follows $a_1=a_2=a_3=1,$ and, for all positive integers $n, a_{n+3}=a_{n+2}+a_{n+1}+a_n.$ Given that $a_{28}=6090307, a_{29}=11201821,$ and $a_{30}=20603361,$ find the remainder when $\\sum^{28}_{k=1} a_k$ is divided by 1000.",
+      "gt": "834",
+      "year": "2006"
+    },
+    {
+      "idx": 88,
+      "q": "Let $ABCD$ be an isosceles trapezoid, whose dimensions are $AB = 6, BC=5=DA,$ and $CD=4.$ Draw circles of radius 3 centered at $A$ and $B$ and circles of radius 2 centered at $C$ and $D.$ A circle contained within the trapezoid is tangent to all four of these circles. Its radius is $\\frac{-k+m\\sqrt{n}}p,$ where $k, m, n,$ and $p$ are positive integers, $n$ is not divisible by the square of any prime, and $k$ and $p$ are relatively prime. Find $k+m+n+p.$",
+      "gt": "134",
+      "year": "2004"
+    },
+    {
+      "idx": 89,
+      "q": "Let $A = (0,0)$ and $B = (b,2)$ be points on the coordinate plane. Let $ABCDEF$ be a convex equilateral hexagon such that $\\angle FAB = 120^\\circ,$ $\\overline{AB}\\parallel \\overline{DE},$ $\\overline{BC}\\parallel \\overline{EF,}$ $\\overline{CD}\\parallel \\overline{FA},$ and the y-coordinates of its vertices are distinct elements of the set $\\{0,2,4,6,8,10\\}.$ The area of the hexagon can be written in the form $m\\sqrt {n},$ where $m$ and $n$ are positive integers and n is not divisible by the square of any prime. Find $m + n.$",
+      "gt": "51",
+      "year": "2003"
+    },
+    {
+      "idx": 90,
+      "q": "Let $m$ be a positive integer, and let $a_0, a_1,\\ldots,a_m$ be a sequence of reals such that $a_0 = 37, a_1 = 72, a_m = 0,$ and $a_{k+1} = a_{k-1} - \\frac 3{a_k}$ for $k = 1,2,\\ldots, m-1.$ Find $m.$",
+      "gt": "889",
+      "year": "2005"
+    },
+    {
+      "idx": 91,
+      "q": "A finite set $\\mathcal{S}$ of distinct real numbers has the following properties: the mean of $\\mathcal{S}\\cup\\{1\\}$ is $13$ less than the mean of $\\mathcal{S}$ , and the mean of $\\mathcal{S}\\cup\\{2001\\}$ is $27$ more than the mean of $\\mathcal{S}$ . Find the mean of $\\mathcal{S}$ .",
+      "gt": "651",
+      "year": "2001"
+    },
+    {
+      "idx": 92,
+      "q": "Alpha and Beta both took part in a two-day problem-solving competition. At the end of the second day, each had attempted questions worth a total of $500$ points. Alpha scored $160$ points out of $300$ points attempted on the first day, and scored $140$ points out of $200$ points attempted on the second day. Beta who did not attempt $300$ points on the first day, had a positive integer score on each of the two days, and Beta's daily success rate (points scored divided by points attempted) on each day was less than Alpha's on that day. Alpha's two-day success ratio was $\\frac{300}{500} = \\frac{3}{5}$ . The largest possible two-day success ratio that Beta could achieve is $m/n,$ where $m$ and $n$ are relatively prime positive integers. What is $m+n$ ?",
+      "gt": "849",
+      "year": "2004"
+    },
+    {
+      "idx": 93,
+      "q": "A deck of forty cards consists of four 1's, four 2's,..., and four 10's.  A matching pair (two cards with the same number) is removed from the deck.  Given that these cards are not returned to the deck, let $m/n$ be the probability that two randomly selected cards also form a pair, where $m$ and $n$ are relatively prime positive integers.  Find $m + n.$",
+      "gt": "758",
+      "year": "2000"
+    },
+    {
+      "idx": 94,
+      "q": "The cards in a stack of $2n$ cards are numbered consecutively from 1 through $2n$ from top to bottom. The top $n$ cards are removed, kept in order, and form pile $A.$ The remaining cards form pile $B.$ The cards are then restacked by taking cards alternately from the tops of pile $B$ and $A,$ respectively. In this process, card number $(n+1)$ becomes the bottom card of the new stack, card number 1 is on top of this card, and so on, until piles $A$ and $B$ are exhausted. If, after the restacking process, at least one card from each pile occupies the same position that it occupied in the original stack, the stack is named magical. Find the number of cards in the magical stack in which card number 131 retains its original position.",
+      "gt": "392",
+      "year": "2005"
+    },
+    {
+      "idx": 95,
+      "q": "Let $N = \\sum_{k = 1}^{1000} k ( \\lceil \\log_{\\sqrt{2}} k \\rceil  - \\lfloor \\log_{\\sqrt{2}} k \\rfloor )$ Find the remainder when $N$ is divided by 1000.  ( $\\lfloor{k}\\rfloor$ is the greatest integer less than or equal to $k$ , and $\\lceil{k}\\rceil$ is the least integer greater than or equal to $k$ .)",
+      "gt": "477",
+      "year": "2007"
+    },
+    {
+      "idx": 96,
+      "q": "A right circular cone has a base with radius 600 and height $200\\sqrt{7}.$ A fly starts at a point on the surface of the cone whose distance from the vertex of the cone is 125, and crawls along the surface of the cone to a point on the exact opposite side of the cone whose distance from the vertex is $375\\sqrt{2}.$ Find the least distance that the fly could have crawled.",
+      "gt": "625",
+      "year": "2004"
+    },
+    {
+      "idx": 97,
+      "q": "Triangle $ABC$ has $AB=21$ , $AC=22$ and $BC=20$ . Points $D$ and $E$ are located on $\\overline{AB}$ and $\\overline{AC}$ , respectively, such that $\\overline{DE}$ is parallel to $\\overline{BC}$ and contains the center of the inscribed circle of triangle $ABC$ . Then $DE=\\frac{m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m+n$ .",
+      "gt": "923",
+      "year": "2001"
+    },
+    {
+      "idx": 98,
+      "q": "Two positive integers differ by $60.$ The sum of their square roots is the square root of an integer that is not a perfect square. What is the maximum possible sum of the two integers?",
+      "gt": "156",
+      "year": "2003"
+    },
+    {
+      "idx": 99,
+      "q": "There is a complex number $z$ with imaginary part $164$ and a positive integer $n$ such that \\[\\frac {z}{z + n} = 4i.\\] Find $n$ .",
+      "gt": "697",
+      "year": "2009"
+    },
+    {
+      "idx": 100,
+      "q": "Three planets orbit a star circularly in the same plane.  Each moves in the same direction and moves at constant speed.  Their periods are $60$ , $84$ , and $140$ years.  The three planets and the star are currently collinear.  What is the fewest number of years from now that they will all be collinear again?",
+      "gt": "105",
+      "year": "2007"
+    },
+    {
+      "idx": 101,
+      "q": "Find the positive integer $n$ such that \\[\\arctan\\frac {1}{3} + \\arctan\\frac {1}{4} + \\arctan\\frac {1}{5} + \\arctan\\frac {1}{n} = \\frac {\\pi}{4}.\\]",
+      "gt": "47",
+      "year": "2008"
+    },
+    {
+      "idx": 102,
+      "q": "It is given that $\\log_{6}a + \\log_{6}b + \\log_{6}c = 6$ , where $a$ , $b$ , and $c$ are positive integers that form an increasing geometric sequence and $b - a$ is the square of an integer. Find $a + b + c$ .",
+      "gt": "111",
+      "year": "2002"
+    },
+    {
+      "idx": 103,
+      "q": "A sequence of positive integers with $a_1=1$ and $a_9+a_{10}=646$ is formed so that the first three terms are in geometric progression, the second, third, and fourth terms are in arithmetic progression, and, in general, for all $n\\ge1,$ the terms $a_{2n-1}, a_{2n}, a_{2n+1}$ are in geometric progression, and the terms $a_{2n}, a_{2n+1},$ and $a_{2n+2}$ are in arithmetic progression. Let $a_n$ be the greatest term in this sequence that is less than 1000. Find $n+a_n.$",
+      "gt": "973",
+      "year": "2004"
+    },
+    {
+      "idx": 104,
+      "q": "Given that $x$ and $y$ are both integers between $100$ and $999$ , inclusive; $y$ is the number formed by reversing the digits of $x$ ; and $z=|x-y|$ . How many distinct values of $z$ are possible?",
+      "gt": "9",
+      "year": "2002"
+    },
+    {
+      "idx": 105,
+      "q": "For all positive integers $x$ , let \\[f(x)=\\begin{cases}1 &\\mbox{if }x = 1\\\\ \\frac x{10} &\\mbox{if }x\\mbox{ is divisible by 10}\\\\ x+1 &\\mbox{otherwise}\\end{cases}\\] and define a sequence as follows: $x_1=x$ and $x_{n+1}=f(x_n)$ for all positive integers $n$ . Let $d(x)$ be the smallest $n$ such that $x_n=1$ . (For example, $d(100)=3$ and $d(87)=7$ .) Let $m$ be the number of positive integers $x$ such that $d(x)=20$ . Find the sum of the distinct prime factors of $m$ .",
+      "gt": "511",
+      "year": "2004"
+    },
+    {
+      "idx": 106,
+      "q": "Define $n!!$ to be $n(n-2)(n-4)\\cdots 3\\cdot 1$ for $n$ odd and $n(n-2)(n-4)\\cdots 4\\cdot 2$ for $n$ even. When $\\sum_{i=1}^{2009} \\frac{(2i-1)!!}{(2i)!!}$ is expressed as a fraction in lowest terms, its denominator is $2^ab$ with $b$ odd. Find $\\dfrac{ab}{10}$ .",
+      "gt": "401",
+      "year": "2009"
+    },
+    {
+      "idx": 107,
+      "q": "How many positive integer divisors of $2004^{2004}$ are divisible by exactly 2004 positive integers?",
+      "gt": "54",
+      "year": "2004"
+    },
+    {
+      "idx": 108,
+      "q": "Given a real number $x,$ let $\\lfloor x \\rfloor$ denote the greatest integer less than or equal to $x.$ For a certain integer $k,$ there are exactly $70$ positive integers $n_{1}, n_{2}, \\ldots, n_{70}$ such that $k=\\lfloor\\sqrt[3]{n_{1}}\\rfloor = \\lfloor\\sqrt[3]{n_{2}}\\rfloor = \\cdots = \\lfloor\\sqrt[3]{n_{70}}\\rfloor$ and $k$ divides $n_{i}$ for all $i$ such that $1 \\leq i \\leq 70.$ Find the maximum value of $\\frac{n_{i}}{k}$ for $1\\leq i \\leq 70.$",
+      "gt": "553",
+      "year": "2007"
+    },
+    {
+      "idx": 109,
+      "q": "A frog is placed at the origin on the number line , and moves according to the following rule: in a given move, the frog advances to either the closest point with a greater integer coordinate that is a multiple of $3$ , or to the closest point with a greater integer coordinate that is a multiple of $13$ . A move sequence is a sequence of coordinates which correspond to valid moves, beginning with $0$ , and ending with $39$ . For example, $0,\\ 3,\\ 6,\\ 13,\\ 15,\\ 26,\\ 39$ is a move sequence. How many move sequences are possible for the frog?",
+      "gt": "169",
+      "year": "2007"
+    },
+    {
+      "idx": 110,
+      "q": "In convex hexagon $ABCDEF$ , all six sides are congruent, $\\angle A$ and $\\angle D$ are right angles, and $\\angle B, \\angle C, \\angle E,$ and $\\angle F$ are congruent. The area of the hexagonal region is $2116(\\sqrt{2}+1).$ Find $AB$ .",
+      "gt": "46",
+      "year": "2006"
+    },
+    {
+      "idx": 111,
+      "q": "Polyhedron $ABCDEFG$ has six faces.  Face $ABCD$ is a square with $AB = 12;$ face $ABFG$ is a trapezoid with $\\overline{AB}$ parallel to $\\overline{GF},$ $BF = AG = 8,$ and $GF = 6;$ and face $CDE$ has $CE = DE = 14.$ The other three faces are $ADEG, BCEF,$ and $EFG.$ The distance from $E$ to face $ABCD$ is 12.  Given that $EG^2 = p - q\\sqrt {r},$ where $p, q,$ and $r$ are positive integers and $r$ is not divisible by the square of any prime, find $p + q + r.$",
+      "gt": "163",
+      "year": "2002"
+    },
+    {
+      "idx": 112,
+      "q": "The sequence $(a_n)$ satisfies $a_1 = 1$ and $5^{(a_{n + 1} - a_n)} - 1 = \\frac {1}{n + \\frac {2}{3}}$ for $n \\geq 1$ . Let $k$ be the least integer greater than $1$ for which $a_k$ is an integer. Find $k$ .",
+      "gt": "41",
+      "year": "2009"
+    },
+    {
+      "idx": 113,
+      "q": "A regular hexagon with center at the origin in the complex plane has opposite pairs of sides one unit apart. One pair of sides is parallel to the imaginary axis. Let $R$ be the region outside the hexagon, and let $S = \\left\\lbrace\\frac{1}{z}|z \\in R\\right\\rbrace$ . Then the area of $S$ has the form $a\\pi + \\sqrt{b}$ , where $a$ and $b$ are positive integers. Find $a + b$ .",
+      "gt": "29",
+      "year": "2008"
+    },
+    {
+      "idx": 114,
+      "q": "A set of positive numbers has the $triangle~property$ if it has three distinct elements that are the lengths of the sides of a triangle whose area is positive. Consider sets $\\{4, 5, 6, \\ldots, n\\}$ of consecutive positive integers, all of whose ten-element subsets have the triangle property. What is the largest possible value of $n$ ?",
+      "gt": "253",
+      "year": "2001"
+    },
+    {
+      "idx": 115,
+      "q": "The points $A$ , $B$ and $C$ lie on the surface of a sphere with center $O$ and radius $20$ . It is given that $AB=13$ , $BC=14$ , $CA=15$ , and that the distance from $O$ to triangle $ABC$ is $\\frac{m\\sqrt{n}}k$ , where $m$ , $n$ , and $k$ are positive integers, $m$ and $k$ are relatively prime, and $n$ is not divisible by the square of any prime. Find $m+n+k$ .",
+      "gt": "118",
+      "year": "2000"
+    },
+    {
+      "idx": 116,
+      "q": "Let $EFGH$ , $EFDC$ , and $EHBC$ be three adjacent square faces of a cube, for which $EC = 8$ , and let $A$ be the eighth vertex of the cube. Let $I$ , $J$ , and $K$ , be the points on $\\overline{EF}$ , $\\overline{EH}$ , and $\\overline{EC}$ , respectively, so that $EI = EJ = EK = 2$ . A solid $S$ is obtained by drilling a tunnel through the cube. The sides of the tunnel are planes parallel to $\\overline{AE}$ , and containing the edges, $\\overline{IJ}$ , $\\overline{JK}$ , and $\\overline{KI}$ . The surface area of $S$ , including the walls of the tunnel, is $m + n\\sqrt {p}$ , where $m$ , $n$ , and $p$ are positive integers and $p$ is not divisible by the square of any prime. Find $m + n + p$ .",
+      "gt": "417",
+      "year": "2001"
+    },
+    {
+      "idx": 117,
+      "q": "Let $\\mathcal{S}$ be the set $\\lbrace1,2,3,\\ldots,10\\rbrace$ Let $n$ be the number of sets of two non-empty disjoint subsets of $\\mathcal{S}$ . (Disjoint sets are defined as sets that have no common elements.) Find the remainder obtained when $n$ is divided by $1000$ .",
+      "gt": "501",
+      "year": "2002"
+    },
+    {
+      "idx": 118,
+      "q": "A basketball player has a constant probability of $.4$ of making any given shot, independent of previous shots. Let $a_n$ be the ratio of shots made to shots attempted after $n$ shots. The probability that $a_{10}=.4$ and $a_n\\le.4$ for all $n$ such that $1\\le n\\le9$ is given to be $p^aq^br/\\left(s^c\\right)$ where $p$ , $q$ , $r$ , and $s$ are primes, and $a$ , $b$ , and $c$ are positive integers. Find $\\left(p+q+r+s\\right)\\left(a+b+c\\right)$ .",
+      "gt": "660",
+      "year": "2002"
+    },
+    {
+      "idx": 119,
+      "q": "The workers in a factory produce widgets and whoosits. For each product, production time is constant and identical for all workers, but not necessarily equal for the two products. In one hour, $100$ workers can produce $300$ widgets and $200$ whoosits. In two hours, $60$ workers can produce $240$ widgets and $300$ whoosits. In three hours, $50$ workers can produce $150$ widgets and $m$ whoosits. Find $m$ .",
+      "gt": "450",
+      "year": "2007"
+    },
+    {
+      "idx": 120,
+      "q": "The vertices of a regular nonagon (9-sided polygon) are to be labeled with the digits 1 through 9 in such a way that the sum of the numbers on every three consecutive vertices is a multiple of 3.  Two acceptable arrangements are considered to be indistinguishable if one can be obtained from the other by rotating the nonagon in the plane.  Find the number of distinguishable acceptable arrangements.",
+      "gt": "144",
+      "year": "2011"
+    },
+    {
+      "idx": 121,
+      "q": "For positive integers $N$ and $k$ , define $N$ to be $k$ -nice if there exists a positive integer $a$ such that $a^{k}$ has exactly $N$ positive divisors. Find the number of positive integers less than $1000$ that are neither $7$ -nice nor $8$ -nice.",
+      "gt": "749",
+      "year": "2016"
+    },
+    {
+      "idx": 122,
+      "q": "The sequences of positive integers $1,a_2, a_3,...$ and $1,b_2, b_3,...$ are an increasing arithmetic sequence and an increasing geometric sequence, respectively. Let $c_n=a_n+b_n$ . There is an integer $k$ such that $c_{k-1}=100$ and $c_{k+1}=1000$ . Find $c_k$ .",
+      "gt": "262",
+      "year": "2016"
+    },
+    {
+      "idx": 123,
+      "q": "Let $ABCDEF$ be an equiangular hexagon such that $AB=6, BC=8, CD=10$ , and $DE=12$ . Denote $d$ the diameter of the largest circle that fits inside the hexagon. Find $d^2$ .",
+      "gt": "147",
+      "year": "2018"
+    },
+    {
+      "idx": 124,
+      "q": "Let $\\tau(n)$ denote the number of positive integer divisors of $n$ . Find the sum of the six least positive integers $n$ that are solutions to $\\tau (n) + \\tau (n+1) = 7$ .",
+      "gt": "540",
+      "year": "2019"
+    },
+    {
+      "idx": 125,
+      "q": "Arnold is studying the prevalence of three health risk factors, denoted by A, B, and C, within a population of men. For each of the three factors, the probability that a randomly selected man in the population has only this risk factor (and none of the others) is 0.1. For any two of the three factors, the probability that a randomly selected man has exactly these two risk factors (but not the third) is 0.14. The probability that a randomly selected man has all three risk factors, given that he has A and B is $\\frac{1}{3}$ . The probability that a man has none of the three risk factors given that he does not have risk factor A is $\\frac{p}{q}$ , where $p$ and $q$ are relatively prime positive integers. Find $p+q$ .",
+      "gt": "76",
+      "year": "2014"
+    },
+    {
+      "idx": 126,
+      "q": "Triangle $ABC$ has side lengths $AB=120,BC=220$ , and $AC=180$ . Lines $\\ell_A,\\ell_B$ , and $\\ell_C$ are drawn parallel to $\\overline{BC},\\overline{AC}$ , and $\\overline{AB}$ , respectively, such that the intersections of $\\ell_A,\\ell_B$ , and $\\ell_C$ with the interior of $\\triangle ABC$ are segments of lengths $55,45$ , and $15$ , respectively. Find the perimeter of the triangle whose sides lie on lines $\\ell_A,\\ell_B$ , and $\\ell_C$ .",
+      "gt": "715",
+      "year": "2019"
+    },
+    {
+      "idx": 127,
+      "q": "Let $P(x)$ be a quadratic polynomial with real coefficients satisfying $x^2 - 2x + 2 \\le P(x) \\le 2x^2 - 4x + 3$ for all real  numbers $x$ , and suppose $P(11) = 181$ . Find $P(16)$ .",
+      "gt": "406",
+      "year": "2010"
+    },
+    {
+      "idx": 128,
+      "q": "The terms of an arithmetic sequence add to $715$ . The first term of the sequence is increased by $1$ , the second term is increased by $3$ , the third term is increased by $5$ , and in general, the $k$ th term is increased by the $k$ th odd positive integer. The terms of the new sequence add to $836$ . Find the sum of the first, last, and middle term of the original sequence.",
+      "gt": "195",
+      "year": "2012"
+    },
+    {
+      "idx": 129,
+      "q": "Triangle $ABC$ has side lengths $AB=4$ , $BC=5$ , and $CA=6$ . Points $D$ and $E$ are on ray $AB$ with $AB<AD<AE$ . The point $F \\neq C$ is a point of intersection of the circumcircles of $\\triangle ACD$ and $\\triangle EBC$ satisfying $DF=2$ and $EF=7$ . Then $BE$ can be expressed as $\\tfrac{a+b\\sqrt{c}}{d}$ , where $a$ , $b$ , $c$ , and $d$ are positive integers such that $a$ and $d$ are relatively prime, and $c$ is not divisible by the square of any prime. Find $a+b+c+d$ .",
+      "gt": "32",
+      "year": "2019"
+    },
+    {
+      "idx": 130,
+      "q": "Let $z$ be a complex number with $|z|=2014$ . Let $P$ be the polygon in the complex plane whose vertices are $z$ and every $w$ such that $\\frac{1}{z+w}=\\frac{1}{z}+\\frac{1}{w}$ . Then the area enclosed by $P$ can be written in the form $n\\sqrt{3}$ , where $n$ is an integer. Find the remainder when $n$ is divided by $1000$ .",
+      "gt": "147",
+      "year": "2014"
+    },
+    {
+      "idx": 131,
+      "q": "A regular icosahedron is a $20$ -faced solid where each face is an equilateral triangle and five triangles meet at every vertex. The regular icosahedron shown below has one vertex at the top, one vertex at the bottom, an upper pentagon of five vertices all adjacent to the top vertex and all in the same horizontal plane, and a lower pentagon of five vertices all adjacent to the bottom vertex and all in another horizontal plane. Find the number of paths from the top vertex to the bottom vertex such that each part of a path goes downward or horizontally along an edge of the icosahedron, and no vertex is repeated. [asy] size(3cm); pair A=(0.05,0),B=(-.9,-0.6),C=(0,-0.45),D=(.9,-0.6),E=(.55,-0.85),F=(-0.55,-0.85),G=B-(0,1.1),H=F-(0,0.6),I=E-(0,0.6),J=D-(0,1.1),K=C-(0,1.4),L=C+K-A; draw(A--B--F--E--D--A--E--A--F--A^^B--G--F--K--G--L--J--K--E--J--D--J--L--K); draw(B--C--D--C--A--C--H--I--C--H--G^^H--L--I--J^^I--D^^H--B,dashed); dot(A^^B^^C^^D^^E^^F^^G^^H^^I^^J^^K^^L);  [/asy]",
+      "gt": "810",
+      "year": "2016"
+    },
+    {
+      "idx": 132,
+      "q": "Find the number of positive integers with three not necessarily distinct digits, $abc$ , with $a \\neq 0$ and $c \\neq 0$ such that both $abc$ and $cba$ are multiples of $4$ .",
+      "gt": "40",
+      "year": "2012"
+    },
+    {
+      "idx": 133,
+      "q": "Let $S$ be the set of all ordered triple of integers $(a_1,a_2,a_3)$ with $1 \\le a_1,a_2,a_3 \\le 10$ . Each ordered triple in $S$ generates a sequence according to the rule $a_n=a_{n-1}\\cdot | a_{n-2}-a_{n-3} |$ for all $n\\ge 4$ . Find the number of such sequences for which $a_n=0$ for some $n$ .",
+      "gt": "494",
+      "year": "2015"
+    },
+    {
+      "idx": 134,
+      "q": "Find the sum of all positive integers $n$ such that $\\sqrt{n^2+85n+2017}$ is an integer.",
+      "gt": "195",
+      "year": "2017"
+    },
+    {
+      "idx": 135,
+      "q": "Equilateral $\\triangle ABC$ has side length $\\sqrt{111}$ . There are four distinct triangles $AD_1E_1$ , $AD_1E_2$ , $AD_2E_3$ , and $AD_2E_4$ , each congruent to $\\triangle ABC$ ,\nwith $BD_1 = BD_2 = \\sqrt{11}$ . Find $\\sum_{k=1}^4(CE_k)^2$ .",
+      "gt": "677",
+      "year": "2012"
+    },
+    {
+      "idx": 136,
+      "q": "Let $S$ be the number of ordered pairs of integers $(a,b)$ with $1 \\leq a \\leq 100$ and $b \\geq 0$ such that the polynomial $x^2+ax+b$ can be factored into the product of two (not necessarily distinct) linear factors with integer coefficients. Find the remainder when $S$ is divided by $1000$ .",
+      "gt": "600",
+      "year": "2018"
+    },
+    {
+      "idx": 137,
+      "q": "Find the remainder when $9 \\times 99 \\times 999 \\times \\cdots \\times \\underbrace{99\\cdots9}_{\\text{999 9's}}$ is divided by $1000$ .",
+      "gt": "109",
+      "year": "2010"
+    },
+    {
+      "idx": 138,
+      "q": "Circle $C$ with radius 2 has diameter $\\overline{AB}$ . Circle $D$ is internally tangent to circle $C$ at $A$ . Circle $E$ is internally tangent to circle $C$ , externally tangent to circle $D$ , and tangent to $\\overline{AB}$ . The radius of circle $D$ is three times the radius of circle $E$ , and can be written in the form $\\sqrt{m}-n$ , where $m$ and $n$ are positive integers. Find $m+n$ .",
+      "gt": "254",
+      "year": "2014"
+    },
+    {
+      "idx": 139,
+      "q": "Find the number of functions $f(x)$ from $\\{1, 2, 3, 4, 5\\}$ to $\\{1, 2, 3, 4, 5\\}$ that satisfy $f(f(x)) = f(f(f(x)))$ for all $x$ in $\\{1, 2, 3, 4, 5\\}$ .",
+      "gt": "756",
+      "year": "2018"
+    },
+    {
+      "idx": 140,
+      "q": "There are nonzero integers $a$ , $b$ , $r$ , and $s$ such that the complex number $r+si$ is a zero of the polynomial $P(x)={x}^{3}-a{x}^{2}+bx-65$ . For each possible combination of $a$ and $b$ , let ${p}_{a,b}$ be the sum of the zeros of $P(x)$ . Find the sum of the ${p}_{a,b}$ 's for all possible combinations of $a$ and $b$ .",
+      "gt": "80",
+      "year": "2013"
+    },
+    {
+      "idx": 141,
+      "q": "Misha rolls a standard, fair six-sided die until she rolls 1-2-3 in that order on three consecutive rolls. The probability that she will roll the die an odd number of times is $\\dfrac{m}{n}$ where $m$ and $n$ are relatively prime positive integers. Find $m+n$ .",
+      "gt": "647",
+      "year": "2018"
+    },
+    {
+      "idx": 142,
+      "q": "Point $P$ lies on the diagonal $AC$ of square $ABCD$ with $AP > CP$ . Let $O_1$ and $O_2$ be the circumcenters of triangles $ABP$ and $CDP$ , respectively. Given that $AB = 12$ and $\\angle O_1PO_2 = 120 ^{\\circ}$ , then $AP = \\sqrt{a} + \\sqrt{b}$ , where $a$ and $b$ are positive integers. Find $a + b$ .",
+      "gt": "96",
+      "year": "2011"
+    },
+    {
+      "idx": 143,
+      "q": "Triangle $ABC$ has positive integer side lengths with $AB=AC$ . Let $I$ be the intersection of the bisectors of $\\angle B$ and $\\angle C$ . Suppose $BI=8$ . Find the smallest possible perimeter of $\\triangle ABC$ .",
+      "gt": "108",
+      "year": "2015"
+    },
+    {
+      "idx": 144,
+      "q": "In equilateral $\\triangle ABC$ let points $D$ and $E$ trisect $\\overline{BC}$ . Then $\\sin(\\angle DAE)$ can be expressed in the form $\\frac{a\\sqrt{b}}{c}$ , where $a$ and $c$ are relatively prime positive integers, and $b$ is an integer that is not divisible by the square of any prime. Find $a+b+c$ . ",
+      "gt": "20",
+      "year": "2013"
+    },
+    {
+      "idx": 145,
+      "q": "Let $f_1(x) = \\frac23 - \\frac3{3x+1}$ , and for $n \\ge 2$ , define $f_n(x) = f_1(f_{n-1}(x))$ . The value of $x$ that satisfies $f_{1001}(x) = x-3$ can be expressed in the form $\\frac mn$ , where $m$ and $n$ are relatively prime positive integers. Find $m+n$ .",
+      "gt": "8",
+      "year": "2012"
+    },
+    {
+      "idx": 146,
+      "q": "Triangle $ABC_0$ has a right angle at $C_0$ . Its side lengths are pairwise relatively prime positive integers, and its perimeter is $p$ . Let $C_1$ be the foot of the altitude to $\\overline{AB}$ , and for $n \\geq 2$ , let $C_n$ be the foot of the altitude to $\\overline{C_{n-2}B}$ in $\\triangle C_{n-2}C_{n-1}B$ . The sum $\\sum_{n=2}^\\infty C_{n-2}C_{n-1} = 6p$ . Find $p$ .",
+      "gt": "182",
+      "year": "2016"
+    },
+    {
+      "idx": 147,
+      "q": "Triangle $ABC$ is inscribed in circle $\\omega$ with $AB=5$ , $BC=7$ , and $AC=3$ . The bisector of angle $A$ meets side $\\overline{BC}$ at $D$ and circle $\\omega$ at a second point $E$ . Let $\\gamma$ be the circle with diameter $\\overline{DE}$ . Circles $\\omega$ and $\\gamma$ meet at $E$ and a second point $F$ . Then $AF^2 = \\frac mn$ , where $m$ and $n$ are relatively prime positive integers. Find $m+n$ .",
+      "gt": "919",
+      "year": "2012"
+    },
+    {
+      "idx": 148,
+      "q": "Let $\\overline{AB}$ be a chord of a circle $\\omega$ , and let $P$ be a point on the chord $\\overline{AB}$ . Circle $\\omega_1$ passes through $A$ and $P$ and is internally tangent to $\\omega$ . Circle $\\omega_2$ passes through $B$ and $P$ and is internally tangent to $\\omega$ . Circles $\\omega_1$ and $\\omega_2$ intersect at points $P$ and $Q$ . Line $PQ$ intersects $\\omega$ at $X$ and $Y$ . Assume that $AP=5$ , $PB=3$ , $XY=11$ , and $PQ^2 = \\tfrac{m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m+n$ .",
+      "gt": "65",
+      "year": "2019"
+    },
+    {
+      "idx": 149,
+      "q": "For distinct complex numbers $z_1,z_2,\\dots,z_{673}$ , the polynomial \\[(x-z_1)^3(x-z_2)^3 \\cdots (x-z_{673})^3\\] can be expressed as $x^{2019} + 20x^{2018} + 19x^{2017}+g(x)$ , where $g(x)$ is a polynomial with complex coefficients and with degree at most $2016$ . The value of \\[\\left| \\sum_{1 \\le j <k \\le 673} z_jz_k \\right|\\] can be expressed in the form $\\tfrac{m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m+n$ .",
+      "gt": "352",
+      "year": "2019"
+    },
+    {
+      "idx": 150,
+      "q": "Maya lists all the positive divisors of $2010^2$ . She then randomly selects two distinct divisors from this list. Let $p$ be the probability that exactly one of the selected divisors is a perfect square. The probability $p$ can be expressed in the form $\\frac {m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m + n$ .",
+      "gt": "107",
+      "year": "2010"
+    },
+    {
+      "idx": 151,
+      "q": "A cylindrical barrel with radius $4$ feet and height $10$ feet is full of water. A solid cube with side length $8$ feet is set into the barrel so that the diagonal of the cube is vertical. The volume of water thus displaced is $v$ cubic feet. Find $v^2$ . [asy] import three; import solids; size(5cm); currentprojection=orthographic(1,-1/6,1/6);  draw(surface(revolution((0,0,0),(-2,-2*sqrt(3),0)--(-2,-2*sqrt(3),-10),Z,0,360)),white,nolight);  triple A =(8*sqrt(6)/3,0,8*sqrt(3)/3), B = (-4*sqrt(6)/3,4*sqrt(2),8*sqrt(3)/3), C = (-4*sqrt(6)/3,-4*sqrt(2),8*sqrt(3)/3), X = (0,0,-2*sqrt(2));  draw(X--X+A--X+A+B--X+A+B+C); draw(X--X+B--X+A+B); draw(X--X+C--X+A+C--X+A+B+C); draw(X+A--X+A+C); draw(X+C--X+C+B--X+A+B+C,linetype(\"2 4\")); draw(X+B--X+C+B,linetype(\"2 4\"));  draw(surface(revolution((0,0,0),(-2,-2*sqrt(3),0)--(-2,-2*sqrt(3),-10),Z,0,240)),white,nolight); draw((-2,-2*sqrt(3),0)..(4,0,0)..(-2,2*sqrt(3),0)); draw((-4*cos(atan(5)),-4*sin(atan(5)),0)--(-4*cos(atan(5)),-4*sin(atan(5)),-10)..(4,0,-10)..(4*cos(atan(5)),4*sin(atan(5)),-10)--(4*cos(atan(5)),4*sin(atan(5)),0)); draw((-2,-2*sqrt(3),0)..(-4,0,0)..(-2,2*sqrt(3),0),linetype(\"2 4\")); [/asy]",
+      "gt": "384",
+      "year": "2015"
+    },
+    {
+      "idx": 152,
+      "q": "In equiangular octagon $CAROLINE$ , $CA = RO = LI = NE =$ $\\sqrt{2}$ and $AR = OL = IN = EC = 1$ . The self-intersecting octagon $CORNELIA$ encloses six non-overlapping triangular regions. Let $K$ be the area enclosed by $CORNELIA$ , that is, the total area of the six triangular regions. Then $K = \\frac{a}{b}$ , where $a$ and $b$ are relatively prime positive integers. Find $a + b$ .",
+      "gt": "23",
+      "year": "2018"
+    },
+    {
+      "idx": 153,
+      "q": "Let $N$ be the number of ways to write $2010$ in the form $2010 = a_3 \\cdot 10^3 + a_2 \\cdot 10^2 + a_1 \\cdot 10 + a_0$ , where the $a_i$ 's are integers, and $0 \\le a_i \\le 99$ . An example of such a representation is $1\\cdot 10^3 + 3\\cdot 10^2 + 67\\cdot 10^1 + 40\\cdot 10^0$ . Find $N$ .",
+      "gt": "202",
+      "year": "2010"
+    },
+    {
+      "idx": 154,
+      "q": "Centered at each lattice point in the coordinate plane are a circle radius $\\frac{1}{10}$ and a square with sides of length $\\frac{1}{5}$ whose sides are parallel to the coordinate axes. The line segment from $(0,0)$ to $(1001, 429)$ intersects $m$ of the squares and $n$ of the circles. Find $m + n$ .",
+      "gt": "574",
+      "year": "2016"
+    },
+    {
+      "idx": 155,
+      "q": "Let $N$ be the least positive integer that is both $22$ percent less than one integer and $16$ percent greater than another integer. Find the remainder when $N$ is divided by $1000$ .",
+      "gt": "131",
+      "year": "2015"
+    },
+    {
+      "idx": 156,
+      "q": "A token starts at the point $(0,0)$ of an $xy$ -coordinate grid and then makes a sequence of six moves. Each move is 1 unit in a direction parallel to one of the coordinate axes. Each move is selected randomly from the four possible directions and independently of the other moves. The probability the token ends at a point on the graph of $|y|=|x|$ is $\\tfrac{m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m+n$ .",
+      "gt": "391",
+      "year": "2014"
+    },
+    {
+      "idx": 157,
+      "q": "In rectangle $ABCD$ , $AB = 12$ and $BC = 10$ .  Points $E$ and $F$ lie inside rectangle $ABCD$ so that $BE = 9$ , $DF = 8$ , $\\overline{BE} \\parallel \\overline{DF}$ , $\\overline{EF} \\parallel \\overline{AB}$ , and line $BE$ intersects segment $\\overline{AD}$ .  The length $EF$ can be expressed in the form $m \\sqrt{n} - p$ , where $m$ , $n$ , and $p$ are positive integers and $n$ is not divisible by the square of any prime.  Find $m + n + p$ .",
+      "gt": "36",
+      "year": "2011"
+    },
+    {
+      "idx": 158,
+      "q": "Let $A=\\{1,2,3,4\\}$ , and $f$ and $g$ be randomly chosen (not necessarily distinct) functions from $A$ to $A$ . The probability that the range of $f$ and the range of $g$ are disjoint is $\\tfrac{m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m$ .",
+      "gt": "453",
+      "year": "2014"
+    },
+    {
+      "idx": 159,
+      "q": "Find the sum of all positive integers $n$ such that, given an unlimited supply of stamps of denominations $5,n,$ and $n+1$ cents, $91$ cents is the greatest postage that cannot be formed.",
+      "gt": "71",
+      "year": "2019"
+    },
+    {
+      "idx": 160,
+      "q": "Define a sequence recursively by $t_1 = 20$ , $t_2 = 21$ , and \\[t_n = \\frac{5t_{n-1}+1}{25t_{n-2}}\\] for all $n \\ge 3$ . Then $t_{2020}$ can be written as $\\frac{p}{q}$ , where $p$ and $q$ are relatively prime positive integers. Find $p+q$ .",
+      "gt": "626",
+      "year": "2020"
+    },
+    {
+      "idx": 161,
+      "q": "Two congruent right circular cones each with base radius $3$ and height $8$ have axes of symmetry that intersect at right angles at a point in the interior of the cones a distance $3$ from the base of each cone. A sphere with radius $r$ lies within both cones. The maximum possible value of $r^2$ is $\\frac{m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m+n$ .",
+      "gt": "298",
+      "year": "2020"
+    },
+    {
+      "idx": 162,
+      "q": "Alice chooses a set $A$ of positive integers. Then Bob lists all finite nonempty sets $B$ of positive integers with the property that the maximum element of $B$ belongs to $A$ . Bob's list has $2024$ sets. Find the sum of the elements of $A$ .",
+      "gt": "55",
+      "year": "2024"
+    },
+    {
+      "idx": 163,
+      "q": "The value of $x$ that satisfies $\\log_{2^x} 3^{20} = \\log_{2^{x+3}} 3^{2020}$ can be written as $\\frac{m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m+n$ .",
+      "gt": "103",
+      "year": "2020"
+    },
+    {
+      "idx": 164,
+      "q": "Find the number of positive integers less than $1000$ that can be expressed as the difference of two integral powers of $2.$",
+      "gt": "50",
+      "year": "2021"
+    },
+    {
+      "idx": 165,
+      "q": "Find the number of triples of nonnegative integers $(a, b, c)$ satisfying $a + b + c = 300$ and \\[a^2 b + a^2 c + b^2 a + b^2 c + c^2 a + c^2 b = 6,000,000.\\]",
+      "gt": "601",
+      "year": "2024"
+    },
+    {
+      "idx": 166,
+      "q": "Find the remainder when \\[\\binom{\\binom{3}{2}}{2} + \\binom{\\binom{4}{2}}{2} + \\dots +  \\binom{\\binom{40}{2}}{2}\\] is divided by $1000$ .",
+      "gt": "4",
+      "year": "2022"
+    },
+    {
+      "idx": 167,
+      "q": "Quadratic polynomials $P(x)$ and $Q(x)$ have leading coefficients $2$ and $-2,$ respectively. The graphs of both polynomials pass through the two points $(16,54)$ and $(20,53).$ Find $P(0) + Q(0).$",
+      "gt": "116",
+      "year": "2022"
+    },
+    {
+      "idx": 168,
+      "q": "Find the number of ways to place a digit in each cell of a 2x3 grid so that the sum of the two numbers formed by reading left to right is $999$ , and the sum of the three numbers formed by reading top to bottom is $99$ . The grid below is an example of such an arrangement because $8+991=999$ and $9+9+81=99$ . \\[\\begin{array}{|c|c|c|} \\hline 0 & 0 & 8 \\\\ \\hline 9 & 9 & 1 \\\\ \\hline \\end{array}\\]",
+      "gt": "45",
+      "year": "2024"
+    },
+    {
+      "idx": 169,
+      "q": "Let $ABCD$ be a parallelogram with $\\angle BAD < 90^\\circ.$ A circle tangent to sides $\\overline{DA},$ $\\overline{AB},$ and $\\overline{BC}$ intersects diagonal $\\overline{AC}$ at points $P$ and $Q$ with $AP < AQ,$ as shown. Suppose that $AP=3,$ $PQ=9,$ and $QC=16.$ Then the area of $ABCD$ can be expressed in the form $m\\sqrt{n},$ where $m$ and $n$ are positive integers, and $n$ is not divisible by the square of any prime. Find $m+n.$ [asy] defaultpen(linewidth(0.6)+fontsize(11)); size(8cm); pair A,B,C,D,P,Q; A=(0,0); label(\"$A$\", A, SW); B=(6,15); label(\"$B$\", B, NW); C=(30,15); label(\"$C$\", C, NE); D=(24,0); label(\"$D$\", D, SE); P=(5.2,2.6); label(\"$P$\", (5.8,2.6), N); Q=(18.3,9.1); label(\"$Q$\", (18.1,9.7), W); draw(A--B--C--D--cycle); draw(C--A); draw(Circle((10.95,7.45), 7.45)); dot(A^^B^^C^^D^^P^^Q); [/asy]",
+      "gt": "150",
+      "year": "2022"
+    },
+    {
+      "idx": 170,
+      "q": "Let $b \\geq 2$ be an integer. Call a positive integer $n$ $b\\textit{-eautiful}$ if it has exactly two digits when expressed in base $b$ , and these two digits sum to $\\sqrt{n}$ . For example, $81$ is $13$ -eautiful because $81=\\underline{6}$ $\\underline{3}_{13}$ and $6+3=\\sqrt{81}$ . Find the least integer $b\\geq 2$ for which there are more than ten $b$ -eautiful integers.",
+      "gt": "211",
+      "year": "2024"
+    },
+    {
+      "idx": 171,
+      "q": "Find the number of ways $66$ identical coins can be separated into three nonempty piles so that there are fewer coins in the first pile than in the second pile and fewer coins in the second pile than in the third pile.",
+      "gt": "331",
+      "year": "2021"
+    },
+    {
+      "idx": 172,
+      "q": "Equilateral triangle $\\triangle ABC$ is inscribed in circle $\\omega$ with radius $18.$ Circle $\\omega_A$ is tangent to sides $\\overline{AB}$ and $\\overline{AC}$ and is internally tangent to $\\omega.$ Circles $\\omega_B$ and $\\omega_C$ are defined analogously. Circles $\\omega_A,$ $\\omega_B,$ and $\\omega_C$ meet in six points---two points for each pair of circles. The three intersection points closest to the vertices of $\\triangle ABC$ are the vertices of a large equilateral triangle in the interior of $\\triangle ABC,$ and the other three intersection points are the vertices of a smaller equilateral triangle in the interior of $\\triangle ABC.$ The side length of the smaller equilateral triangle can be written as $\\sqrt{a} - \\sqrt{b},$ where $a$ and $b$ are positive integers. Find $a+b.$",
+      "gt": "378",
+      "year": "2022"
+    },
+    {
+      "idx": 173,
+      "q": "Let $\\omega = \\cos\\frac{2\\pi}{7} + i \\cdot \\sin\\frac{2\\pi}{7},$ where $i = \\sqrt{-1}.$ Find the value of the product \\[\\prod_{k=0}^6 \\left(\\omega^{3k} + \\omega^k + 1\\right).\\]",
+      "gt": "24",
+      "year": "2023"
+    },
+    {
+      "idx": 174,
+      "q": "A right square pyramid with volume $54$ has a base with side length $6.$ The five vertices of the pyramid all lie on a sphere with radius $\\frac mn$ , where $m$ and $n$ are relatively prime positive integers. Find $m+n$ .",
+      "gt": "21",
+      "year": "2022"
+    },
+    {
+      "idx": 175,
+      "q": "Two spheres with radii $36$ and one sphere with radius $13$ are each externally tangent to the other two spheres and to two different planes $\\mathcal{P}$ and $\\mathcal{Q}$ . The intersection of planes $\\mathcal{P}$ and $\\mathcal{Q}$ is the line $\\ell$ . The distance from line $\\ell$ to the point where the sphere with radius $13$ is tangent to plane $\\mathcal{P}$ is $\\tfrac{m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m + n$ .",
+      "gt": "335",
+      "year": "2021"
+    },
+    {
+      "idx": 176,
+      "q": "Convex pentagon $ABCDE$ has side lengths $AB=5$ , $BC=CD=DE=6$ , and $EA=7$ . Moreover, the pentagon has an inscribed circle (a circle tangent to each side of the pentagon). Find the area of $ABCDE$ .",
+      "gt": "60",
+      "year": "2020"
+    },
+    {
+      "idx": 177,
+      "q": "Three spheres with radii $11,$ $13,$ and $19$ are mutually externally tangent. A plane intersects the spheres in three congruent circles centered at $A,$ $B,$ and $C,$ respectively, and the centers of the spheres all lie on the same side of this plane. Suppose that $AB^2 = 560.$ Find $AC^2.$",
+      "gt": "756",
+      "year": "2022"
+    },
+    {
+      "idx": 178,
+      "q": "Call a positive integer $n$ extra-distinct if the remainders when $n$ is divided by $2, 3, 4, 5,$ and $6$ are distinct. Find the number of extra-distinct positive integers less than $1000$ .",
+      "gt": "49",
+      "year": "2023"
+    },
+    {
+      "idx": 179,
+      "q": "The sum of all positive integers $m$ such that $\\frac{13!}{m}$ is a perfect square can be written as $2^a3^b5^c7^d11^e13^f,$ where $a,b,c,d,e,$ and $f$ are positive integers. Find $a+b+c+d+e+f.$",
+      "gt": "12",
+      "year": "2023"
+    },
+    {
+      "idx": 180,
+      "q": "For positive integers $a$ , $b$ , and $c$ with $a < b < c$ , consider collections of postage stamps in denominations $a$ , $b$ , and $c$ cents that contain at least one stamp of each denomination. If there exists such a collection that contains sub-collections worth every whole number of cents up to $1000$ cents, let $f(a, b, c)$ be the minimum number of stamps in such a collection. Find the sum of the three least values of $c$ such that $f(a, b, c) = 97$ for some choice of $a$ and $b$ .",
+      "gt": "188",
+      "year": "2022"
+    },
+    {
+      "idx": 181,
+      "q": "Let $P(x) = x^2 - 3x - 7$ , and let $Q(x)$ and $R(x)$ be two quadratic polynomials also with the coefficient of $x^2$ equal to $1$ . David computes each of the three sums $P + Q$ , $P + R$ , and $Q + R$ and is surprised to find that each pair of these sums has a common root, and these three common roots are distinct. If $Q(0) = 2$ , then $R(0) = \\frac{m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m + n$ .",
+      "gt": "71",
+      "year": "2020"
+    },
+    {
+      "idx": 182,
+      "q": "Positive real numbers $b \\not= 1$ and $n$ satisfy the equations \\[\\sqrt{\\log_b n} = \\log_b \\sqrt{n} \\qquad \\text{and} \\qquad b \\cdot \\log_b n = \\log_b (bn).\\] The value of $n$ is $\\frac{j}{k},$ where $j$ and $k$ are relatively prime positive integers. Find $j+k.$",
+      "gt": "881",
+      "year": "2023"
+    },
+    {
+      "idx": 183,
+      "q": "Consider the sequence $(a_k)_{k\\ge 1}$ of positive rational numbers defined by $a_1 = \\frac{2020}{2021}$ and for $k\\ge 1$ , if $a_k = \\frac{m}{n}$ for relatively prime positive integers $m$ and $n$ , then \\[a_{k+1} = \\frac{m + 18}{n+19}.\\] Determine the sum of all positive integers $j$ such that the rational number $a_j$ can be written in the form $\\frac{t}{t+1}$ for some positive integer $t$ .",
+      "gt": "59",
+      "year": "2021"
+    },
+    {
+      "idx": 184,
+      "q": "Let $a, b, c,$ and $d$ be real numbers that satisfy the system of equations \\begin{align*} a + b &= -3, \\\\ ab + bc + ca &= -4, \\\\ abc + bcd + cda + dab &= 14, \\\\ abcd &= 30. \\end{align*} There exist relatively prime positive integers $m$ and $n$ such that \\[a^2 + b^2 + c^2 + d^2 = \\frac{m}{n}.\\] Find $m + n$ .",
+      "gt": "145",
+      "year": "2021"
+    },
+    {
+      "idx": 185,
+      "q": "Let $ABCD$ be a convex quadrilateral with $AB=2, AD=7,$ and $CD=3$ such that the bisectors of acute angles $\\angle{DAB}$ and $\\angle{ADC}$ intersect at the midpoint of $\\overline{BC}.$ Find the square of the area of $ABCD.$",
+      "gt": "180",
+      "year": "2022"
+    },
+    {
+      "idx": 186,
+      "q": "Let $\\ell_A$ and $\\ell_B$ be two distinct parallel lines. For positive integers $m$ and $n$ , distinct points $A_1, A_2, \\allowbreak A_3, \\allowbreak \\ldots, \\allowbreak A_m$ lie on $\\ell_A$ , and distinct points $B_1, B_2, B_3, \\ldots, B_n$ lie on $\\ell_B$ . Additionally, when segments $\\overline{A_iB_j}$ are drawn for all $i=1,2,3,\\ldots, m$ and $j=1,\\allowbreak 2,\\allowbreak 3, \\ldots, \\allowbreak n$ , no point strictly between $\\ell_A$ and $\\ell_B$ lies on more than two of the segments. Find the number of bounded regions into which this figure divides the plane when $m=7$ and $n=5$ . The figure shows that there are 8 regions when $m=3$ and $n=2$ . [asy] import geometry; size(10cm); draw((-2,0)--(13,0)); draw((0,4)--(10,4)); label(\"$\\ell_A$\",(-2,0),W); label(\"$\\ell_B$\",(0,4),W); point A1=(0,0),A2=(5,0),A3=(11,0),B1=(2,4),B2=(8,4),I1=extension(B1,A2,A1,B2),I2=extension(B1,A3,A1,B2),I3=extension(B1,A3,A2,B2); draw(B1--A1--B2); draw(B1--A2--B2); draw(B1--A3--B2); label(\"$A_1$\",A1,S); label(\"$A_2$\",A2,S); label(\"$A_3$\",A3,S); label(\"$B_1$\",B1,N); label(\"$B_2$\",B2,N); label(\"1\",centroid(A1,B1,I1)); label(\"2\",centroid(B1,I1,I3)); label(\"3\",centroid(B1,B2,I3)); label(\"4\",centroid(A1,A2,I1)); label(\"5\",(A2+I1+I2+I3)/4); label(\"6\",centroid(B2,I2,I3)); label(\"7\",centroid(A2,A3,I2)); label(\"8\",centroid(A3,B2,I2)); dot(A1); dot(A2); dot(A3); dot(B1); dot(B2); [/asy]",
+      "gt": "244",
+      "year": "2022"
+    },
+    {
+      "idx": 187,
+      "q": "Find the number of permutations $x_1, x_2, x_3, x_4, x_5$ of numbers $1, 2, 3, 4, 5$ such that the sum of five products \\[x_1x_2x_3 + x_2x_3x_4 + x_3x_4x_5 + x_4x_5x_1 + x_5x_1x_2\\] is divisible by $3$ .",
+      "gt": "80",
+      "year": "2021"
+    },
+    {
+      "idx": 188,
+      "q": "A convex quadrilateral has area $30$ and side lengths $5, 6, 9,$ and $7,$ in that order. Denote by $\\theta$ the measure of the acute angle formed by the diagonals of the quadrilateral. Then $\\tan \\theta$ can be written in the form $\\tfrac{m}{n}$ , where $m$ and $n$ are relatively prime positive integers. Find $m + n$ .",
+      "gt": "47",
+      "year": "2021"
+    },
+    {
+      "idx": 189,
+      "q": "Let $a,b,c,d,e,f,g,h,i$ be distinct integers from $1$ to $9.$ The minimum possible positive value of \\[\\dfrac{a \\cdot b \\cdot c - d \\cdot e \\cdot f}{g \\cdot h \\cdot i}\\] can be written as $\\frac{m}{n},$ where $m$ and $n$ are relatively prime positive integers. Find $m+n.$",
+      "gt": "289",
+      "year": "2022"
+    },
+    {
+      "idx": 190,
+      "q": "Find the least positive integer $n$ for which $2^n + 5^n - n$ is a multiple of $1000$ .",
+      "gt": "797",
+      "year": "2021"
+    },
+    {
+      "idx": 191,
+      "q": "Find the number of ordered pairs of positive integers $(m,n)$ such that ${m^2n = 20 ^{20}}$ .",
+      "gt": "231",
+      "year": "2020"
+    },
+    {
+      "idx": 192,
+      "q": "In the diagram below, $ABCD$ is a rectangle with side lengths $AB=3$ and $BC=11$ , and $AECF$ is a rectangle with side lengths $AF=7$ and $FC=9,$ as shown. The area of the shaded region common to the interiors of both rectangles is $\\frac mn$ , where $m$ and $n$ are relatively prime positive integers. Find $m+n$ . [asy] pair A, B, C, D, E, F; A = (0,3); B=(0,0); C=(11,0); D=(11,3); E=foot(C, A, (9/4,0)); F=foot(A, C, (35/4,3)); draw(A--B--C--D--cycle); draw(A--E--C--F--cycle); filldraw(A--(9/4,0)--C--(35/4,3)--cycle,gray*0.5+0.5*lightgray); dot(A^^B^^C^^D^^E^^F); label(\"$A$\", A, W); label(\"$B$\", B, W); label(\"$C$\", C, (1,0)); label(\"$D$\", D, (1,0)); label(\"$F$\", F, N); label(\"$E$\", E, S); [/asy]",
+      "gt": "109",
+      "year": "2021"
+    },
+    {
+      "idx": 193,
+      "q": "For real number $x$ let $\\lfloor x\\rfloor$ be the greatest integer less than or equal to $x$ , and define $\\{x\\} = x - \\lfloor x \\rfloor$ to be the fractional part of $x$ . For example, $\\{3\\} = 0$ and $\\{4.56\\} = 0.56$ . Define $f(x)=x\\{x\\}$ , and let $N$ be the number of real-valued solutions to the equation $f(f(f(x)))=17$ for $0\\leq x\\leq 2020$ . Find the remainder when $N$ is divided by $1000$ .",
+      "gt": "10",
+      "year": "2020"
+    },
+    {
+      "idx": 194,
+      "q": "Let $S$ be the set of positive integer divisors of $20^9.$ Three numbers are chosen independently and at random with replacement from the set $S$ and labeled $a_1,a_2,$ and $a_3$ in the order they are chosen. The probability that both $a_1$ divides $a_2$ and $a_2$ divides $a_3$ is $\\tfrac{m}{n},$ where $m$ and $n$ are relatively prime positive integers. Find $m.$",
+      "gt": "77",
+      "year": "2020"
+    },
+    {
+      "idx": 195,
+      "q": "For any positive integer $a,$ $\\sigma(a)$ denotes the sum of the positive integer divisors of $a$ . Let $n$ be the least positive integer such that $\\sigma(a^n)-1$ is divisible by $2021$ for all positive integers $a$ . Find the sum of the prime factors in the prime factorization of $n$ .",
+      "gt": "125",
+      "year": "2021"
+    },
+    {
+      "idx": 196,
+      "q": "A positive integer $N$ has base-eleven representation $\\underline{a}\\kern 0.1em\\underline{b}\\kern 0.1em\\underline{c}$ and base-eight representation $\\underline1\\kern 0.1em\\underline{b}\\kern 0.1em\\underline{c}\\kern 0.1em\\underline{a},$ where $a,b,$ and $c$ represent (not necessarily distinct) digits. Find the least such $N$ expressed in base ten.",
+      "gt": "621",
+      "year": "2020"
+    },
+    {
+      "idx": 197,
+      "q": "Adults made up $\\frac5{12}$ of the crowd of people at a concert. After a bus carrying $50$ more people arrived, adults made up $\\frac{11}{25}$ of the people at the concert. Find the minimum number of adults who could have been at the concert after the bus arrived.",
+      "gt": "154",
+      "year": "2022"
+    },
+    {
+      "idx": 198,
+      "q": "Let $ABCDEF$ be a convex equilateral hexagon in which all pairs of opposite sides are parallel. The triangle whose sides are extensions of segments $\\overline{AB}$ , $\\overline{CD}$ , and $\\overline{EF}$ has side lengths $200, 240,$ and $300$ . Find the side length of the hexagon.",
+      "gt": "80",
+      "year": "2024"
+    },
+    {
+      "idx": 199,
+      "q": "Let $\\triangle ABC$ be an acute scalene triangle with circumcircle $\\omega$ . The tangents to $\\omega$ at $B$ and $C$ intersect at $T$ . Let $X$ and $Y$ be the projections of $T$ onto lines $AB$ and $AC$ , respectively. Suppose $BT = CT = 16$ , $BC = 22$ , and $TX^2 + TY^2 + XY^2 = 1143$ . Find $XY^2$ .",
+      "gt": "717",
+      "year": "2020"
+    }
+  ],
+  "qhash": "c1b7f341d8bdf918d350c2c5fec2948a",
+  "source": "extract_tier3.load_questions (authoritative)",
+  "verified_against": "tier3_gemma4_26b_aime.jsonl"
+}

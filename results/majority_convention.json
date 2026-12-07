@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "majority_convention.py",
+  "args": {
+    "repo": ".",
+    "input_audit": "verify/audit_extract.json",
+    "output": "results/majority_convention.json"
+  },
+  "note": "V4 forensic: the convention the main phi pipeline actually uses (stored release winner), with checkable source-line evidence, plus the delta-phi source structure under the two candidate conventions. Evidence only -- not a paper number.",
+  "convention_findings": [
+    {
+      "file": "analysis/kappa_rival_preference.py",
+      "meaning": "main phi pipeline: empirical correctness = STORED release majority_is_correct (default / non-random tie-break branch)",
+      "found": true,
+      "line": 352,
+      "code": "df[\"_correct\"] = df[\"majority_is_correct\"]"
+    },
+    {
+      "file": "analysis/kappa_rival_preference.py",
+      "meaning": "winner recompute is gated BEHIND the `random` tie-break sensitivity mode; default mode does not re-argmax the raw counts",
+      "found": true,
+      "line": 336,
+      "code": "if args.tie_break == \"random\":"
+    },
+    {
+      "file": "analysis/kappa_rival_preference.py",
+      "meaning": "rule-19 argmax (smallest index on ties) -- present in the i.i.d. MC null, not in the default empirical path",
+      "found": true,
+      "line": 119,
+      "code": "majority = np.argmax(counts, axis=1)             # smallest index on ties"
+    },
+    {
+      "file": "analysis/kappa_rival_preference.py",
+      "meaning": "unparseable is EXCLUDED from the MC-null option space (outside C-1 options)",
+      "found": true,
+      "line": 151,
+      "code": "if label == \"_UNPARSEABLE_\":"
+    },
+    {
+      "file": "analysis/kappa_tool/decompose.py",
+      "meaning": "kappa_tool parity path: empirical correctness = STORED majority_is_correct (default branch)",
+      "found": true,
+      "line": 210,
+      "code": "sub[\"_correct\"] = sub[\"majority_is_correct\"]"
+    },
+    {
+      "file": "analysis/kappa_tool/decompose.py",
+      "meaning": "kappa_tool: recompute gated behind the `random` tie-break mode",
+      "found": true,
+      "line": 204,
+      "code": "if cfg.tie_break == \"random\":"
+    },
+    {
+      "file": "analysis/kappa_tool/cli.py",
+      "meaning": "kappa_tool parity mode: empirical correctness = STORED majority_is_correct (default branch)",
+      "found": true,
+      "line": 127,
+      "code": "df[\"_correct\"] = df[\"majority_is_correct\"]"
+    }
+  ],
+  "convention_summary": {
+    "main_pipeline_winner": "STORED release winner: correctness = majority_is_correct, plurality share = stored C. In default mode the pipeline does NOT re-argmax the raw answer counts.",
+    "argmax_rule19_used_in": [
+      "i.i.d. MC null (iid_mc_plurality_pref)",
+      "`random` tie-break sensitivity path (both kappa_rival_preference and kappa_tool)"
+    ],
+    "unparseable_in_main": "kept as a candidate; 278 of 5300 runs have _UNPARSEABLE_ as the stored plurality winner (all incorrect)",
+    "unparseable_in_mc_null": "excluded from the option space (option_preference / _subtract)",
+    "asymmetry": "the empirical side includes unparseable as a possible winner, while the MC-null side drops it -- the D4 tension is real and concentrated where unparseable-plurality is common (mini/GPQA)"
+  },
+  "delta_phi_source": {
+    "source": "verify/audit_extract.json (V3)",
+    "incl": {
+      "total_runs": 5300,
+      "set_a_untied": 30,
+      "set_b_tied_non_min": 42,
+      "winner_flips": 72,
+      "correctness_crossings": 10
+    },
+    "d4_excl": {
+      "total_runs": 5300,
+      "no_parseable_winner_runs": 53,
+      "winner_flips": 296,
+      "correctness_crossings": 50
+    },
+    "wrong_run_pool": {
+      "total_wrong_incl": 3200,
+      "total_wrong_excl": 3160,
+      "delta": -40,
+      "per_cell": {
+        "gpt-4.1-mini|aime|chain_of_thought": {
+          "n_runs": 425,
+          "n_wrong_incl": 237,
+          "n_wrong_excl": 236,
+          "delta_wrong_excl_minus_incl": -1,
+          "crossings": 1
+        },
+        "gpt-4.1-mini|aime|zero_shot": {
+          "n_runs": 1325,
+          "n_wrong_incl": 919,
+          "n_wrong_excl": 915,
+          "delta_wrong_excl_minus_incl": -4,
+          "crossings": 8
+        },
+        "gpt-4.1-mini|gpqa_diamond|chain_of_thought": {
+          "n_runs": 425,
+          "n_wrong_incl": 178,
+          "n_wrong_excl": 167,
+          "delta_wrong_excl_minus_incl": -11,
+          "crossings": 11
+        },
+        "gpt-4.1-mini|gpqa_diamond|zero_shot": {
+          "n_runs": 1325,
+          "n_wrong_incl": 641,
+          "n_wrong_excl": 624,
+          "delta_wrong_excl_minus_incl": -17,
+          "crossings": 21
+        },
+        "gpt-4.1-nano|aime|zero_shot": {
+          "n_runs": 450,
+          "n_wrong_incl": 347,
+          "n_wrong_excl": 346,
+          "delta_wrong_excl_minus_incl": -1,
+          "crossings": 1
+        },
+        "gpt-4.1-nano|gpqa_diamond|zero_shot": {
+          "n_runs": 450,
+          "n_wrong_incl": 269,
+          "n_wrong_excl": 264,
+          "delta_wrong_excl_minus_incl": -5,
+          "crossings": 5
+        },
+        "gpt-4.1|aime|zero_shot": {
+          "n_runs": 450,
+          "n_wrong_incl": 375,
+          "n_wrong_excl": 374,
+          "delta_wrong_excl_minus_incl": -1,
+          "crossings": 3
+        },
+        "gpt-4.1|gpqa_diamond|zero_shot": {
+          "n_runs": 450,
+          "n_wrong_incl": 234,
+          "n_wrong_excl": 234,
+          "delta_wrong_excl_minus_incl": 0,
+          "crossings": 0
+        }
+      }
+    },
+    "bound_note": "phi = kappa_iid / kappa_empirical, and kappa_empirical = E[alpha|wrong] over the wrong-run pool. Switching INCL -> D4-EXCL reclassifies at most `crossings` runs per cell, so the wrong-run pool (and hence kappa_empirical and phi) can move by at most that many runs per cell; the net pool shift is -40 runs overall. This is the upper bound on the convention-driven delta-phi; the sign follows from the pool composition change (D4-EXCL removes unparseable-plurality wrong runs, lowering the wrong pool)."
+  },
+  "all_needles_found": true,
+  "missing_needles": []
+}

@@ -1,0 +1,36 @@
+{
+  "description": "Same-set phi comparison on the common valid set S = S_pref ∩ S_DM (recomputed 12-07 to unify the mini AIME-ZS cell, whose per-cell valid sets were 405 pref vs 428 DM).",
+  "settings": {
+    "n_sim": 100000,
+    "seed": 42,
+    "model": "gpt-4.1-mini",
+    "benchmark": "aime",
+    "prompt": "zero_shot"
+  },
+  "cell": "mini/aime/ZS",
+  "S_size": 405,
+  "pref_valid": 405,
+  "dm_valid": 428,
+  "phi_pref_on_S": 0.597203,
+  "phi_dm_on_S": 1.731783,
+  "delta_phi": 1.13458,
+  "previous_per_cell": {
+    "phi_pref": 0.59631,
+    "phi_dm": 1.718956,
+    "delta_phi": 1.122646
+  },
+  "note": "Only the mini/aime/ZS cell changed (other 7 cells already coincide). DM over-prediction increases slightly (1.719->1.732); direction unchanged.",
+  "script": "analysis/compute_sameset_commonset.py",
+  "repro": "python3 analysis/compute_sameset_commonset.py   (run from repo root; single core, n_sim=1e5, ~25min)",
+  "inputs": {
+    "data": [
+      "data/raw/case_results_deid.parquet",
+      "data/raw/answer_distributions_deid.parquet"
+    ],
+    "dm_json": "results/p1_dm_sameset_nsim1e5.json",
+    "code": [
+      "analysis/kappa_rival_preference.py",
+      "analysis/kappa_rival_dispersion.py"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "generated": "2026-11-04",
+  "cell": "gpt-4.1|gpqa_diamond|zero_shot",
+  "null": "rival (LOO per-case preference)",
+  "purpose": "C2 CI pathology diagnostic: frozen-q\u0302 vs re-fit bootstrap",
+  "args": {
+    "input_cases": "data/raw/case_results_deid.parquet",
+    "input_dist": "data/raw/answer_distributions_deid.parquet",
+    "output": "experiments/frozen_bootstrap/c2_frozen_q_gpt-4.1_gpqa_diamond_zero_shot_B500.json",
+    "cell": "gpt-4.1|gpqa_diamond|zero_shot",
+    "B": 500,
+    "n_sim": 5000,
+    "seed": 0,
+    "skip_refit": true
+  },
+  "point_estimate": {
+    "phi": 0.921898,
+    "n_test": 205,
+    "n_frozen_params": 205
+  },
+  "frozen_bootstrap": {
+    "n_valid": 500,
+    "mean": 0.922601,
+    "sd": 0.016878,
+    "lo_2.5": 0.888989,
+    "hi_97.5": 0.95543,
+    "ci_center": 0.922209,
+    "B": 500,
+    "time_s": 680.3
+  },
+  "refit_bootstrap": "skipped",
+  "diagnosis": {
+    "frozen_mean_minus_point": 0.000703,
+    "frozen_bias_in_sd": 0.04
+  },
+  "timing": {
+    "point_s": 1.7,
+    "frozen_s": 680.3,
+    "refit_s": 0.0,
+    "total_s": 682.0
+  }
+}

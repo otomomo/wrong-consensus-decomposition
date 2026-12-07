@@ -1,0 +1,18 @@
+{
+  "cell": "gpt-4.1|gpqa_diamond|zero_shot",
+  "model": "gpt-4.1",
+  "benchmark": "gpqa_diamond",
+  "prompt": "zero_shot",
+  "phi_point": 0.7343938988153432,
+  "kappa_rival": 3.54789875570671,
+  "kappa_emp_subset": 4.831056959255591,
+  "bias": -0.0003238677332522144,
+  "phi_bc": 0.7347177665485954,
+  "ci_refit_lo": 0.6688255121951124,
+  "ci_refit_hi": 0.8129194503073177,
+  "n_boot_valid": 1000,
+  "n_boot_total": 1000,
+  "n_sim": 10000,
+  "seed": 0,
+  "elapsed_s": 1474.2291061878204
+}
